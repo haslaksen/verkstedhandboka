@@ -1525,10 +1525,11 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <h3>Skjærehastighet v<sub>c</sub> (m/min, veiledende)</h3>
 <div class="tbl" id="vc-table"></div>
 <p class="small muted">Start midt i området og juster etter spon, lyd og slitasje. Belagte hardmetallskjær tåler de høyeste verdiene. Dreiing HSS gjelder dreiestål i hurtigstål (HSS), for eksempel slipt stål i manuell dreiebenk. Følg verktøyleverandørens data når de finnes.</p>
-<div class="two">
-    <div><h3>Mating ved boring (HSS, mm/omdr)</h3><div class="tbl" id="drill-feed"></div></div>
-    <div><h3>Tannmating f<sub>z</sub> ved fresing (hardmetall, mm)</h3><div class="tbl" id="mill-feed"></div></div>
-  </div>
+<h3>Mating ved boring (HSS, mm/omdr)</h3>
+<div class="tbl" id="drill-feed"></div>
+<h3>Mating per tann f<sub>z</sub> for endefres (mm/tann, veiledende)</h3>
+<div class="tbl" id="mill-feed"></div>
+<p class="small muted">Gjelder sidefresing og grovfresing med vanlig endefres. Sporfresing (full bredde) og finfresing: bruk nedre del av området. Mellom diameterne: f<sub>z</sub> ≈ verdien for Ø12 · <span class="br"><span>D</span><i class="br-h">/</i><span>12</span></span>. Planfres med vendeskjær tåler mer, typisk 0,1–0,25 mm/tann i stål. Verdiene er veiledende. Verktøyprodusentens anbefaling i katalogen, på nettsiden eller på esken til fresen gjelder alltid foran tabellen.</p>
 <details class="lesmer">
 <summary>Les mer: forklaring og figurer</summary>
 <p class="lead">Tallene her er startverdier for HSS og hardmetall under normale forhold. Alle verdier er veiledende. Følg verktøyprodusentens data når de finnes, og juster etter spon, lyd og slitasje.</p>
@@ -8349,15 +8350,18 @@ const RAUSE={N1:"Måleflater, endemål",N2:"Lepping, superfinish",N3:"Honing, fi
 
 /* ---------- kapittel 7: skjæredata ---------- */
 const OPS=[["hssDrill","Boring — HSS-bor"],["hmDrill","Boring — hardmetallbor"],["hssMill","Fresing — HSS-fres"],["hmMill","Fresing — hardmetallfres"],["hmTurn","Dreiing — hardmetallskjær"]];
-const CUT=[ // navn, [hssDrill],[hmDrill],[hssMill],[hmMill],[hmTurn], fz HM fres, [hssTurn]
-["Ulegert stål (S235, S355)",[20,30],[80,120],[25,35],[150,250],[180,280],[.08,.15],[25,40]],
-["Seigherdingsstål (C45, 42CrMo4)",[12,20],[60,100],[15,25],[120,200],[140,220],[.06,.12],[15,25]],
-["Rustfritt (1.4301, 1.4404)",[8,15],[40,70],[10,18],[80,150],[120,200],[.05,.10],[10,20]],
-["Slitestål 400 HBW",null,[30,50],null,[50,90],[60,110],[.04,.08],null],
-["Støpejern (GJL)",[15,25],[70,120],[18,28],[120,220],[150,250],[.10,.20],[15,25]],
-["Aluminium",[60,120],[150,300],[100,250],[300,1000],[300,1000],[.08,.20],[100,250]],
-["Messing",[40,80],[120,250],[50,100],[200,400],[200,400],[.06,.15],[50,100]],
-["Plast (POM, PA)",[30,60],[80,200],[50,150],[150,500],[150,500],[.10,.25],[50,150]]];
+const CUT=[ // navn, [hssDrill],[hmDrill],[hssMill],[hmMill],[hmTurn], fz HM endefres Ø12, [hssTurn]
+["Ulegert stål (S235, S355)",[20,30],[80,120],[25,35],[150,250],[180,280],[.04,.08],[25,40]],
+["Seigherdingsstål (C45, 42CrMo4)",[12,20],[60,100],[15,25],[120,200],[140,220],[.04,.07],[15,25]],
+["Rustfritt (1.4301, 1.4404)",[8,15],[40,70],[10,18],[80,150],[120,200],[.03,.06],[10,20]],
+["Slitestål 400 HBW",null,[30,50],null,[50,90],[60,110],[.02,.04],null],
+["Støpejern (GJL)",[15,25],[70,120],[18,28],[120,220],[150,250],[.05,.09],[15,25]],
+["Aluminium",[60,120],[150,300],[100,250],[300,1000],[300,1000],[.06,.12],[100,250]],
+["Messing",[40,80],[120,250],[50,100],[200,400],[200,400],[.05,.10],[50,100]],
+["Plast (POM, PA)",[30,60],[80,200],[50,150],[150,500],[150,500],[.06,.15],[50,150]]];
+const FZ_HSS=[[.04,.07],[.03,.05],[.02,.04],null,[.04,.07],[.05,.10],[.04,.08],[.05,.10]]; // fz HSS endefres Ø12, samme som skjæredatasimulatoren
+const FZ_ISO=["P","P","M","H","K","N","N",""];
+const fzK=D=>Math.min(1.6,Math.max(.4,D/12)); // fz øker med diameteren
 const DRILL=[[3,.05,.08],[5,.08,.12],[8,.12,.16],[10,.15,.20],[14,.18,.25],[20,.25,.32],[30,.30,.40]];
 const cMat=$("#c-mat"),cOp=$("#c-op");
 CUT.forEach((c,i)=>cMat.add(new Option(c[0],i)));OPS.forEach((o,i)=>cOp.add(new Option(o[1],i)));cOp.value=3;
@@ -8369,9 +8373,11 @@ const rng=r=>r?`${r[0]}–${r[1]}`:"–";
   let d=`<table><thead><tr><th>Bor-Ø (mm)</th><th>Stål</th><th>Rustfritt</th><th>Aluminium</th></tr></thead><tbody>`;
   DRILL.forEach(r=>d+=`<tr><td>${r[0]}</td><td>${f1(r[1])}–${f1(r[2])}</td><td>${fmt(r[1]*.7,2)}–${fmt(r[2]*.7,2)}</td><td>${fmt(r[1]*1.5,2)}–${fmt(r[2]*1.5,2)}</td></tr>`);
   $("#drill-feed").innerHTML=d+"</tbody></table>";
-  let m=`<table><thead><tr><th>Materiale</th><th>f<sub>z</sub> (Ø ≥ 10)</th></tr></thead><tbody>`;
-  CUT.forEach(c=>m+=`<tr><td>${c[0]}</td><td>${f1(c[6][0])}–${f1(c[6][1])}</td></tr>`);
-  $("#mill-feed").innerHTML=m+"</tbody></table><p class='small muted' style='padding:6px 10px;margin:0'>Fres under Ø10: bruk omtrent halve verdien.</p>";
+  const fzv=x=>{const v=x<.05?Math.round(x*200)/200:Math.round(x*100)/100;return fmt(v,Math.round(v*1000)%10?3:2)};
+  const fzr=(r,D)=>r?`${fzv(r[0]*fzK(D))}–${fzv(r[1]*fzK(D))}`:"–";
+  let m=`<table><thead><tr><th rowspan="2">Materiale (ISO)</th><th colspan="3">HSS endefres</th><th colspan="3">Hardmetall endefres</th></tr><tr>${[6,12,20,6,12,20].map(D=>`<th>Ø${D}</th>`).join("")}</tr></thead><tbody>`;
+  CUT.forEach((c,i)=>m+=`<tr><td>${c[0].replace(/ \(.*\)/,"")}${FZ_ISO[i]?` (${FZ_ISO[i]})`:""}</td>${[6,12,20].map(D=>`<td>${fzr(FZ_HSS[i],D)}</td>`).join("")}${[6,12,20].map(D=>`<td>${fzr(c[6],D)}</td>`).join("")}</tr>`);
+  $("#mill-feed").innerHTML=m+"</tbody></table>";
 })();
 function cutDefaults(){
   const c=CUT[+cMat.value],op=+cOp.value,r=c[op+1],d=num($("#c-d").value)||10;
@@ -8379,7 +8385,7 @@ function cutDefaults(){
   const mill=op===2||op===3;
   $("#c-z").value=mill?($("#c-z").value==="1"?"4":$("#c-z").value):"1";$("#c-z").disabled=!mill;
   let f;
-  if(mill)f=(c[6][0]+c[6][1])/2*(op===2?.6:1)*(d<10?.5:1);
+  if(mill){const r=op===2?FZ_HSS[+cMat.value]:c[6];f=r?(r[0]+r[1])/2*fzK(d):.02}
   else if(op===4)f=.2;
   else{const row=DRILL.find(x=>d<=x[0])||DRILL[DRILL.length-1];f=(row[1]+row[2])/2*(/Rustfritt/.test(c[0])?.7:/Alu/.test(c[0])?1.5:1)*(op===1?1.2:1)}
   $("#c-f").value=fmt(f,3).replace(/0+$/,"").replace(/,$/,"");
