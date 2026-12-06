@@ -529,7 +529,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <dl class="kv">
 <div><dt>Kelvin fra celsius</dt><dd>T = t + 273,15</dd></div>
 <div><dt>Fahrenheit fra celsius</dt><dd>t<sub>F</sub> = 1,8 · t + 32</dd></div>
-<div><dt>Celsius fra fahrenheit</dt><dd>t = (t<sub>F</sub> − 32) / 1,8</dd></div>
+<div><dt>Celsius fra fahrenheit</dt><dd>t = <span class="br"><span><i class="br-h">(</i>t<sub>F</sub> − 32<i class="br-h">)</i></span><i class="br-h">/</i><span>1,8</span></span></dd></div>
 <div><dt>Differanse</dt><dd>1 °F = 5/9 K</dd></div>
 </dl>
 <p class="small" style="margin:0">En temperaturforskjell på 1 °C er lik 1 K. Derfor står ΔT og α (1/K) i kelvin. En forskjell på 1 °F er bare 5/9 K. Typiske punkter: 0 °C = 32 °F = 273,15 K, 20 °C = 68 °F og 100 °C = 212 °F. Like mange grader i begge skalaene får du ved −40 °C = −40 °F.</p>
@@ -933,7 +933,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <li><b>Operasjon</b>Grovbearbeiding: stor a<sub>p</sub> og f, sterk egg og stor nesradius. Finbearbeiding: liten a<sub>p</sub> og f, skarpere egg, styres av kravet til overflate og mål. Vurder også stabiliteten: utstikk, innspenning og maskinens effekt.</li>
   <li><b>Verktøy og skjærekvalitet</b>Velg skjærform og sponbryter etter operasjonen og hardmetallkvalitet etter materialgruppen. Største hjørnevinkel som kommer til, gir sterkest egg.</li>
   <li><b>v<sub>c</sub> fra tabell</b>Start midt i området fra verktøyleverandøren (eller tabellen under). Gå ned ved ustabile forhold, avbrutt skjær eller lang inngrepstid.</li>
-  <li><b>Turtall n</b>n = v<sub>c</sub> · 1000 / (π · D). Sjekk maks turtall for maskin og chuck. Ved konstant skjærehastighet (G96) skal turtallet alltid begrenses (for eksempel G50 S… på Fanuc).</li>
+  <li><b>Turtall n</b>n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span>. Sjekk maks turtall for maskin og chuck. Ved konstant skjærehastighet (G96) skal turtallet alltid begrenses (for eksempel G50 S… på Fanuc).</li>
   <li><b>Mating og skjæredybde</b>Velg f (dreiing) eller f<sub>z</sub> (fresing) innenfor sponbryterens arbeidsområde. Ved dreiing bør a<sub>p</sub> være minst ca. 2/3 av nesradien, ellers skjærer bare radien og sponet blir tynt og ustyrt.</li>
   <li><b>Kontroll av effekt og overflate</b>Regn skjæreffekten P<sub>c</sub> og sammenlign med maskinens effekt. Regn teoretisk R<sub>t</sub>/R<sub>a</sub> og sammenlign med tegningskravet. Er en av dem for høy, senk a<sub>p</sub> eller f.</li>
   <li><b>Juster etter spon og lyd</b>Se på sponene og lytt. Juster matingen først for sponformen, deretter v<sub>c</sub> for slitasje og varme. Gå tilbake til trinn 4 eller 6.</li>
@@ -957,13 +957,13 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
       </div>
       <div class="row2">
         <div class="field"><label for="c-z">Skjær z</label><input id="c-z" inputmode="numeric" value="4"></div>
-        <div class="field"><label for="c-f">f<sub>z</sub> / f (mm)</label><input id="c-f" inputmode="decimal" value="0,05"></div>
+        <div class="field"><label for="c-f"><span class="br"><span>f<sub>z</sub></span><i class="br-h">/</i><span>f</span></span> (mm)</label><input id="c-f" inputmode="decimal" value="0,05"></div>
       </div>
       <div class="field"><label for="c-l">Bearbeidingslengde (mm)</label><input id="c-l" inputmode="decimal" value="100"></div>
     </div>
     <div class="out" id="c-out" aria-live="polite"></div>
   </div>
-<div class="note"><p><b>Formler:</b> n = v<sub>c</sub> · 1000 / (π · D) &nbsp;·&nbsp; v<sub>f</sub> = f<sub>z</sub> · z · n (fresing) eller f · n (boring, dreiing) &nbsp;·&nbsp; tid = L / v<sub>f</sub>. Ved dreiing er D emnediameteren, og z settes til 1.</p></div>
+<div class="note"><p><b>Formler:</b> n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span> &nbsp;·&nbsp; v<sub>f</sub> = f<sub>z</sub> · z · n (fresing) eller f · n (boring, dreiing) &nbsp;·&nbsp; tid = <span class="br"><span>L</span><i class="br-h">/</i><span>v<sub>f</sub></span></span>. Ved dreiing er D emnediameteren, og z settes til 1.</p></div>
 <details class="lesmer">
 <summary>Les mer: forklaring og figurer</summary>
 <p class="lead">Skjæredata velges i en fast rekkefølge: først materialet, så operasjonen, så verktøyet. Tallene fra tabellen er et startpunkt. Sponene, lyden og slitasjen forteller hvordan du skal justere.</p>
@@ -997,7 +997,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Turtall og tid</h4><b>n = <span class="br"><span><i class="br-h">(</i>v<sub>c</sub> · 1000<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span></b><b>v<sub>f</sub> = f · n</b><b>T = <span class="br"><span>L</span><i class="br-h">/</i><span><i class="br-h">(</i>f · n<i class="br-h">)</i></span></span></b></div>
     <div><h4>Spon</h4><b>Q = v<sub>c</sub> · a<sub>p</sub> · f</b><span>cm³/min</span><b>h = f · sin κ<sub>r</sub></b><span>spontykkelse</span></div>
     <div><h4>Kraft og effekt</h4><b>F<sub>c</sub> = k<sub>c</sub> · a<sub>p</sub> · f</b><b>P<sub>c</sub> = <span class="br"><span><i class="br-h">(</i>v<sub>c</sub> · a<sub>p</sub> · f · k<sub>c</sub><i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>60 000<i class="br-h">)</i></span></span></b><span>kW</span><b>P<sub>mot</sub> = <span class="br"><span>P<sub>c</sub></span><i class="br-h">/</i><span>η</span></span></b></div>
-    <div><h4>Ruhet</h4><b>R<sub>t</sub> ≈ f² / (8 · r<sub>ε</sub>)</b><span>dobbel mating gir fire ganger høyere rygger</span></div>
+    <div><h4>Ruhet</h4><b>R<sub>t</sub> ≈ <span class="br"><span>f²</span><i class="br-h">/</i><span><i class="br-h">(</i>8 · r<sub>ε</sub><i class="br-h">)</i></span></span></b><span>dobbel mating gir fire ganger høyere rygger</span></div>
   </div>
   <div class="hurtig-u">a<sub>p</sub> skjæredybde (mm) · f mating (mm/omdr) · k<sub>c</sub> spesifikk skjærkraft (N/mm²) · r<sub>ε</sub> nesradius (mm)</div>
 </div>
@@ -1040,7 +1040,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <h3>Spesifikk skjærkraft k<sub>c</sub></h3>
 <p>k<sub>c</sub> er kraften som trengs per mm² spontverrsnitt. Den øker når sponet blir tynnere, fordi en større del av arbeidet går med til å deformere materialet nær eggen. Derfor oppgis k<sub>c1.1</sub> (for h = 1 mm og b = 1 mm) og eksponenten m<sub>c</sub>, og k<sub>c</sub> = k<sub>c1.1</sub> · h<sup>−m<sub>c</sub></sup>.</p>
 <h3>Hvorfor mating og nesradius gir ruhet</h3>
-<p>Nesradien setter et avtrykk for hver omdreining, forskjøvet med matingen f. Mellom avtrykkene står det igjen små rygger. Høyden er R<sub>t</sub> ≈ f² / (8 · r<sub>ε</sub>): dobbel mating gir fire ganger så høye rygger, mens dobbel nesradius halverer dem.</p>
+<p>Nesradien setter et avtrykk for hver omdreining, forskjøvet med matingen f. Mellom avtrykkene står det igjen små rygger. Høyden er R<sub>t</sub> ≈ <span class="br"><span>f²</span><i class="br-h">/</i><span><i class="br-h">(</i>8 · r<sub>ε</sub><i class="br-h">)</i></span></span>: dobbel mating gir fire ganger så høye rygger, mens dobbel nesradius halverer dem.</p>
 <figure class="fig">
   <svg id="m3a-rfig" viewBox="0 0 600 260" role="img" aria-label="Nesradien lager bølger i overflaten for hver omdreining"></svg>
   <div class="ctrl"><button class="chip play" id="m3a-rplay" type="button"></button><span class="small muted">Profilen sett i snitt langs emnet.</span></div>
@@ -1098,14 +1098,14 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
 <details class="lesmer">
 <summary>Les mer: forklaring og figurer</summary>
-<p class="lead">En konus er bestemt av to diametre og lengden mellom dem. Konisiteten C = (D − d) / L skrives som 1 : x. Vinkelen du stiller inn på maskinen, er den halve konusvinkelen α/2, der tan(α/2) = (D − d) / (2 · L).</p>
+<p class="lead">En konus er bestemt av to diametre og lengden mellom dem. Konisiteten C = <span class="br"><span><i class="br-h">(</i>D − d<i class="br-h">)</i></span><i class="br-h">/</i><span>L</span></span> skrives som 1 : x. Vinkelen du stiller inn på maskinen, er den halve konusvinkelen α/2, der tan(α/2) = <span class="br"><span><i class="br-h">(</i>D − d<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>2 · L<i class="br-h">)</i></span></span>.</p>
 <h3>Metoder</h3>
 <figure class="fig">
   <svg id="m3a-kfig" viewBox="0 0 600 440" role="img" aria-label="Fire metoder for konusdreiing"></svg>
   <figcaption>Konusen er tegnet brattere enn vanlig for å vise prinsippet.</figcaption>
 </figure>
 <h3>Kalkulator: forskyvning av pinoldokken</h3>
-<p>Når hele emnet ligger skrått mellom spissene, gir forskyvningen S en konus over hele emnelengden. Er konusen bare en del av emnet, må S regnes på hele lengden mellom spissene: S = (D − d) · L<sub>tot</sub> / (2 · L).</p>
+<p>Når hele emnet ligger skrått mellom spissene, gir forskyvningen S en konus over hele emnelengden. Er konusen bare en del av emnet, må S regnes på hele lengden mellom spissene: S = <span class="br"><span>(D − d) · L<sub>tot</sub></span><i class="br-h">/</i><span><i class="br-h">(</i>2 · L<i class="br-h">)</i></span></span>.</p>
 <h3>Sponverrsnitt</h3>
 <p>Sponets tverrsnitt er A = a<sub>p</sub> · f. Det samme arealet kan være tykt og smalt eller tynt og bredt, avhengig av innstillingsvinkelen κ<sub>r</sub>:</p>
 <figure class="fig">
@@ -1252,7 +1252,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <p>Slipeskiva tåler bare en bestemt periferihastighet. Over den kan sentrifugalkraften sprenge skiva. Maks hastighet (m/s) og maks turtall står på skiva eller etiketten. Ingen av dem skal overskrides. Den samme maskinen kan ha skiver med ulik grense, så sjekk hver gang du skifter skive.</p>
 <figure class="fig">
   <svg id="m3a-gfig" viewBox="0 0 600 220" role="img" aria-label="Slipeskive og emne ved rundsliping med hastighetene vs og vw"></svg>
-  <figcaption>Ved rundsliping roterer både skive og emne. Forholdet q = v<sub>s</sub> / v<sub>w</sub> (begge i samme enhet) styrer hvor mye hvert korn tar.</figcaption>
+  <figcaption>Ved rundsliping roterer både skive og emne. Forholdet q = <span class="br"><span>v<sub>s</sub></span><i class="br-h">/</i><span>v<sub>w</sub></span></span> (begge i samme enhet) styrer hvor mye hvert korn tar.</figcaption>
 </figure>
 <p>Høy q (rask skive, langsomt emne) gir små spon per korn og fin overflate, men mer varme. Lav q gir grovere sliping med større fare for at skiva slites ujevnt. Veiledende: q ≈ 60–80 ved grovsliping og 80–120 ved finsliping.</p>
 </details>
@@ -1469,7 +1469,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <div class="chips" id="m3b-gch"></div>
 </div>
 <div class="tbl" id="m3b-gmet"></div>
-<p class="small muted">Bor for skjærende gjengebor etter ISO 2306 / DIN 336 og DIN 13. Lillediameter D<sub>1</sub> for toleranse 6H etter ISO 965-2 (for M1–M1,4 er øvre grense ikke tatt med). Gjengeprosent = (D − d) / (1,299 · P) · 100 %. Bor for formende gjengebor er regneverdien D − 0,45 · P. Produsentene runder av til 0,05 mm og oppgir litt ulike verdier (for eksempel M10: 9,25–9,3 mm). Bruk produsentens tabell for formende gjengebor.</p>
+<p class="small muted">Bor for skjærende gjengebor etter ISO 2306 / DIN 336 og DIN 13. Lillediameter D<sub>1</sub> for toleranse 6H etter ISO 965-2 (for M1–M1,4 er øvre grense ikke tatt med). Gjengeprosent = <span class="br"><span><i class="br-h">(</i>D − d<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>1,299 · P<i class="br-h">)</i></span></span> · 100 %. Bor for formende gjengebor er regneverdien D − 0,45 · P. Produsentene runder av til 0,05 mm og oppgir litt ulike verdier (for eksempel M10: 9,25–9,3 mm). Bruk produsentens tabell for formende gjengebor.</p>
 <div class="tbl" id="m3b-gun"></div>
 <p class="small muted">Bor for UNC og UNF (ca. 75 % gjenge) etter ASME B1.1 / Machinery's Handbook. Nummer- og bokstavbor er amerikanske borserier. mm-boret er den vanlige metriske erstatningen.</p>
 <h3>Typer gjengebor</h3>
@@ -1541,7 +1541,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <div class="hurtig-g">
     <div><h4>Enkel deling 40 : 1</h4><b>n<sub>k</sub> = <span class="br"><span>40</span><i class="br-h">/</i><span>N</span></span></b><span>sveivomdreininger per deling</span></div>
     <div><h4>Vinkeldeling</h4><b>n<sub>k</sub> = <span class="br"><span>α</span><i class="br-h">/</i><span>9°</span></span></b><span>1 omdreining = 9°</span></div>
-    <div><h4>Eksempel</h4><span>N = 6: 40 / 6 = 6 ⅔ = 6 omdreininger + 12 hull på 18-hullsirkelen</span></div>
+    <div><h4>Eksempel</h4><span>N = 6: <span class="br"><span>40</span><i class="br-h">/</i><span>6</span></span> = 6 ⅔ = 6 omdreininger + 12 hull på 18-hullsirkelen</span></div>
   </div>
   <div class="hurtig-u">N antall delinger · α vinkel (°)</div>
 </div>
@@ -1587,7 +1587,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="m3-nomogram">
   <div class="topic-h"><span class="tno">3.13</span><h3>Nomogrammer</h3><a class="up" href="#maskinering" aria-label="Til innholdet i emne 3">↑ Innhold</a></div>
-  <p class="lead">Et nomogram er en grafisk regnetabell. I stedet for å regne n = v<sub>c</sub> · 1000 / (π · D) leser du turtallet rett av diagrammet. Det var vanlig på manuelle maskiner, og diagrammet viser godt hvordan turtall, diameter og skjærehastighet henger sammen.</p>
+  <p class="lead">Et nomogram er en grafisk regnetabell. I stedet for å regne n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span> leser du turtallet rett av diagrammet. Det var vanlig på manuelle maskiner, og diagrammet viser godt hvordan turtall, diameter og skjærehastighet henger sammen.</p>
 
 <h3>Slik leser du nomogrammet</h3>
 <ol class="m3b-steps">
@@ -1865,7 +1865,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <p>Trykk på en fugeform for å se mål og begreper.</p>
 <h3>Begreper</h3>
 <ul class="s4x-ul">
-  <li><b>α / β:</b> stor nok til at elektroden eller pistolen kommer ned og buen smelter begge kanter. Større vinkel gir mer tilsett, mer varme og mer krymping.</li>
+  <li><b><span class="br"><span>α</span><i class="br-h">/</i><span>β</span></span>:</b> stor nok til at elektroden eller pistolen kommer ned og buen smelter begge kanter. Større vinkel gir mer tilsett, mer varme og mer krymping.</li>
   <li><b>b:</b> gir plass til at rotstrengen trenger gjennom. For liten spalte gir manglende gjennombrenning, for stor gir gjennombrenning og stor rotvulst.</li>
   <li><b>c:</b> en liten steg tåler varmen fra rotstrengen uten å brenne igjennom. Uten rotflate (c = 0) brenner man lett hull.</li>
   <li><b>X og K</b> sveises fra begge sider. De bruker omtrent halvparten av tilsettet til en V-fuge og gir mindre vinkelvridning fordi krympingen balanseres.</li>
@@ -2146,7 +2146,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <svg id="s4x-w-fig" viewBox="0 0 600 260" role="img" aria-label="Slipt wolframspiss med spissvinkel, sliperetning og bueform"></svg>
   <div class="ctrl"><span class="chips" id="s4x-w-ang" style="margin:0"><button class="chip" type="button" data-a="20" aria-pressed="false">20°</button><button class="chip" type="button" data-a="30" aria-pressed="true">30°</button><button class="chip" type="button" data-a="60" aria-pressed="false">60°</button><button class="chip" type="button" data-a="90" aria-pressed="false">90°</button></span></div>
   <div id="s4x-w-ftxt" class="small" aria-live="polite"></div>
-  <figcaption>Spisslengde L = d / (2 · tan(θ/2)). En spiss med lengde 2–2,5 × d gir ca. 22–28°. Liten spissvinkel: bred bue, lite innbrenning, kort levetid. Stor spissvinkel: smal bue, dypere innbrenning, lengre levetid. Ved høy strøm gir en liten avflatning i tuppen at spissen ikke smelter av.</figcaption>
+  <figcaption>Spisslengde L = <span class="br"><span>d</span><i class="br-h">/</i><span><i class="br-h">(</i>2 · tan(θ/2)<i class="br-h">)</i></span></span>. En spiss med lengde 2–2,5 × d gir ca. 22–28°. Liten spissvinkel: bred bue, lite innbrenning, kort levetid. Stor spissvinkel: smal bue, dypere innbrenning, lengre levetid. Ved høy strøm gir en liten avflatning i tuppen at spissen ikke smelter av.</figcaption>
 </figure>
 <p>Ved AC på aluminium med moderne inverter brukes en litt butt spiss. På eldre transformatormaskiner smeltes en kule på ren wolfram (WP) eller zirkonium (WZr).</p>
 </details>
@@ -2379,7 +2379,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="out" id="s4x-sb-out" aria-live="polite"></div>
 </div>
-<p class="small muted">Fjæringsfaktor K<sub>f</sub> = α<sub>etter</sub> / α<sub>under last</sub> gjelder for samme materiale, tykkelse og radius.</p>
+<p class="small muted">Fjæringsfaktor K<sub>f</sub> = <span class="br"><span>α<sub>etter</sub></span><i class="br-h">/</i><span>α<sub>under last</sub></span></span> gjelder for samme materiale, tykkelse og radius.</p>
 <h3>Valsing</h3>
 <div class="calc" id="s4x-va-calc">
   <div class="fields">
@@ -2409,7 +2409,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <h3>Bøyetillegg og utfoldet lengde</h3>
 <p>Bøyetillegget er buelengden av nøytralaksen: <b>BA = <span class="br"><span><i class="br-h">(</i>π · (r + K · t) · α<i class="br-h">)</i></span><i class="br-h">/</i><span>180</span></span></b>. Med ytre mål A og B (til skjæringen av yttersidene) er utfoldet lengde <b>L = A + B − 2 · (r + t) · tan(α/2) + BA</b>. For 90° blir det L = A + B − 2(r + t) + BA.</p>
 <h3>Minste bøyeradius</h3>
-<p>Er radien for liten, sprekker yttersiden fordi strekket blir større enn materialet tåler. Strekket i ytterfiberen er omtrent ε = t / (2r + t). Bøy helst på tvers av valseretningen; langs valseretningen trengs større radius.</p>
+<p>Er radien for liten, sprekker yttersiden fordi strekket blir større enn materialet tåler. Strekket i ytterfiberen er omtrent ε = <span class="br"><span>t</span><i class="br-h">/</i><span><i class="br-h">(</i>2r + t<i class="br-h">)</i></span></span>. Bøy helst på tvers av valseretningen; langs valseretningen trengs større radius.</p>
 <h3>Fjæring</h3>
 <p>Etter bøying fjærer platen litt tilbake fordi den elastiske delen av deformasjonen går tilbake. Fjæringen øker med flytegrensen og med forholdet r/t, og minker med økende E-modul. Rustfritt og høyfast stål fjærer mer enn S235; aluminium fjærer mye fordi E-modulen er lav. Kompenser ved å overbøye: bøy en prøve, mål, og regn ut.</p>
 <h3>Valsing</h3>
@@ -2507,7 +2507,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <h3>Velger: styrke og bruddkraft</h3>
 <p>Bruddkraften er strekkfastheten ganger spenningsarealet: F<sub>m</sub> = A<sub>s</sub> · R<sub>m,min</sub>. Spenningsarealet A<sub>s</sub> ligger mellom midtdiameter og lillediameter, fordi gjengen bærer litt mer enn bare kjernen.</p>
 <h3>Spenningsareal A<sub>s</sub> og minste bruddkraft</h3>
-<p class="note">A<sub>s</sub> = π/4 · ((d<sub>2</sub> + d<sub>3</sub>) / 2)², der d<sub>2</sub> = d − 0,6495P (midtdiameter) og d<sub>3</sub> = d − 1,2269P (lillediameter på bolt).</p>
+<p class="note">A<sub>s</sub> = π/4 · (<span class="br"><span><i class="br-h">(</i>d<sub>2</sub> + d<sub>3</sub><i class="br-h">)</i></span><i class="br-h">/</i><span>2</span></span>)², der d<sub>2</sub> = d − 0,6495P (midtdiameter) og d<sub>3</sub> = d − 1,2269P (lillediameter på bolt).</p>
 <h3>Mutre: fasthetsklasser etter ISO 898-2</h3>
 <p>Mutterklassen er ett tall, og det er lik første tall i skrueklassen den passer til. En mutter i klasse 8 skal brukes med skruer opp til 8.8. En mutter med høyere klasse kan alltid brukes, men aldri en lavere. Grunnen er at et overbelastet skrueforband skal ryke i skruen, der feilen synes. Avriving av gjengene i mutteren kan skje gradvis og uten forvarsel.</p>
 <h3>Rustfritt: A2 og A4 etter ISO 3506</h3>
@@ -2675,7 +2675,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <div class="tbl" id="e5a-kfit"></div>
 <p class="small muted">Kilebredden b har toleranse h9. Feder for glidende nav (aksialt forskyvbart) kalles glidefeder.</p>
 <h3>Flatetrykk på kilen</h3>
-<div class="note"><p>Kraft på kilen: F<sub>t</sub> = 2T / d. Flatetrykk mot navet: p = F<sub>t</sub> / ((h − t<sub>1</sub>) · l<sub>t</sub> · i · φ), der l<sub>t</sub> er bærende lengde (form A: l − b, form B: l), i = antall kiler og φ = 1 for én kile, 0,75 for to kiler (de deler ikke lasten helt likt). Navet er som regel svakest, fordi bærehøyden der er minst.</p></div>
+<div class="note"><p>Kraft på kilen: F<sub>t</sub> = <span class="br"><span>2T</span><i class="br-h">/</i><span>d</span></span>. Flatetrykk mot navet: p = <span class="br"><span>F<sub>t</sub></span><i class="br-h">/</i><span><i class="br-h">(</i>(h − t<sub>1</sub>) · l<sub>t</sub> · i · φ<i class="br-h">)</i></span></span>, der l<sub>t</sub> er bærende lengde (form A: l − b, form B: l), i = antall kiler og φ = 1 for én kile, 0,75 for to kiler (de deler ikke lasten helt likt). Navet er som regel svakest, fordi bærehøyden der er minst.</p></div>
 <div class="calc">
   <div class="fields">
     <div class="row2">
@@ -2733,7 +2733,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <div class="hurtig-h">Hurtigoppslag</div>
   <div class="hurtig-g">
     <div><h4>Utveksling</h4><b>i = <span class="br"><span>d<sub>2</sub></span><i class="br-h">/</i><span>d<sub>1</sub></span></span> = <span class="br"><span>n<sub>1</sub></span><i class="br-h">/</i><span>n<sub>2</sub></span></span></b><span>d = datumdiameter</span></div>
-    <div><h4>Reimlengde</h4><b>L ≈ 2C + π(D + d)/2 + (D − d)² / (4C)</b></div>
+    <div><h4>Reimlengde</h4><b>L ≈ 2C + π(D + d)/2 + <span class="br"><span>(D − d)²</span><i class="br-h">/</i><span><i class="br-h">(</i>4C<i class="br-h">)</i></span></span></b></div>
     <div><h4>Reimhastighet</h4><b>v = <span class="br"><span><i class="br-h">(</i>π · d · n<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>60 000<i class="br-h">)</i></span></span></b><span>m/s, d i mm</span></div>
     <div><h4>Omslutning lille skive</h4><b>β = 180° − 2 · arcsin(<span class="br"><span><i class="br-h">(</i>D − d<i class="br-h">)</i></span><i class="br-h">/</i><span>2C</span></span>)</b></div>
     <div><h4>Stramming</h4><span>Ca. 16 mm nedbøyning per 1000 mm spenn med produsentens testkraft</span></div>
@@ -2744,10 +2744,10 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <div class="tbl" id="e5b-vprof"></div>
 <p class="small muted">d<sub>d,min</sub> = minste datumdiameter på skiva. Profilmål etter DIN 2215 (klassiske) og DIN 7753-1 / ISO 4184 (smale). Minste skivediameter for smale reimer er fra DIN 7753; for klassiske reimer er den <b>veiledende</b>, og produsentene oppgir litt ulike verdier (f.eks. A 71–75, C 180–200). Noen DIN 2215-tabeller oppgir høyde 20 mm for D. Klassiske reimer bestilles ofte etter innvendig lengde L<sub>i</sub>, smale etter datumlengde L<sub>d</sub>: sjekk hvilken lengde som står på reima.</p>
 <h3>Utveksling, reimlengde og akseavstand</h3>
-<div class="note"><p><b>Utveksling:</b> i = d<sub>2</sub> / d<sub>1</sub> = n<sub>1</sub> / n<sub>2</sub> (d = datumdiameter, n i o/min). Reimhastigheten er lik på begge skivene, så den store skiva går saktere.<br>
-<b>Reimlengde (datum):</b> L ≈ 2C + π(D + d)/2 + (D − d)² / (4C), der C er akseavstanden, D stor og d liten skive.<br>
-<b>Reimhastighet:</b> v = π · d · n / 60 000 (m/s, med d i mm).<br>
-<b>Omslutningsvinkel på lille skive:</b> β = 180° − 2 · arcsin((D − d) / (2C)).</p></div>
+<div class="note"><p><b>Utveksling:</b> i = <span class="br"><span>d<sub>2</sub></span><i class="br-h">/</i><span>d<sub>1</sub></span></span> = <span class="br"><span>n<sub>1</sub></span><i class="br-h">/</i><span>n<sub>2</sub></span></span> (d = datumdiameter, n i o/min). Reimhastigheten er lik på begge skivene, så den store skiva går saktere.<br>
+<b>Reimlengde (datum):</b> L ≈ 2C + π(D + d)/2 + <span class="br"><span>(D − d)²</span><i class="br-h">/</i><span><i class="br-h">(</i>4C<i class="br-h">)</i></span></span>, der C er akseavstanden, D stor og d liten skive.<br>
+<b>Reimhastighet:</b> v = <span class="br"><span>π · d · n</span><i class="br-h">/</i><span>60 000</span></span> (m/s, med d i mm).<br>
+<b>Omslutningsvinkel på lille skive:</b> β = 180° − 2 · arcsin(<span class="br"><span><i class="br-h">(</i>D − d<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>2C<i class="br-h">)</i></span></span>).</p></div>
 <div class="calc">
   <div class="fields">
     <div class="field"><label for="e5b-rp">Reimprofil</label><select id="e5b-rp"></select></div>
@@ -2795,7 +2795,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <figcaption>Sett ovenfra (de tre første) og fra siden (vridning). Grense for kilereim er ca. 0,5° vinkelfeil, for tannreim strengere, ca. 0,25° (veiledende). Kontroller igjen etter at motoren er trukket til.</figcaption>
 </figure>
 <h3>Tannreim</h3>
-<p>Tannreim (synkronreim) overfører kraft med tenner, ikke friksjon. Den sluror derfor ikke, og brukes der fasen må holdes: CNC-akser, kamaksler, posisjonering. Utvekslingen er i = z<sub>2</sub> / z<sub>1</sub> (antall tenner på skivene). Profilen angis med deling: T5 og T10 (DIN 7721, trapes), AT5/AT10 og HTD 3M, 5M, 8M, 14M (runde tenner, tallet er delingen i mm). Reim og skive må ha samme profil og deling.</p>
+<p>Tannreim (synkronreim) overfører kraft med tenner, ikke friksjon. Den sluror derfor ikke, og brukes der fasen må holdes: CNC-akser, kamaksler, posisjonering. Utvekslingen er i = <span class="br"><span>z<sub>2</sub></span><i class="br-h">/</i><span>z<sub>1</sub></span></span> (antall tenner på skivene). Profilen angis med deling: T5 og T10 (DIN 7721, trapes), AT5/AT10 og HTD 3M, 5M, 8M, 14M (runde tenner, tallet er delingen i mm). Reim og skive må ha samme profil og deling.</p>
 <ul class="e5b-list">
   <li>Krever mindre forspenning enn kilereim, men nøyaktigere oppretting. Én av skivene har flenser som holder reima på plass.</li>
   <li>Minst ca. 6 tenner i inngrep på den lille skiva (veiledende), ellers hopper reima over tenner.</li>
@@ -2930,11 +2930,11 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <h3>Diametral pitch og modul</h3>
 <p>Tommebaserte tannhjul angis med diametral pitch DP = antall tenner per tomme delesirkeldiameter. Omregning: <b>m = <span class="br"><span>25,4</span><i class="br-h">/</i><span>DP</span></span></b>. DP 10 tilsvarer m = 2,54 mm, som ikke går sammen med m 2,5. Circular pitch CP (deling i tommer) gir m = 25,4 · CP / π.</p>
 <h3>Skrå tannhjul</h3>
-<p>Tennene står i vinkelen β mot aksen. Flere tenner er i inngrep samtidig, så hjulene går roligere og tar mer last, men gir en aksialkraft som lagrene må ta. Verktøyet og tannprofilen er normert i normalsnittet, derfor regner man med <b>normalmodul m<sub>n</sub></b>: d = m<sub>n</sub> · z / cos β, og a = m<sub>n</sub>(z<sub>1</sub> + z<sub>2</sub>) / (2 cos β). To skrå hjul på parallelle aksler må ha samme β, men motsatt stigning (høyre/venstre).</p>
+<p>Tennene står i vinkelen β mot aksen. Flere tenner er i inngrep samtidig, så hjulene går roligere og tar mer last, men gir en aksialkraft som lagrene må ta. Verktøyet og tannprofilen er normert i normalsnittet, derfor regner man med <b>normalmodul m<sub>n</sub></b>: d = m<sub>n</sub> · z / cos β, og a = m<sub>n</sub><span class="br"><span><i class="br-h">(</i>z<sub>1</sub> + z<sub>2</sub><i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>2 cos β<i class="br-h">)</i></span></span>. To skrå hjul på parallelle aksler må ha samme β, men motsatt stigning (høyre/venstre).</p>
 <h3>Snekkedrift</h3>
 <p>Snekke og snekkehjul har kryssende aksler (normalt 90°) og gir stor utveksling i ett trinn: <b>i = <span class="br"><span>z<sub>2</sub></span><i class="br-h">/</i><span><i class="br-h">(</i>antall innganger<i class="br-h">)</i></span></span></b> på snekka. Et hjul med 40 tenner og en eninngangs snekke gir i = 40. Eninngangs snekke med liten stigningsvinkel kan være selvsperrende (hjulet kan ikke drive snekka), men virkningsgraden er da lav og det blir mye varme. Selvsperring må ikke brukes som eneste brems.</p>
 <h3>Koniske tannhjul</h3>
-<p>Koniske tannhjul overfører bevegelse mellom aksler som krysser hverandre, oftest 90°. Utvekslingen er i = z<sub>2</sub> / z<sub>1</sub>. Modulen angis på den ytre (største) delesirkelen. Spissene til kjeglene må møtes i samme punkt, så aksialinnstillingen med mellomlegg er viktig for riktig tannanlegg.</p>
+<p>Koniske tannhjul overfører bevegelse mellom aksler som krysser hverandre, oftest 90°. Utvekslingen er i = <span class="br"><span>z<sub>2</sub></span><i class="br-h">/</i><span>z<sub>1</sub></span></span>. Modulen angis på den ytre (største) delesirkelen. Spissene til kjeglene må møtes i samme punkt, så aksialinnstillingen med mellomlegg er viktig for riktig tannanlegg.</p>
 </details>
 </div>
 <div class="topic" id="e5-koner">
@@ -3231,7 +3231,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Betegnelse</h4><span>08B-1: 08 = deling i sekstendels tommer (8/16" = 12,7 mm) · B = europeisk serie · 1 = enkel kjede</span></div>
     <div><h4>Nedheng</h4><span>Slakk part ca. 2 % av akseavstanden (500 mm → ca. 10 mm)</span></div>
     <div><h4>Utslitt</h4><span>Kjeden er forlenget mer enn 3 %: bytt kjede, og som regel kjedehjulene også</span></div>
-    <div><h4>Utveksling</h4><span>Som for tannhjul: i = z<sub>2</sub> / z<sub>1</sub> (tenner på kjedehjulene)</span></div>
+    <div><h4>Utveksling</h4><span>Som for tannhjul: i = <span class="br"><span>z<sub>2</sub></span><i class="br-h">/</i><span>z<sub>1</sub></span></span> (tenner på kjedehjulene)</span></div>
   </div>
 </div>
 <h3>Vanlige størrelser (ISO 606, B-serien)</h3>
@@ -3612,7 +3612,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <p>Toleranser etter ISO 2903 / DIN 103-3 gis på midtdiameteren. <span class="mono">7H/7e</span> er middels klasse og det vanlige for ledeskruer og spindler. <span class="mono">8H/8e</span> er grov klasse for enklere bruk og når gjengen kan bli skitten. Bokstaven e gir et fast avvik på bolten, slik at det alltid er klaring på flankene. Flergjengede skruer flytter seg langt per omdreining og brukes for rask bevegelse, men de er ikke selvlåsende.</p>
 <h3>Selvlåsing</h3>
-<p>Brett ut én gjengegang, så får du et skråplan med lengde π · d<sub>2</sub> og høyde P<sub>h</sub>. Stigningsvinkelen er tan φ = P<sub>h</sub> / (π · d<sub>2</sub>). Friksjonsvinkelen for flankene er tan ρ′ = µ / cos 15°. Gjengen er <b>selvlåsende</b> når φ &lt; ρ′: lasten kan da ikke skru seg ned av seg selv. Virkningsgraden ved løfting er η = tan φ / tan(φ + ρ′), og en selvlåsende gjenge har alltid η under 50 %.</p>
+<p>Brett ut én gjengegang, så får du et skråplan med lengde π · d<sub>2</sub> og høyde P<sub>h</sub>. Stigningsvinkelen er tan φ = <span class="br"><span>P<sub>h</sub></span><i class="br-h">/</i><span><i class="br-h">(</i>π · d<sub>2</sub><i class="br-h">)</i></span></span>. Friksjonsvinkelen for flankene er tan ρ′ = µ / cos 15°. Gjengen er <b>selvlåsende</b> når φ &lt; ρ′: lasten kan da ikke skru seg ned av seg selv. Virkningsgraden ved løfting er η = tan φ / tan(φ + ρ′), og en selvlåsende gjenge har alltid η under 50 %.</p>
 <figure class="fig">
   <svg id="g6t-incl" viewBox="0 0 600 240" role="img" aria-label="Utbrettet gjengegang som skråplan med stigningsvinkel og friksjonsvinkel"></svg>
   <figcaption>Stigningsvinkelen φ (heltrukken) sammenlignet med friksjonsvinkelen ρ′ (stiplet). Så lenge φ ligger under ρ′, holder friksjonen lasten. Moment for å løfte lasten: T = F · d<sub>2</sub>/2 · tan(φ + ρ′), uten friksjon i anlegget.</figcaption>
@@ -3839,7 +3839,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <h3>Emnerør og presisjonsrør: utvalg</h3>
 <figure class="fig">
   <svg id="m7x-rfig" viewBox="0 0 600 260" role="img" aria-label="Tverrsnitt av rør med ytterdiameter, innerdiameter og veggtykkelse"></svg>
-  <figcaption>Tverrsnittet tegnes i riktig forhold. Arealet er ringen mellom de to sirklene: A = π · (D² − d²) / 4 = π · (D − T) · T.</figcaption>
+  <figcaption>Tverrsnittet tegnes i riktig forhold. Arealet er ringen mellom de to sirklene: A = <span class="br"><span>π · (D² − d²)</span><i class="br-h">/</i><span>4</span></span> = π · (D − T) · T.</figcaption>
 </figure>
 <div class="filter">
   <span class="chips" id="m7x-rstd" style="margin:0"><button class="chip" type="button" data-k="" aria-pressed="true">Alle</button><button class="chip" type="button" data-k="P" aria-pressed="false">EN 10305-1</button><button class="chip" type="button" data-k="S" aria-pressed="false">EN 10297-1</button><button class="chip" type="button" data-k="R" aria-pressed="false">EN 10220 rør</button></span>
@@ -3884,7 +3884,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <dl class="kv" style="margin-bottom:14px">
   <div><dt>I<sub>y</sub> (cm⁴)</dt><dd style="font-family:var(--body);font-size:14px">Stivhet ved bøying om sterk akse. Bestemmer nedbøyningen.</dd></div>
-  <div><dt>W<sub>y</sub> (cm³)</dt><dd style="font-family:var(--body);font-size:14px">Elastisk motstandsmoment. Spenning σ = M / W.</dd></div>
+  <div><dt>W<sub>y</sub> (cm³)</dt><dd style="font-family:var(--body);font-size:14px">Elastisk motstandsmoment. Spenning σ = <span class="br"><span>M</span><i class="br-h">/</i><span>W</span></span>.</dd></div>
   <div><dt>I<sub>z</sub>, W<sub>z</sub></dt><dd style="font-family:var(--body);font-size:14px">Det samme om svak akse (sideveis).</dd></div>
 </dl>
 <div class="filter">
@@ -4122,13 +4122,13 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
       <tr><td class="txt">1 US gal/min</td><td>3,7854 l/min</td></tr>
     </tbody></table></div></div>
     <div><h3>Formler</h3><div class="tbl"><table><thead><tr><th style="text-align:left">Størrelse</th><th style="text-align:left">Formel</th></tr></thead><tbody>
-      <tr><td class="txt">Stempelareal</td><td class="txt">A = π · D² / 4</td></tr>
-      <tr><td class="txt">Ringareal (stangside)</td><td class="txt">A<sub>r</sub> = π · (D² − d²) / 4</td></tr>
+      <tr><td class="txt">Stempelareal</td><td class="txt">A = <span class="br"><span>π · D²</span><i class="br-h">/</i><span>4</span></span></td></tr>
+      <tr><td class="txt">Ringareal (stangside)</td><td class="txt">A<sub>r</sub> = <span class="br"><span>π · (D² − d²)</span><i class="br-h">/</i><span>4</span></span></td></tr>
       <tr><td class="txt">Kraft</td><td class="txt">F = p · A · η &nbsp;(F i N, p i N/mm², A i mm²)</td></tr>
-      <tr><td class="txt">Hastighet</td><td class="txt">v = Q / A</td></tr>
+      <tr><td class="txt">Hastighet</td><td class="txt">v = <span class="br"><span>Q</span><i class="br-h">/</i><span>A</span></span></td></tr>
       <tr><td class="txt">Volumstrøm</td><td class="txt">Q = A · v = V<sub>g</sub> · n · η<sub>v</sub></td></tr>
-      <tr><td class="txt">Hydraulisk effekt</td><td class="txt">P (kW) = p (bar) · Q (l/min) / 600</td></tr>
-      <tr><td class="txt">Pascals lov</td><td class="txt">F₁ / A₁ = F₂ / A₂</td></tr>
+      <tr><td class="txt">Hydraulisk effekt</td><td class="txt">P (kW) = p (bar) · <span class="br"><span>Q (l/min)</span><i class="br-h">/</i><span>600</span></span></td></tr>
+      <tr><td class="txt">Pascals lov</td><td class="txt"><span class="br"><span>F₁</span><i class="br-h">/</i><span>A₁</span></span> = <span class="br"><span>F₂</span><i class="br-h">/</i><span>A₂</span></span></td></tr>
     </tbody></table></div></div>
   </div>
 <h3>Sylinderkraft og hastighet</h3>
@@ -4147,7 +4147,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     </div>
     <div class="out" id="hp-out" aria-live="polite"></div>
   </div>
-<div class="note"><p><b>Formler:</b> P(kW) = p(bar) · Q(l/min) / (600 · η) &nbsp;·&nbsp; v = Q / A &nbsp;·&nbsp; rørdiameter d = √(4Q / (π · v)). Anbefalt strømningshastighet: sugeledning 0,5–1,5 m/s, returledning 2–4 m/s, trykkledning 3–6 m/s.</p></div>
+<div class="note"><p><b>Formler:</b> P(kW) = p(bar) · <span class="br"><span>Q(l/min)</span><i class="br-h">/</i><span><i class="br-h">(</i>600 · η<i class="br-h">)</i></span></span> &nbsp;·&nbsp; v = <span class="br"><span>Q</span><i class="br-h">/</i><span>A</span></span> &nbsp;·&nbsp; rørdiameter d = √(4Q / (π · v)). Anbefalt strømningshastighet: sugeledning 0,5–1,5 m/s, returledning 2–4 m/s, trykkledning 3–6 m/s.</p></div>
 <div class="two">
     <div><h3>Viskositet (ISO VG)</h3><div class="tbl" id="hy-vg"></div></div>
     <div><h3>Renhet (ISO 4406)</h3><div class="tbl" id="hy-clean"></div></div>
@@ -4162,7 +4162,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <p>Hydraulikk og pneumatikk bruker de samme grunnformlene. Trykket virker på stempelarealet og gir kraft, og volumstrømmen fyller sylinderen og gir hastighet.</p>
 <p class="lead">Hydraulikk bruker olje som praktisk talt ikke lar seg komprimere. Det gir store krefter og nøyaktig styring. Pumpen lager strøm (l/min), og trykket bygges opp av motstanden i systemet.</p>
 <h3>Pascals lov: liten kraft blir stor kraft</h3>
-<p>Trykket er det samme overalt i oljen. Kraften <b>F₁</b> på det <b>lille stempelet (1)</b> gir trykket p = F₁ / A₁. Det samme trykket virker på det <b>store stempelet (2)</b>, som derfor får kraften F₂ = p · A₂. Kraften øker i samme forhold som arealene, men det store stempelet går tilsvarende kortere: s₂ = s₁ · A₁ / A₂.</p>
+<p>Trykket er det samme overalt i oljen. Kraften <b>F₁</b> på det <b>lille stempelet (1)</b> gir trykket p = <span class="br"><span>F₁</span><i class="br-h">/</i><span>A₁</span></span>. Det samme trykket virker på det <b>store stempelet (2)</b>, som derfor får kraften F₂ = p · A₂. Kraften øker i samme forhold som arealene, men det store stempelet går tilsvarende kortere: s₂ = <span class="br"><span>s₁ · A₁</span><i class="br-h">/</i><span>A₂</span></span>.</p>
 <figure class="fig">
     <svg id="fig-pas" viewBox="0 0 600 300" role="img" aria-label="Hydraulisk jekk med lite stempel 1 og stort stempel 2"></svg>
     <div class="ctrl"><button class="chip play" id="pas-play" type="button"></button></div>
@@ -4300,7 +4300,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div class="ctrl"><label for="ohm-u" class="small muted" style="min-width:90px">Spenning U</label><input type="range" id="ohm-u" min="0" max="24" step="0.5" value="12" style="flex:1;min-width:140px"><span id="ohm-uo" class="mono" style="min-width:64px;text-align:right"></span></div>
     <div class="ctrl"><label for="ohm-r" class="small muted" style="min-width:90px">Motstand R</label><input type="range" id="ohm-r" min="1" max="100" step="1" value="20" style="flex:1;min-width:140px"><span id="ohm-ro" class="mono" style="min-width:64px;text-align:right"></span></div>
     <div class="ctrl"><button class="chip play" id="ohm-play" type="button"></button><button class="chip" id="ohm-demo-u" type="button">Demo: øk U</button><button class="chip" id="ohm-demo-r" type="button">Demo: øk R</button></div>
-    <dl class="kv"><div><dt>Strøm I = U / R</dt><dd id="ohm-i"></dd></div><div><dt>Effekt P = U · I</dt><dd id="ohm-p"></dd></div></dl>
+    <dl class="kv"><div><dt>Strøm I = <span class="br"><span>U</span><i class="br-h">/</i><span>R</span></span></dt><dd id="ohm-i"></dd></div><div><dt>Effekt P = U · I</dt><dd id="ohm-p"></dd></div></dl>
     <svg id="fig-ohm-graph" viewBox="0 0 600 240" role="img" aria-label="Graf over strøm mot spenning for ulike motstander"></svg>
     <figcaption>«Demo: øk U» holder R fast, så strømmen øker i takt med spenningen. «Demo: øk R» holder U fast, så strømmen faller.</figcaption>
   </figure>
@@ -4500,7 +4500,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <li>Finn en gruppe motstander som ligger <b>rent i serie</b> (samme strøm, ingen avgreining mellom dem) eller <b>rent i parallell</b> (koplet mellom de samme to punktene).</li>
   <li>Regn ut én erstatningsmotstand for gruppen og tegn kretsen på nytt.</li>
   <li>Gjenta til det er én motstand igjen. Det er totalmotstanden.</li>
-  <li>Gå baklengs for å finne strøm og spenning i hver motstand: I = U / R<sub>t</sub> gjennom kretsen, deretter spenningsfall og grenstrømmer.</li>
+  <li>Gå baklengs for å finne strøm og spenning i hver motstand: I = <span class="br"><span>U</span><i class="br-h">/</i><span>R<sub>t</sub></span></span> gjennom kretsen, deretter spenningsfall og grenstrømmer.</li>
 </ol>
 <figure class="fig">
   <svg id="el9a-mx-fig" viewBox="0 0 600 230" role="img" aria-label="Kretsen tegnet på nytt for hvert forenklingstrinn"></svg>
@@ -4542,7 +4542,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <div class="hurtig" aria-label="Hurtigoppslag">
   <div class="hurtig-h">Hurtigoppslag</div>
   <div class="hurtig-g">
-    <div><h4>Kapasitans: C = Q / U</h4><b>C = <span class="br"><span>Q</span><i class="br-h">/</i><span>U</span></span></b><span>C i F, Q i coulomb (C = A · s), U i V</span><b>C = <span class="br"><span><i class="br-h">(</i>ε₀ · ε<sub>r</sub> · A<i class="br-h">)</i></span><i class="br-h">/</i><span>d</span></span></b><span>platekondensator. A i m², d i m</span><b>ε₀ = 8,854 · 10⁻¹² F/m</b><span>permittiviteten i vakuum</span><b>1 µF = 1000 nF = 10⁶ pF</b><span>vanlige enheter</span></div>
+    <div><h4>Kapasitans: C = <span class="br"><span>Q</span><i class="br-h">/</i><span>U</span></span></h4><b>C = <span class="br"><span>Q</span><i class="br-h">/</i><span>U</span></span></b><span>C i F, Q i coulomb (C = A · s), U i V</span><b>C = <span class="br"><span><i class="br-h">(</i>ε₀ · ε<sub>r</sub> · A<i class="br-h">)</i></span><i class="br-h">/</i><span>d</span></span></b><span>platekondensator. A i m², d i m</span><b>ε₀ = 8,854 · 10⁻¹² F/m</b><span>permittiviteten i vakuum</span><b>1 µF = 1000 nF = 10⁶ pF</b><span>vanlige enheter</span></div>
     <div><h4>Serie- og parallellkopling</h4><b>C = C₁ + C₂ + C₃</b><span>parallell</span><b><span class="br"><span>1</span><i class="br-h">/</i><span>C</span></span> = <span class="br"><span>1</span><i class="br-h">/</i><span>C₁</span></span> + <span class="br"><span>1</span><i class="br-h">/</i><span>C₂</span></span> + <span class="br"><span>1</span><i class="br-h">/</i><span>C₃</span></span></b><span>serie</span><b>W = ½ · C · U²</b><span>lagret energi i J (W · s)</span><b>U₁ = <span class="br"><span>Q</span><i class="br-h">/</i><span>C₁</span></span></b><span>spenning over hver i serie</span></div>
     <div><h4>Opplading og utlading</h4><b>τ = R · C</b><span>tidskonstant i s, med R i Ω og C i F</span><b>u<sub>C</sub> = U · (1 − e<sup>−t/τ</sup>)</b><span>opplading</span><b>u<sub>C</sub> = U · e<sup>−t/τ</sup></b><span>utlading</span><b>i = <span class="br"><span>U</span><i class="br-h">/</i><span>R</span></span> · e<sup>−t/τ</sup></b><span>strømmen i begge tilfeller</span></div>
   </div>
@@ -4780,7 +4780,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <summary>Les mer: forklaring og animasjoner</summary>
 <p class="lead">En motor trekker mer strøm enn effekten alene skulle tilsi. Spolene i motoren trenger et magnetfelt, og energien i feltet pendler fram og tilbake mellom nettet og motoren to ganger hver periode. Den pendlende delen gjør ikke noe arbeid, men den går gjennom kabler, sikringer og transformatorer.</p>
 <h3>Aktiv, reaktiv og tilsynelatende effekt</h3>
-<p>Sammenhengen er S² = P² + Q² og cos φ = P / S. I trefase er U linjespenningen (for eksempel 400 V) og I linjestrømmen.</p>
+<p>Sammenhengen er S² = P² + Q² og cos φ = <span class="br"><span>P</span><i class="br-h">/</i><span>S</span></span>. I trefase er U linjespenningen (for eksempel 400 V) og I linjestrømmen.</p>
 <h3>Effekttrekanten</h3>
 <p>P, Q og S danner en rettvinklet trekant. Vinkelen φ mellom P og S er den samme som faseforskyvningen mellom strøm og spenning. Figuren viser en last på 10 kW på 400 V trefase. Flytt glideren og se hva som skjer med S og strømmen når P er den samme.</p>
 <figure class="fig">
@@ -4789,7 +4789,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <figcaption>P er den samme hele tiden. Lavere cos φ gir mer reaktiv effekt Q, større S og dermed større strøm. Den stiplede streken viser strømmen ved cos φ = 1.</figcaption>
 </figure>
 <h3>Hvorfor dårlig cos φ gir større strøm</h3>
-<p>Strømmen må bære både P og Q, og den bestemmes av S: I = S / (√3 · U). Når cos φ blir lavere, blir S større for samme P, og strømmen øker med 1 / cos φ. Tapet i kablene er I² · R, så det øker med 1 / cos² φ. Halveres cos φ, dobles strømmen og tapet firedobles. Kabler, sikringer og transformatorer må dimensjoneres for den større strømmen, selv om nyttig effekt er den samme. Derfor tar nettselskapet betalt for reaktiv effekt hos store kunder, og derfor bør motorer ikke gå lenge på tomgang.</p>
+<p>Strømmen må bære både P og Q, og den bestemmes av S: I = <span class="br"><span>S</span><i class="br-h">/</i><span><i class="br-h">(</i>√3 · U<i class="br-h">)</i></span></span>. Når cos φ blir lavere, blir S større for samme P, og strømmen øker med 1 / cos φ. Tapet i kablene er I² · R, så det øker med 1 / cos² φ. Halveres cos φ, dobles strømmen og tapet firedobles. Kabler, sikringer og transformatorer må dimensjoneres for den større strømmen, selv om nyttig effekt er den samme. Derfor tar nettselskapet betalt for reaktiv effekt hos store kunder, og derfor bør motorer ikke gå lenge på tomgang.</p>
 <h3>Fasekompensering</h3>
 <p>En kondensator tar reaktiv effekt med motsatt fortegn av en spole. Plassert nær motoren leverer den det magnetfeltet trenger lokalt, så den reaktive strømmen slipper å gå gjennom hele nettet. Strømmen i kabelen foran kondensatoren går ned, mens motoren selv merker ingen forskjell.</p>
 <div class="el9b-eq">
@@ -4919,7 +4919,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <div><b><span class="br"><span>1</span><i class="br-h">/</i><span>L</span></span> = <span class="br"><span>1</span><i class="br-h">/</i><span>L₁</span></span> + <span class="br"><span>1</span><i class="br-h">/</i><span>L₂</span></span> + <span class="br"><span>1</span><i class="br-h">/</i><span>L₃</span></span></b><span>parallell</span></div>
 </div>
 <h3>Innkopling: τ = L / R</h3>
-<p>Når en spole koples til likespenning, stiger strømmen gradvis, fordi spolen induserer en motspenning. Etter én tidskonstant er strømmen 63 % av sluttverdien U / R, og etter 5τ er den regnet som full. Derfor trekker en kontaktor litt etter at spolen får spenning. Sluttstrømmen bestemmes bare av motstanden i tråden.</p>
+<p>Når en spole koples til likespenning, stiger strømmen gradvis, fordi spolen induserer en motspenning. Etter én tidskonstant er strømmen 63 % av sluttverdien <span class="br"><span>U</span><i class="br-h">/</i><span>R</span></span>, og etter 5τ er den regnet som full. Derfor trekker en kontaktor litt etter at spolen får spenning. Sluttstrømmen bestemmes bare av motstanden i tråden.</p>
 <figure class="fig">
   <svg id="el9a-ls-fig" viewBox="0 0 600 240" role="img" aria-label="Strømkurve ved innkopling av en spole"></svg>
   <div class="ctrl"><button class="chip" id="el9a-ls-go" type="button">Slå på</button><button class="chip play" id="el9a-ls-play" type="button"></button></div>
@@ -4930,7 +4930,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <figure class="fig">
   <svg id="el9a-fd-fig" viewBox="0 0 600 300" role="img" aria-label="Spole med og uten frigangsdiode og spenningskurve ved utkopling"></svg>
   <div class="ctrl"><span class="chips" id="el9a-fd-mode" style="margin:0"></span><button class="chip" id="el9a-fd-go" type="button">Slå av</button></div>
-  <figcaption>Illustrasjon, ikke i målestokk. Uten diode stiger spenningen over bryteren til den slår gjennom eller en gnist oppstår. Med diode går strømmen i ring gjennom dioden og avtar med τ = L / R. Ulempen er at releet slipper litt senere. For vekselspenningsspoler brukes RC-ledd eller varistor i stedet for diode.</figcaption>
+  <figcaption>Illustrasjon, ikke i målestokk. Uten diode stiger spenningen over bryteren til den slår gjennom eller en gnist oppstår. Med diode går strømmen i ring gjennom dioden og avtar med τ = <span class="br"><span>L</span><i class="br-h">/</i><span>R</span></span>. Ulempen er at releet slipper litt senere. For vekselspenningsspoler brukes RC-ledd eller varistor i stedet for diode.</figcaption>
 </figure>
 </details>
 </div>
@@ -5003,7 +5003,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <li><b>Virvelstrømprøving (ET):</b> en probe finner sprekker og måler belegg på ledende materialer.</li>
 </ul>
 <h3>Selvinduksjon</h3>
-<p>En spole induserer også spenning i seg selv når strømmen gjennom den endrer seg. Denne spenningen motvirker endringen: ved innkopling bremser den strømøkningen, ved utkopling prøver den å holde strømmen i gang. Med L = 0,5 H og en strøm på 0,5 A som brytes på 1 ms blir e = 0,5 · 0,5 / 0,001 = 250 V. Se <a href="#el9-spoler">spoler</a> for innkoplingsforløpet og frigangsdioden.</p>
+<p>En spole induserer også spenning i seg selv når strømmen gjennom den endrer seg. Denne spenningen motvirker endringen: ved innkopling bremser den strømøkningen, ved utkopling prøver den å holde strømmen i gang. Med L = 0,5 H og en strøm på 0,5 A som brytes på 1 ms blir e = <span class="br"><span>0,5 · 0,5</span><i class="br-h">/</i><span>0,001</span></span> = 250 V. Se <a href="#el9-spoler">spoler</a> for innkoplingsforløpet og frigangsdioden.</p>
 <div class="el9a-eq">
   <div><b>e = −<span class="br"><span><i class="br-h">(</i>L · Δi<i class="br-h">)</i></span><i class="br-h">/</i><span>Δt</span></span></b><span>selvindusert spenning i V</span></div>
 </div>
@@ -5070,13 +5070,13 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <p>Det som går ned i spenning, går opp i strøm. En 230/24 V-transformator som leverer 4 A, trekker litt over 0,4 A på primærsiden. Tapene er <b>jerntap</b> i kjernen, som er omtrent konstante også på tomgang, og <b>kobbertap</b> i viklingene, som øker med I². Store transformatorer har virkningsgrad godt over 95 %, små styrestrømstransformatorer lavere (veiledende).</p>
 <h3>Tomgang og kortslutningsspenning u<sub>k</sub></h3>
 <p><b>Tomgang:</b> Uten last trekker primærsiden bare en liten magnetiseringsstrøm, og sekundærspenningen er litt høyere enn merkespenningen, som gjelder ved full last.</p>
-<p><b>Kortslutningsspenning:</b> Kortslutt sekundærsiden og øk primærspenningen fra null til merkestrømmen går. Den spenningen, i prosent av merkespenningen, er u<sub>k</sub>. Lav u<sub>k</sub> gir lite spenningsfall under last, men stor kortslutningsstrøm: I<sub>k</sub> ≈ I<sub>N</sub> · 100 / u<sub>k</sub>. Fordelingstransformatorer har typisk u<sub>k</sub> rundt 4–6 % (veiledende), som gir kortslutningsstrøm på 15–25 ganger merkestrømmen. Sveisetransformatorer er bygd med stor u<sub>k</sub>, slik at strømmen holder seg begrenset når elektroden kortslutter.</p>
+<p><b>Kortslutningsspenning:</b> Kortslutt sekundærsiden og øk primærspenningen fra null til merkestrømmen går. Den spenningen, i prosent av merkespenningen, er u<sub>k</sub>. Lav u<sub>k</sub> gir lite spenningsfall under last, men stor kortslutningsstrøm: I<sub>k</sub> ≈ <span class="br"><span>I<sub>N</sub> · 100</span><i class="br-h">/</i><span>u<sub>k</sub></span></span>. Fordelingstransformatorer har typisk u<sub>k</sub> rundt 4–6 % (veiledende), som gir kortslutningsstrøm på 15–25 ganger merkestrømmen. Sveisetransformatorer er bygd med stor u<sub>k</sub>, slik at strømmen holder seg begrenset når elektroden kortslutter.</p>
 </details>
 </div>
 <div class="topic" id="el9-stjerne">
 <div class="topic-h"><span class="tno">9.11</span><h3>Stjerne- og trekantkopling</h3><a class="up" href="#elektro" aria-label="Til innholdet i emne 9">↑ Innhold</a></div>
 <h3>Fasespenning og linjespenning</h3>
-<p><b>Linjespenningen</b> U er spenningen mellom to faser. <b>Fasespenningen</b> U<sub>f</sub> er spenningen over én vikling. I et 400 V TN-nett er spenningen mellom fase og N 230 V, fordi 400 / √3 = 231 V.</p>
+<p><b>Linjespenningen</b> U er spenningen mellom to faser. <b>Fasespenningen</b> U<sub>f</sub> er spenningen over én vikling. I et 400 V TN-nett er spenningen mellom fase og N 230 V, fordi <span class="br"><span>400</span><i class="br-h">/</i><span>√3</span></span> = 231 V.</p>
 <div class="tbl el9b-tx" id="el9b-yd-t"></div>
 <h3>Effekt i stjerne og trekant</h3>
 <div class="calc">
@@ -5113,7 +5113,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <figcaption>L1 oransje, L2 svart, L3 grå. Animasjonen går 100 ganger saktere enn virkeligheten. U<sub>12</sub> = U<sub>1</sub> − U<sub>2</sub> ligger 30° foran U<sub>1</sub> og er √3 ganger så stor.</figcaption>
 </figure>
 <h3>Effekt i stjerne og trekant</h3>
-<p>Med samme motstand R i hvert element får hvert element √3 ganger høyere spenning i trekant enn i stjerne. Effekten i en motstand er U² / R, så den blir 3 ganger så stor. Linjestrømmen blir også 3 ganger så stor (√3 fra spenningen og √3 fra koblingen). Dette brukes i totrinns varmeelementer, og det er grunnen til at stjerne-trekant-start gir omtrent en tredjedel av startstrømmen. Selve stjerne-trekant-starten er vist under <a href="#motorstyring">Motorstyring</a>.</p>
+<p>Med samme motstand R i hvert element får hvert element √3 ganger høyere spenning i trekant enn i stjerne. Effekten i en motstand er <span class="br"><span>U²</span><i class="br-h">/</i><span>R</span></span>, så den blir 3 ganger så stor. Linjestrømmen blir også 3 ganger så stor (√3 fra spenningen og √3 fra koblingen). Dette brukes i totrinns varmeelementer, og det er grunnen til at stjerne-trekant-start gir omtrent en tredjedel av startstrømmen. Selve stjerne-trekant-starten er vist under <a href="#motorstyring">Motorstyring</a>.</p>
 </details>
 </div>
 <div class="topic" id="el9-motor">
@@ -5252,7 +5252,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <div class="topic" id="el9-tabeller">
 <div class="topic-h"><span class="tno">9.13</span><h3>Elektriske tabeller</h3><a class="up" href="#elektro" aria-label="Til innholdet i emne 9">↑ Innhold</a></div>
 <h3>Resistivitet og temperaturkoeffisient</h3>
-<p>Motstanden i en leder er R = ρ · L / A. Varme gir større motstand i metaller: R<sub>T</sub> = R<sub>20</sub> · (1 + α · (T − 20 °C)). For kobber gir 50 °C oppvarming rundt 20 % mer motstand.</p>
+<p>Motstanden i en leder er R = <span class="br"><span>ρ · L</span><i class="br-h">/</i><span>A</span></span>. Varme gir større motstand i metaller: R<sub>T</sub> = R<sub>20</sub> · (1 + α · (T − 20 °C)). For kobber gir 50 °C oppvarming rundt 20 % mer motstand.</p>
 <div class="tbl el9b-tx" id="el9b-rho-t"></div>
 <p class="small muted">Verdier ved 20 °C. Kobber og aluminium: standardverdier for ledermateriale (glødet kobber etter IEC 60028). Øvrige: tabellverdier for rene metaller og typiske legeringer (CRC Handbook of Chemistry and Physics). Legeringer varierer med sammensetning og er veiledende.</p>
 <h3>Standard tverrsnitt og AWG</h3>
@@ -5506,7 +5506,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Potenser</h4><b>aᵐ · aⁿ = aᵐ⁺ⁿ</b><b><span class="br"><span>aᵐ</span><i class="br-h">/</i><span>aⁿ</span></span> = aᵐ⁻ⁿ</b><b>(aᵐ)ⁿ = aᵐ·ⁿ</b><b>a⁰ = 1 &nbsp; a⁻ⁿ = <span class="br"><span>1</span><i class="br-h">/</i><span>aⁿ</span></span></b></div>
     <div><h4>Kvadratsetningene</h4><b>(a + b)² = a² + 2ab + b²</b><b>(a − b)² = a² − 2ab + b²</b><b>(a + b)(a − b) = a² − b²</b></div>
     <div><h4>Andregradslikning</h4><b>ax² + bx + c = 0</b><b>x = <span class="br"><span><i class="br-h">(</i>−b ± √(b² − 4ac)<i class="br-h">)</i></span><i class="br-h">/</i><span>2a</span></span></b></div>
-    <div><h4>Snu en formel</h4><span>Gjør det samme på begge sider til den ukjente står alene</span><b>n = <span class="br"><span><i class="br-h">(</i>v<sub>c</sub> · 1000<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span></b><span>fra v<sub>c</sub> = π · D · n / 1000</span></div>
+    <div><h4>Snu en formel</h4><span>Gjør det samme på begge sider til den ukjente står alene</span><b>n = <span class="br"><span><i class="br-h">(</i>v<sub>c</sub> · 1000<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span></b><span>fra v<sub>c</sub> = <span class="br"><span>π · D · n</span><i class="br-h">/</i><span>1000</span></span></span></div>
   </div>
 </div>
 <h3>Regnerekkefølge</h3>
@@ -5524,12 +5524,12 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <div class="tbl"><table class="ma10x-l">
   <thead><tr><th>Regel</th><th style="text-align:left">Formel</th><th style="text-align:left">Eksempel</th></tr></thead>
   <tbody>
-    <tr><td>Forkorte</td><td>(a · k) / (b · k) = a / b</td><td>12/16 = 3/4 (del på 4)</td></tr>
-    <tr><td>Utvide</td><td>a / b = (a · k) / (b · k)</td><td>3/8 = 6/16 (gang med 2)</td></tr>
-    <tr><td>Addere, subtrahere</td><td>a/n + b/n = (a + b) / n</td><td>3/8 + 5/16 = 6/16 + 5/16 = 11/16</td></tr>
-    <tr><td>Multiplisere</td><td>a/b · c/d = (a · c) / (b · d)</td><td>3/4 · 2/3 = 6/12 = 1/2</td></tr>
+    <tr><td>Forkorte</td><td><span class="br"><span><i class="br-h">(</i>a · k<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>b · k<i class="br-h">)</i></span></span> = <span class="br"><span>a</span><i class="br-h">/</i><span>b</span></span></td><td>12/16 = 3/4 (del på 4)</td></tr>
+    <tr><td>Utvide</td><td><span class="br"><span>a</span><i class="br-h">/</i><span>b</span></span> = <span class="br"><span><i class="br-h">(</i>a · k<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>b · k<i class="br-h">)</i></span></span></td><td>3/8 = 6/16 (gang med 2)</td></tr>
+    <tr><td>Addere, subtrahere</td><td>a/n + b/n = <span class="br"><span><i class="br-h">(</i>a + b<i class="br-h">)</i></span><i class="br-h">/</i><span>n</span></span></td><td>3/8 + 5/16 = 6/16 + 5/16 = 11/16</td></tr>
+    <tr><td>Multiplisere</td><td>a/b · c/d = <span class="br"><span><i class="br-h">(</i>a · c<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>b · d<i class="br-h">)</i></span></span></td><td>3/4 · 2/3 = 6/12 = 1/2</td></tr>
     <tr><td>Dividere</td><td>a/b : c/d = a/b · d/c</td><td>3/4 : 3/8 = 3/4 · 8/3 = 2</td></tr>
-    <tr><td>Blandet tall</td><td>h t/n = (h · n + t) / n</td><td>1 3/4 = 7/4</td></tr>
+    <tr><td>Blandet tall</td><td>h t/n = <span class="br"><span><i class="br-h">(</i>h · n + t<i class="br-h">)</i></span><i class="br-h">/</i><span>n</span></span></td><td>1 3/4 = 7/4</td></tr>
     <tr><td>Til desimaltall</td><td>teller : nevner</td><td>11/16 = 0,6875″ = 17,4625 mm</td></tr>
   </tbody>
 </table></div>
@@ -5551,7 +5551,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <tr><td>aⁿ / aᵐ = aⁿ⁻ᵐ</td><td>10⁶ / 10² = 10⁴</td><td class="txt">Samme grunntall: trekk fra eksponentene.</td></tr>
     <tr><td>(aⁿ)ᵐ = aⁿ·ᵐ</td><td>(10³)³ = 10⁹</td><td class="txt">1 m³ = 10⁹ mm³.</td></tr>
     <tr><td>(a · b)ⁿ = aⁿ · bⁿ</td><td>(2 · 5)² = 4 · 25 = 100</td><td class="txt">Potensen gjelder hver faktor i parentesen.</td></tr>
-    <tr><td>(a / b)ⁿ = aⁿ / bⁿ</td><td>π · (d/2)² = π · d² / 4</td><td class="txt">Derfor er sirkelarealet πr² = πd²/4.</td></tr>
+    <tr><td>(<span class="br"><span>a</span><i class="br-h">/</i><span>b</span></span>)ⁿ = aⁿ / bⁿ</td><td>π · (d/2)² = <span class="br"><span>π · d²</span><i class="br-h">/</i><span>4</span></span></td><td class="txt">Derfor er sirkelarealet πr² = πd²/4.</td></tr>
     <tr><td>a⁰ = 1</td><td>10⁰ = 1</td><td class="txt">Følger av aⁿ / aⁿ = aⁿ⁻ⁿ = a⁰ = 1.</td></tr>
     <tr><td>a⁻ⁿ = 1 / aⁿ</td><td>10⁻³ = 0,001</td><td class="txt">Negative eksponenter gir små tall (milli, mikro).</td></tr>
     <tr><td>a^(1/n) = ⁿ√a</td><td>8^(1/3) = ∛8 = 2</td><td class="txt">Kubikkrot: sidekanten i en terning med volum 8.</td></tr>
@@ -5568,7 +5568,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <tr><td>2. kvadratsetning baklengs</td><td>x² − 6x + 9 = (x − 3)²</td><td class="txt">Som over, men med minus i midtleddet.</td></tr>
     <tr><td>Konjugatsetningen</td><td>D² − d² = (D + d)(D − d)</td><td class="txt">Differansen mellom to kvadrater.</td></tr>
     <tr><td>Andregradsuttrykk</td><td>x² − 70x + 1200 = (x − 30)(x − 40)</td><td class="txt">ax² + bx + c = a(x − x₁)(x − x₂), der x₁ og x₂ er løsningene av likningen (se abc-formelen).</td></tr>
-    <tr><td>Forkorte brøk</td><td>(x² − 9) / (x − 3) = x + 3</td><td class="txt">Faktoriser telleren først: (x + 3)(x − 3) / (x − 3). Gjelder for x ≠ 3.</td></tr>
+    <tr><td>Forkorte brøk</td><td><span class="br"><span><i class="br-h">(</i>x² − 9<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>x − 3<i class="br-h">)</i></span></span> = x + 3</td><td class="txt">Faktoriser telleren først: <span class="br"><span>(x + 3)(x − 3)</span><i class="br-h">/</i><span><i class="br-h">(</i>x − 3<i class="br-h">)</i></span></span>. Gjelder for x ≠ 3.</td></tr>
   </tbody>
 </table></div>
 <h3>Likninger og å snu formler</h3>
@@ -5578,7 +5578,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <tr><td>+ a</td><td>− a</td><td>x + 5 = 12 → x = 7</td></tr>
     <tr><td>− a</td><td>+ a</td><td>x − 5 = 12 → x = 17</td></tr>
     <tr><td>· a</td><td>: a</td><td>4x = 12 → x = 3</td></tr>
-    <tr><td>: a (i nevneren)</td><td>· a</td><td>x / 4 = 3 → x = 12</td></tr>
+    <tr><td>: a (i nevneren)</td><td>· a</td><td><span class="br"><span>x</span><i class="br-h">/</i><span>4</span></span> = 3 → x = 12</td></tr>
     <tr><td>x²</td><td>√ (husk ±)</td><td>x² = 49 → x = ±7</td></tr>
     <tr><td>√x</td><td>opphøy i 2</td><td>√x = 3 → x = 9</td></tr>
   </tbody>
@@ -5698,13 +5698,13 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <div class="tbl"><table class="ma10x-l">
   <thead><tr><th>Spørsmål</th><th style="text-align:left">Formel</th><th style="text-align:left">Eksempel</th></tr></thead>
   <tbody>
-    <tr><td>Hvor mye er p % av G?</td><td>del = G · p / 100</td><td>15 % av 2400 kr = 360 kr</td></tr>
+    <tr><td>Hvor mye er p % av G?</td><td>del = <span class="br"><span>G · p</span><i class="br-h">/</i><span>100</span></span></td><td>15 % av 2400 kr = 360 kr</td></tr>
     <tr><td>Hvor mange % er del av G?</td><td>p = del / G · 100</td><td>36 kasserte av 1200 = 3 %</td></tr>
     <tr><td>Endring i %</td><td>p = (ny − gammel) / gammel · 100</td><td>80 → 92 kr/t = +15 %</td></tr>
-    <tr><td>Vekstfaktor ved økning</td><td>V = 1 + p / 100</td><td>+15 % → V = 1,15</td></tr>
-    <tr><td>Vekstfaktor ved nedgang</td><td>V = 1 − p / 100</td><td>−20 % → V = 0,80</td></tr>
+    <tr><td>Vekstfaktor ved økning</td><td>V = 1 + <span class="br"><span>p</span><i class="br-h">/</i><span>100</span></span></td><td>+15 % → V = 1,15</td></tr>
+    <tr><td>Vekstfaktor ved nedgang</td><td>V = 1 − <span class="br"><span>p</span><i class="br-h">/</i><span>100</span></span></td><td>−20 % → V = 0,80</td></tr>
     <tr><td>Ny verdi</td><td>ny = gammel · V</td><td>2400 · 1,15 = 2760</td></tr>
-    <tr><td>Opprinnelig verdi</td><td>gammel = ny / V</td><td>2760 / 1,15 = 2400</td></tr>
+    <tr><td>Opprinnelig verdi</td><td>gammel = <span class="br"><span>ny</span><i class="br-h">/</i><span>V</span></span></td><td><span class="br"><span>2760</span><i class="br-h">/</i><span>1,15</span></span> = 2400</td></tr>
     <tr><td>Flere endringer etter hverandre</td><td>V = V₁ · V₂ · …</td><td>+10 % og så −10 %: 1,10 · 0,90 = 0,99 → −1 %</td></tr>
   </tbody>
 </table></div>
@@ -5833,7 +5833,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <p>Prosent betyr hundredeler: 1 % = 0,01. Det som er viktig, er <b>hva</b> prosenten regnes av. En endring regnes alltid i prosent av den gamle verdien.</p>
 <p><b>Prosent eller prosentpoeng?</b> Går renten fra 4 % til 5 %, har den steget med 1 <b>prosentpoeng</b>, men med 25 <b>prosent</b> (1 er 25 % av 4). Prosentpoeng er differansen mellom to prosenttall. Prosent er den relative endringen.</p>
 <h3>Merverdiavgift (mva)</h3>
-<p>Alminnelig mva-sats i Norge er <b>25 %</b>, og den regnes av prisen <b>uten</b> mva. Derfor er mva-delen av en pris med mva bare 20 %: 25 / 125 = 0,20. Bedrifter fører priser eksklusive mva, mens privatkunder skal ha priser inklusive mva.</p>
+<p>Alminnelig mva-sats i Norge er <b>25 %</b>, og den regnes av prisen <b>uten</b> mva. Derfor er mva-delen av en pris med mva bare 20 %: <span class="br"><span>25</span><i class="br-h">/</i><span>125</span></span> = 0,20. Bedrifter fører priser eksklusive mva, mens privatkunder skal ha priser inklusive mva.</p>
 <h3>Rabatt</h3>
 <p>Rabatt trekkes fra listeprisen: <span class="mono">pris = listepris · (1 − <span class="br"><span>r</span><i class="br-h">/</i><span>100</span></span>)</span>. Flere rabatter etter hverandre ganges, de legges ikke sammen: 20 % og deretter 10 % gir 0,80 · 0,90 = 0,72, altså 28 % samlet rabatt, ikke 30 %. Mva legges på til slutt, av prisen etter rabatt.</p>
 <h3>Påslag, avanse og dekningsgrad</h3>
@@ -5841,7 +5841,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <div class="ma10x-f">Avanse (kr) = S − K<br>Påslag % = <span class="br"><span><i class="br-h">(</i>S − K<i class="br-h">)</i></span><i class="br-h">/</i><span>K</span></span> · 100 &nbsp; → &nbsp; S = K · (1 + <span class="br"><span>påslag</span><i class="br-h">/</i><span>100</span></span>)<br>DG % = <span class="br"><span><i class="br-h">(</i>S − K<i class="br-h">)</i></span><i class="br-h">/</i><span>S</span></span> · 100 &nbsp; → &nbsp; S = <span class="br"><span>K</span><i class="br-h">/</i><span><i class="br-h">(</i>1 − <span class="br"><span>DG</span><i class="br-h">/</i><span>100</span></span><i class="br-h">)</i></span></span><br>DG = <span class="br"><span>påslag</span><i class="br-h">/</i><span><i class="br-h">(</i>100 + påslag<i class="br-h">)</i></span></span> · 100 &nbsp;&nbsp; påslag = <span class="br"><span>DG</span><i class="br-h">/</i><span><i class="br-h">(</i>100 − DG<i class="br-h">)</i></span></span> · 100</div>
 <h3>Renter: enkel rente og rentes rente</h3>
 <p>Med <b>enkel rente</b> får du rente bare av startkapitalen, så renten blir like stor hvert år. Med <b>rentes rente</b> legges renten til kapitalen hvert år, og neste år får du rente også av renten. Det gir eksponentiell vekst.</p>
-<div class="ma10x-f">Enkel rente: &nbsp;K = K₀ · (1 + <span class="br"><span><i class="br-h">(</i>p · n<i class="br-h">)</i></span><i class="br-h">/</i><span>100</span></span>)<br>Rentes rente: K = K₀ · (1 + <span class="br"><span>p</span><i class="br-h">/</i><span>100</span></span>)ⁿ<br>Tommelfingerregel: kapitalen dobles etter omtrent 72 / p år</div>
+<div class="ma10x-f">Enkel rente: &nbsp;K = K₀ · (1 + <span class="br"><span><i class="br-h">(</i>p · n<i class="br-h">)</i></span><i class="br-h">/</i><span>100</span></span>)<br>Rentes rente: K = K₀ · (1 + <span class="br"><span>p</span><i class="br-h">/</i><span>100</span></span>)ⁿ<br>Tommelfingerregel: kapitalen dobles etter omtrent <span class="br"><span>72</span><i class="br-h">/</i><span>p</span></span> år</div>
 <figure class="fig">
   <svg id="ma10x-ri-svg" viewBox="0 0 600 280" role="img" aria-label="Graf over kapitalen med enkel rente og rentes rente"></svg>
   <div class="ma10x-legend"><span><i style="background:var(--accent)"></i>Rentes rente</span><span><i style="background:var(--ink-2)"></i>Enkel rente</span><span><i style="background:var(--zone)"></i>Startkapital</span></div>
@@ -5888,12 +5888,12 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <tr><td>Konstant faktor</td><td>c · f(x)</td><td>c · f′(x)</td><td>(5x²)′ = 10x</td></tr>
     <tr><td>Sum og differanse</td><td>f(x) ± g(x)</td><td>f′(x) ± g′(x)</td><td>(x³ − 3x)′ = 3x² − 3</td></tr>
     <tr><td>Produkt</td><td>f(x) · g(x)</td><td>f′ · g + f · g′</td><td>(x · sin x)′ = sin x + x cos x</td></tr>
-    <tr><td>Kvotient</td><td>f(x) / g(x)</td><td>(f′ · g − f · g′) / g²</td><td>(x / (x + 1))′ = 1 / (x + 1)²</td></tr>
+    <tr><td>Kvotient</td><td><span class="br"><span>f(x)</span><i class="br-h">/</i><span>g(x)</span></span></td><td><span class="br"><span><i class="br-h">(</i>f′ · g − f · g′<i class="br-h">)</i></span><i class="br-h">/</i><span>g²</span></span></td><td>(<span class="br"><span>x</span><i class="br-h">/</i><span><i class="br-h">(</i>x + 1<i class="br-h">)</i></span></span>)′ = <span class="br"><span>1</span><i class="br-h">/</i><span>(x + 1)²</span></span></td></tr>
     <tr><td>Kjerneregel</td><td>g(u(x))</td><td>g′(u) · u′(x)</td><td>((2x + 1)³)′ = 3(2x + 1)² · 2</td></tr>
-    <tr><td>Rot</td><td>√x</td><td>1 / (2√x)</td><td>Potensregelen med n = ½</td></tr>
+    <tr><td>Rot</td><td>√x</td><td><span class="br"><span>1</span><i class="br-h">/</i><span><i class="br-h">(</i>2√x<i class="br-h">)</i></span></span></td><td>Potensregelen med n = ½</td></tr>
     <tr><td>Eksponential</td><td>eˣ</td><td>eˣ</td><td>(e³ˣ)′ = 3e³ˣ (kjerneregel)</td></tr>
     <tr><td>Eksponential, grunntall a</td><td>aˣ</td><td>aˣ · ln a</td><td>(2ˣ)′ = 2ˣ · ln 2</td></tr>
-    <tr><td>Logaritme</td><td>ln x</td><td>1 / x</td><td>(ln 5x)′ = 1 / x</td></tr>
+    <tr><td>Logaritme</td><td>ln x</td><td><span class="br"><span>1</span><i class="br-h">/</i><span>x</span></span></td><td>(ln 5x)′ = <span class="br"><span>1</span><i class="br-h">/</i><span>x</span></span></td></tr>
     <tr><td>Sinus</td><td>sin x</td><td>cos x</td><td>x i radianer</td></tr>
     <tr><td>Cosinus</td><td>cos x</td><td>−sin x</td><td>x i radianer</td></tr>
     <tr><td>Tangens</td><td>tan x</td><td>1 / cos² x = 1 + tan² x</td><td>x i radianer</td></tr>
@@ -6033,7 +6033,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <dl class="kv" style="margin-bottom:14px">
   <div><dt>Stigningstall a</dt><dd>a = Δy / Δx</dd></div>
   <div><dt>Konstantledd b</dt><dd>y når x = 0</dd></div>
-  <div><dt>Gjennom to punkter</dt><dd>a = (y₂ − y₁) / (x₂ − x₁)</dd></div>
+  <div><dt>Gjennom to punkter</dt><dd>a = <span class="br"><span><i class="br-h">(</i>y₂ − y₁<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>x₂ − x₁<i class="br-h">)</i></span></span></dd></div>
   <div><dt>Deretter</dt><dd>b = y₁ − a · x₁</dd></div>
 </dl>
 <h3>Eksempler fra verkstedet</h3>
@@ -6042,7 +6042,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <tbody>
     <tr><td>Kostnad for en serie</td><td>K = 85 · x + 1500</td><td>85 kr per stykk</td><td>1500 kr oppstart (rigging, program)</td></tr>
     <tr><td>Temperatur</td><td>°F = 1,8 · °C + 32</td><td>1,8 °F per °C</td><td>32 °F ved 0 °C</td></tr>
-    <tr><td>Temperatur, omvendt</td><td>°C = (°F − 32) / 1,8</td><td>1 / 1,8 = 0,556</td><td>−17,8 °C ved 0 °F</td></tr>
+    <tr><td>Temperatur, omvendt</td><td>°C = <span class="br"><span><i class="br-h">(</i>°F − 32<i class="br-h">)</i></span><i class="br-h">/</i><span>1,8</span></span></td><td><span class="br"><span>1</span><i class="br-h">/</i><span>1,8</span></span> = 0,556</td><td>−17,8 °C ved 0 °F</td></tr>
     <tr><td>Lengdeutvidelse, stålbjelke 6 m</td><td>L = 0,072 · ΔT + 6000 (mm)</td><td>α · L₀ = 0,072 mm/K</td><td>6000 mm ved starttemperatur</td></tr>
     <tr><td>Fjær (Hookes lov)</td><td>F = k · s</td><td>fjærkonstant (N/mm)</td><td>0 (ingen kraft uten sammentrykking)</td></tr>
   </tbody>
@@ -6309,7 +6309,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 </figure>
 <p>sin og cos har <b>periode</b> 360° og svinger mellom −1 og 1. cos-grafen er sin-grafen forskjøvet 90°: cos v = sin(v + 90°). tan v = sin v / cos v har periode 180° og er ikke definert der cos v = 0, altså ved 90° og 270°. En vekselspenning følger samme form: u = û · sin(ωt), der û er toppverdien.</p>
 <h3>Radianer og grader</h3>
-<p>En radian er vinkelen der buen er like lang som radien. En hel omdreining er 2π radianer, fordi omkretsen er 2πr. Radianer gjør formlene enkle: buelengden er b = r · v og vinkelhastigheten ω = 2π · n / 60 (rad/s, n i o/min). Kalkulatoren må stå i riktig modus (DEG eller RAD).</p>
+<p>En radian er vinkelen der buen er like lang som radien. En hel omdreining er 2π radianer, fordi omkretsen er 2πr. Radianer gjør formlene enkle: buelengden er b = r · v og vinkelhastigheten ω = 2π · <span class="br"><span>n</span><i class="br-h">/</i><span>60</span></span> (rad/s, n i o/min). Kalkulatoren må stå i riktig modus (DEG eller RAD).</p>
 <div class="ma10x-f">rad = <span class="br"><span><i class="br-h">(</i>grader · π<i class="br-h">)</i></span><i class="br-h">/</i><span>180</span></span> &nbsp;&nbsp; grader = <span class="br"><span><i class="br-h">(</i>rad · 180<i class="br-h">)</i></span><i class="br-h">/</i><span>π</span></span> &nbsp;&nbsp; 1 rad = 57,2958°</div>
 <h3>Vilkårlige trekanter</h3>
 <p>Sinus, cosinus og tangens som sideforhold gjelder bare i rettvinklede trekanter. For alle trekanter bruker du sinussetningen og cosinussetningen. Store bokstaver er vinkler, og siden a står rett overfor vinkelen A.</p>
@@ -6489,7 +6489,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   </div>
   <div class="out" id="fy11a-pv-out" aria-live="polite"></div>
 </div>
-<p class="small muted">Skjærehastighet ved dreiing, fresing og boring oppgis i m/min: v<sub>c</sub> = π · d · n / 1000 (d i mm). Se kapittel 7 Skjæredata.</p>
+<p class="small muted">Skjærehastighet ved dreiing, fresing og boring oppgis i m/min: v<sub>c</sub> = <span class="br"><span>π · d · n</span><i class="br-h">/</i><span>1000</span></span> (d i mm). Se kapittel 7 Skjæredata.</p>
 <details class="lesmer">
 <summary>Les mer: forklaring og figurer</summary>
 <p class="lead">Fart sier hvor fort noe beveger seg, og akselerasjon sier hvor fort farten endrer seg. Med disse to størrelsene kan du regne ut bremselengder, falltider og hvor fort kanten på en slipeskive går.</p>
@@ -7140,7 +7140,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <div class="hurtig" aria-label="Hurtigoppslag">
   <div class="hurtig-h">Hurtigoppslag</div>
   <div class="hurtig-g">
-    <div><h4>Konsentrasjon</h4><b>m<sub>stoff</sub> / m<sub>løsning</sub> · 100 %</b><span>masseprosent</span><b>V<sub>stoff</sub> / V<sub>løsning</sub> · 100 %</b><span>volumprosent</span></div>
+    <div><h4>Konsentrasjon</h4><b><span class="br"><span>m<sub>stoff</sub></span><i class="br-h">/</i><span>m<sub>løsning</sub></span></span> · 100 %</b><span>masseprosent</span><b><span class="br"><span>V<sub>stoff</sub></span><i class="br-h">/</i><span>V<sub>løsning</sub></span></span> · 100 %</b><span>volumprosent</span></div>
     <div><h4>Fortynning</h4><b>C₁ · V₁ = C₂ · V₂</b></div>
     <div><h4>Refraktometer</h4><b>C = Brix · faktor</b><span>faktoren står i produktdatabladet</span></div>
     <div><h4>Blandingskorset</h4><b>V<sub>a</sub> : V<sub>b</sub> = (c − b) : (a − c)</b></div>
@@ -7400,13 +7400,13 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <div class="hurtig-g">
     <div><h4>Sammensatte flater</h4><b>x<sub>s</sub> = <span class="br"><span><i class="br-h">(</i>Σ(A · x)<i class="br-h">)</i></span><i class="br-h">/</i><span>ΣA</span></span></b><b>y<sub>s</sub> = <span class="br"><span><i class="br-h">(</i>Σ(A · y)<i class="br-h">)</i></span><i class="br-h">/</i><span>ΣA</span></span></b></div>
     <div><h4>Linjer og legemer</h4><b>x<sub>s</sub> = <span class="br"><span><i class="br-h">(</i>Σ(L · x)<i class="br-h">)</i></span><i class="br-h">/</i><span>ΣL</span></span></b><span>bøyd tråd</span><b>x<sub>s</sub> = <span class="br"><span><i class="br-h">(</i>Σ(m · x)<i class="br-h">)</i></span><i class="br-h">/</i><span>Σm</span></span></b><span>legemer</span></div>
-    <div><h4>Tipping</h4><b>tan θ<sub>k</sub> = <span class="br"><span>e</span><i class="br-h">/</i><span>h<sub>s</sub></span></span></b><span>tipper når tyngdepunktet passerer vippekanten</span><span>Kloss: tan θ<sub>k</sub> = b / h</span></div>
+    <div><h4>Tipping</h4><b>tan θ<sub>k</sub> = <span class="br"><span>e</span><i class="br-h">/</i><span>h<sub>s</sub></span></span></b><span>tipper når tyngdepunktet passerer vippekanten</span><span>Kloss: tan θ<sub>k</sub> = <span class="br"><span>b</span><i class="br-h">/</i><span>h</span></span></span></div>
   </div>
   <div class="hurtig-u">x<sub>s</sub>, y<sub>s</sub> tyngdepunkt · A areal · L lengde · m masse · e avstand til vippekant · h<sub>s</sub> høyde til tyngdepunkt</div>
 </div>
 <h3>Standardfigurer</h3>
 <div class="tbl" id="me12a-cgt"></div>
-<p class="small muted">Gjelder homogent materiale. Tynne skall: kjeglemantel h/3 og halvkuleskall r/2 fra grunnflaten. Kontroll: halvsirkel med r = 50 mm gir 4 · 50 / (3π) = 21,2 mm fra diameteren.</p>
+<p class="small muted">Gjelder homogent materiale. Tynne skall: kjeglemantel h/3 og halvkuleskall r/2 fra grunnflaten. Kontroll: halvsirkel med r = 50 mm gir <span class="br"><span>4 · 50</span><i class="br-h">/</i><span><i class="br-h">(</i>3π<i class="br-h">)</i></span></span> = 21,2 mm fra diameteren.</p>
 <h3>Kalkulator: sammensatt flate</h3>
 <p class="small muted">Opptil fire rektangler. x og y er nedre venstre hjørne, b er bredde og h er høyde, alt i mm. Delene skal ikke overlappe hverandre, og et hull må ligge inne i materialet. Standardverdiene er en vinkel L 100 × 100 × 20.</p>
 <div class="calc">
@@ -7528,7 +7528,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 <h3>Vinsj og talje</h3>
 <p>En <b>talje</b> deler lasten på flere tauparter. Med n bærende parter mellom øvre og nedre blokk blir trekkraften n ganger mindre, men du må trekke n ganger så mye tau:</p>
 <p class="me12a-eq"><b>F = <span class="br"><span>G</span><i class="br-h">/</i><span>n</span></span></b> (uten friksjon) &nbsp;&nbsp; tau trukket = n · løftehøyde</p>
-<p>Arbeidet blir det samme: F · n · h = G · h. Friksjon i skivene gjør at det trengs noe mer kraft i praksis, F = G / (n · η). Én fast skive alene (n = 1) sparer ingen kraft, den endrer bare retningen.</p>
+<p>Arbeidet blir det samme: F · n · h = G · h. Friksjon i skivene gjør at det trengs noe mer kraft i praksis, F = <span class="br"><span>G</span><i class="br-h">/</i><span><i class="br-h">(</i>n · η<i class="br-h">)</i></span></span>. Én fast skive alene (n = 1) sparer ingen kraft, den endrer bare retningen.</p>
 <figure class="fig">
   <svg id="me12a-tk" viewBox="0 0 600 340" role="img" aria-label="Talje med valgbart antall bærende parter, der lasten løftes og tauet trekkes"></svg>
   <div class="ctrl" id="me12a-tk-n"><span class="small muted">Bærende parter:</span><button class="chip" type="button" data-n="1" aria-pressed="false">1</button><button class="chip" type="button" data-n="2" aria-pressed="false">2</button><button class="chip" type="button" data-n="3" aria-pressed="false">3</button><button class="chip" type="button" data-n="4" aria-pressed="true">4</button></div>
@@ -7536,7 +7536,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <div class="ctrl"><button class="chip play" id="me12a-tk-go" type="button">▶ Løft 1 m</button></div>
   <figcaption>Tell tauene som går mellom øvre og nedre blokk (de nummererte). Trekktauet teller ikke, det går ned til hånden. Er tauenden festet i den nedre blokken, blir det et oddetall parter.</figcaption>
 </figure>
-<p>En <b>vinsj</b> bruker sveiv eller motor, gir og trommel. Kraften i tauet er momentet på trommelen delt på trommelradien: F<sub>tau</sub> = M<sub>trommel</sub> / r. Med håndsveiv blir F<sub>tau</sub> = F<sub>hånd</sub> · (R / r) · i · η, der R er sveivradien. Eksempel: R = 0,3 m, r = 0,05 m og i = 4 gir 24 ganger håndkraften uten tap. Merk at tauet ligger i flere lag på trommelen. Ytterste lag har større r og gir mindre trekkraft.</p>
+<p>En <b>vinsj</b> bruker sveiv eller motor, gir og trommel. Kraften i tauet er momentet på trommelen delt på trommelradien: F<sub>tau</sub> = <span class="br"><span>M<sub>trommel</sub></span><i class="br-h">/</i><span>r</span></span>. Med håndsveiv blir F<sub>tau</sub> = F<sub>hånd</sub> · (<span class="br"><span>R</span><i class="br-h">/</i><span>r</span></span>) · i · η, der R er sveivradien. Eksempel: R = 0,3 m, r = 0,05 m og i = 4 gir 24 ganger håndkraften uten tap. Merk at tauet ligger i flere lag på trommelen. Ytterste lag har større r og gir mindre trekkraft.</p>
 <p class="small muted">Løfteredskap skal være merket med arbeidsgrense (WLL) og kontrolleres jevnlig. Kalkylene her erstatter ikke det.</p>
 </details>
 </div>
@@ -7611,7 +7611,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   <figcaption>Skråplanet er 2 m langt med 8° helning, og tidene er regnet ut og vist i virkelig tid. Prosenten er andelen av energien som går til rotasjon. Ringen har all masse ytterst, så halve energien går til å rotere.</figcaption>
 </figure>
 <h3>Hvorfor en stor chuck bruker tid på å stoppe</h3>
-<p>Energien E = ½ · J · ω² må fjernes for å stoppe spindelen, og den blir til varme i bremsen eller sendes tilbake via frekvensomformeren. Med samme bremsemoment er stopptiden t = J · ω / M<sub>b</sub>.</p>
+<p>Energien E = ½ · J · ω² må fjernes for å stoppe spindelen, og den blir til varme i bremsen eller sendes tilbake via frekvensomformeren. Med samme bremsemoment er stopptiden t = <span class="br"><span>J · ω</span><i class="br-h">/</i><span>M<sub>b</sub></span></span>.</p>
 <ul>
   <li><b>Dobbelt turtall</b> gir fire ganger så mye energi og dobbel stopptid.</li>
   <li><b>Større diameter</b> slår hardt ut: Med samme tykkelse øker massen med D², og J = ½ · m · r² øker da med D⁴.</li>
@@ -7675,7 +7675,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   <div class="out" id="me12b-s-out" aria-live="polite"></div>
 </div>
 <p class="small muted">t: ved enkeltskjær den tynneste platen. Ved dobbeltskjær den minste av midtplaten og summen av de to ytre platene. Står gjengene i skjærflaten, er arealet mindre (spenningsarealet A<sub>s</sub>), og beregningen må gjøres med det. Skjærspenningen er ikke helt jevn over tverrsnittet. Formelen gir middelverdien, og sikkerhetsfaktoren dekker resten. Bolter i 8.8: R<sub>p0,2</sub> = 640 MPa (d ≤ 16) etter ISO 898-1.</p>
-<div class="note"><p><b>Sikkerhetsfaktor:</b> n = R<sub>e</sub> / σ sier hvor mange ganger lasten kan økes før materialet begynner å flyte. Hvor stor n må være, avhenger av hvor godt lasten er kjent og om den varierer eller kommer som støt. Se delemnet <i>Tillatte belastninger</i>.</p></div>
+<div class="note"><p><b>Sikkerhetsfaktor:</b> n = <span class="br"><span>R<sub>e</sub></span><i class="br-h">/</i><span>σ</span></span> sier hvor mange ganger lasten kan økes før materialet begynner å flyte. Hvor stor n må være, avhenger av hvor godt lasten er kjent og om den varierer eller kommer som støt. Se delemnet <i>Tillatte belastninger</i>.</p></div>
 <details class="lesmer">
 <summary>Les mer: forklaring og figurer</summary>
 <p class="lead">Fasthetslære handler om hvor mye en del tåler. Kraften fordeles over tverrsnittet og gir en <b>spenning</b> (N/mm² = MPa). Holder spenningen seg godt under flytegrensen R<sub>e</sub>, fjærer delen tilbake når lasten tas bort. Går den over, blir deformasjonen varig.</p>
@@ -7702,7 +7702,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   <figcaption>Rød stiplet linje markerer skjærflatene. Flatetrykket virker mellom boltens side og hullveggen, på den projiserte flaten d · t.</figcaption>
 </figure>
 <div class="me12b-fx">
-  <div><b>τ = <span class="br"><span>F</span><i class="br-h">/</i><span><i class="br-h">(</i>m · A<i class="br-h">)</i></span></span></b><span>skjærspenning. m = antall skjærflater (1 eller 2), A = π · d² / 4</span></div>
+  <div><b>τ = <span class="br"><span>F</span><i class="br-h">/</i><span><i class="br-h">(</i>m · A<i class="br-h">)</i></span></span></b><span>skjærspenning. m = antall skjærflater (1 eller 2), A = <span class="br"><span>π · d²</span><i class="br-h">/</i><span>4</span></span></span></div>
   <div><b>p = <span class="br"><span>F</span><i class="br-h">/</i><span><i class="br-h">(</i>d · t<i class="br-h">)</i></span></span></b><span>flatetrykk (hulltrykk) mot hullveggen. t = tykkelsen som tar kraften</span></div>
   <div><b>τ<sub>till</sub> ≈ 0,58 · σ<sub>till</sub></b><span>stål tåler omtrent 0,58 (= 1/√3) ganger så mye i skjær som i strekk</span></div>
 </div>
@@ -7795,7 +7795,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   </div>
   <div class="out" id="me12b-v-out" aria-live="polite"></div>
 </div>
-<p class="small muted">Tillatt τ for et overslag der bare momentet er kjent, velges lavt fordi bøying, kilespor og utmatting kommer i tillegg. Veiledende 20–40 MPa for vanlige akselstål (S355, C45). Ren statisk vridning kan regnes mot τ<sub>till</sub> = 0,58 · R<sub>e</sub> / n. Grense for vridningsvinkel er veiledende 0,25° per meter for transmisjonsaksler.</p>
+<p class="small muted">Tillatt τ for et overslag der bare momentet er kjent, velges lavt fordi bøying, kilespor og utmatting kommer i tillegg. Veiledende 20–40 MPa for vanlige akselstål (S355, C45). Ren statisk vridning kan regnes mot τ<sub>till</sub> = <span class="br"><span>0,58 · R<sub>e</sub></span><i class="br-h">/</i><span>n</span></span>. Grense for vridningsvinkel er veiledende 0,25° per meter for transmisjonsaksler.</p>
 <details class="lesmer">
 <summary>Les mer: forklaring og figurer</summary>
 <p class="lead">En aksel som overfører effekt, blir vridd. Skjærspenningen er null i senter og øker lineært ut til overflaten. Materialet nær senter gjør derfor lite nytte, og et rør er nesten like sterkt som en massiv aksel med samme ytterdiameter, men mye lettere.</p>
@@ -7803,8 +7803,8 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   <div><b>τ = <span class="br"><span>M<sub>v</sub></span><i class="br-h">/</i><span>W<sub>p</sub></span></span></b><span>vridningsspenning, MPa. M<sub>v</sub> i Nmm</span></div>
   <div><b>W<sub>p</sub> = <span class="br"><span><i class="br-h">(</i>π · d³<i class="br-h">)</i></span><i class="br-h">/</i><span>16</span></span></b><span>polart motstandsmoment, massiv aksel (≈ 0,196 · d³)</span></div>
   <div><b>W<sub>p</sub> = <span class="br"><span><i class="br-h">(</i>π · (D⁴ − d⁴)<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>16 · D<i class="br-h">)</i></span></span></b><span>rør, D = ytre og d = indre diameter</span></div>
-  <div><b>I<sub>p</sub> = <span class="br"><span><i class="br-h">(</i>π · d⁴<i class="br-h">)</i></span><i class="br-h">/</i><span>32</span></span></b><span>polart treghetsmoment, massiv. Rør: π · (D⁴ − d⁴) / 32</span></div>
-  <div><b>φ = <span class="br"><span><i class="br-h">(</i>M<sub>v</sub> · L<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>G · I<sub>p</sub><i class="br-h">)</i></span></span></b><span>vridningsvinkel i radianer. Grader = φ · 180 / π</span></div>
+  <div><b>I<sub>p</sub> = <span class="br"><span><i class="br-h">(</i>π · d⁴<i class="br-h">)</i></span><i class="br-h">/</i><span>32</span></span></b><span>polart treghetsmoment, massiv. Rør: <span class="br"><span>π · (D⁴ − d⁴)</span><i class="br-h">/</i><span>32</span></span></span></div>
+  <div><b>φ = <span class="br"><span><i class="br-h">(</i>M<sub>v</sub> · L<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>G · I<sub>p</sub><i class="br-h">)</i></span></span></b><span>vridningsvinkel i radianer. Grader = <span class="br"><span>φ · 180</span><i class="br-h">/</i><span>π</span></span></span></div>
   <div><b>M = <span class="br"><span><i class="br-h">(</i>9550 · P<i class="br-h">)</i></span><i class="br-h">/</i><span>n</span></span></b><span>moment i Nm fra effekt P (kW) og turtall n (o/min)</span></div>
 </div>
 <p>G er skjærmodulen: stål G ≈ 81 000 MPa, aluminium G ≈ 26 000 MPa. Merk at W<sub>p</sub> er dobbelt så stor som motstandsmomentet for bøying (π·d³/32) for samme sirkel.</p>
@@ -7862,7 +7862,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
 </figure>
 <h3>Løfteutstyr og lastsikring</h3>
 <p><b>WLL</b> (Working Load Limit, arbeidsgrense) er den største lasten utstyret er sertifisert for i et rett, loddrett løft. Bruddlasten er WLL ganger arbeidskoeffisienten. Koeffisienten er høyere for tekstil enn for stål, fordi tekstil tåler slitasje, kutt og varme dårligere.</p>
-<p>Med flere parter må hver part ta mer enn sin andel av lasten fordi den drar på skrå. Med vinkelen β mellom parten og loddlinjen blir kraften i hver part G / (antall parter · cos β). Ved 60° er kraften dobbelt så stor som ved loddrett løft. Over 60° fra loddlinjen (toppvinkel over 120°) skal ikke stropper brukes.</p>
+<p>Med flere parter må hver part ta mer enn sin andel av lasten fordi den drar på skrå. Med vinkelen β mellom parten og loddlinjen blir kraften i hver part <span class="br"><span>G</span><i class="br-h">/</i><span><i class="br-h">(</i>antall parter · cos β<i class="br-h">)</i></span></span>. Ved 60° er kraften dobbelt så stor som ved loddrett løft. Over 60° fra loddlinjen (toppvinkel over 120°) skal ikke stropper brukes.</p>
 <figure class="fig">
   <svg id="me12b-lf" viewBox="0 0 600 290" role="img" aria-label="To-parts stropp der kraften i partene øker med vinkelen"></svg>
   <div class="ctrl"><button class="chip play" id="me12b-lf-play" type="button"></button><label class="small muted" for="me12b-lf-g">Last (kg)</label><input id="me12b-lf-g" inputmode="decimal" value="1000" style="width:90px"></div>
@@ -7878,7 +7878,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   <div class="hurtig-h">Hurtigoppslag</div>
   <div class="hurtig-g">
     <div><h4>Euler</h4><b>F<sub>k</sub> = <span class="br"><span><i class="br-h">(</i>π² · E · I<i class="br-h">)</i></span><i class="br-h">/</i><span>L<sub>k</sub>²</span></span></b><span>I = minste treghetsmoment</span></div>
-    <div><h4>Slankhet</h4><b>λ = <span class="br"><span>L<sub>k</sub></span><i class="br-h">/</i><span>i</span></span></b><b>i = √(<span class="br"><span>I</span><i class="br-h">/</i><span>A</span></span>)</b><span>treghetsradius. Rund stang: i = d / 4</span></div>
+    <div><h4>Slankhet</h4><b>λ = <span class="br"><span>L<sub>k</sub></span><i class="br-h">/</i><span>i</span></span></b><b>i = √(<span class="br"><span>I</span><i class="br-h">/</i><span>A</span></span>)</b><span>treghetsradius. Rund stang: i = <span class="br"><span>d</span><i class="br-h">/</i><span>4</span></span></span></div>
     <div><h4>Tillatt last</h4><b>F<sub>till</sub> = <span class="br"><span>F<sub>k</sub></span><i class="br-h">/</i><span>n</span></span></b><span>n ≈ 3–5 i Euler-området</span></div>
   </div>
   <div class="hurtig-u">F<sub>k</sub> knekklast (N) · L<sub>k</sub> knekklengde (mm) · E (MPa) · I (mm⁴)</div>
@@ -7909,7 +7909,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
 <p class="lead">En lang, slank stav i trykk svikter ikke ved at materialet flyter, men ved at den plutselig bøyer ut til siden: den <b>knekker</b>. Knekklasten avhenger av stivheten E · I og av lengden i annen. Halv lengde gir fire ganger så stor knekklast.</p>
 <div class="me12b-fx">
   <div><b>F<sub>k</sub> = <span class="br"><span><i class="br-h">(</i>π² · E · I<i class="br-h">)</i></span><i class="br-h">/</i><span>L<sub>k</sub>²</span></span></b><span>Eulers knekklast, N. I = minste treghetsmoment, mm⁴</span></div>
-  <div><b>λ = <span class="br"><span>L<sub>k</sub></span><i class="br-h">/</i><span>i</span></span></b><span>slankhet. i = √(I / A) er treghetsradien, mm</span></div>
+  <div><b>λ = <span class="br"><span>L<sub>k</sub></span><i class="br-h">/</i><span>i</span></span></b><span>slankhet. i = √(<span class="br"><span>I</span><i class="br-h">/</i><span>A</span></span>) er treghetsradien, mm</span></div>
   <div><b>F<sub>till</sub> = <span class="br"><span>F<sub>k</sub></span><i class="br-h">/</i><span>n</span></span></b><span>tillatt trykkraft med sikkerhetsfaktor n</span></div>
 </div>
 <p>Staven knekker alltid om den svakeste aksen, så bruk det <b>minste</b> treghetsmomentet. For en IPE-bjelke er det I<sub>z</sub>, som er mye mindre enn I<sub>y</sub>. Knekklengden L<sub>k</sub> avhenger av hvordan endene er holdt:</p>
@@ -7919,13 +7919,13 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   <figcaption>Samme stav med fire ulike innfestinger. Lasten økes likt på alle. Tilfelle 1 knekker først, ved en firedel av lasten i tilfelle 2. Tilfelle 4 tåler fire ganger så mye som tilfelle 2. Utbøyningen er forstørret.</figcaption>
 </figure>
 <h3>Gyldighet: Euler, Tetmajer og Johnson</h3>
-<p>Euler forutsetter at materialet er elastisk helt til staven knekker. Det gjelder bare for slanke staver, der knekkspenningen er under proporsjonalitetsgrensen (omtrent 0,8 · R<sub>e</sub>). Grensen er λ<sub>0</sub> = π · √(E / σ<sub>p</sub>), som gir <b>λ<sub>0</sub> ≈ 105 for S235</b> og ≈ 85 for S355. Kortere staver regnes med <b>Tetmajer</b> (rett linje, S235: σ<sub>k</sub> = 310 − 1,14 · λ; S355: σ<sub>k</sub> = 335 − 0,62 · λ) eller med <b>Johnson-parabelen</b> σ<sub>k</sub> = R<sub>e</sub> − (R<sub>e</sub> · λ / 2π)² / E. Euler brukt på en kort stav gir altfor høy knekklast. Svært korte staver kontrolleres bare mot trykkspenningen σ = F/A ≤ R<sub>e</sub>/n.</p>
+<p>Euler forutsetter at materialet er elastisk helt til staven knekker. Det gjelder bare for slanke staver, der knekkspenningen er under proporsjonalitetsgrensen (omtrent 0,8 · R<sub>e</sub>). Grensen er λ<sub>0</sub> = π · √(<span class="br"><span>E</span><i class="br-h">/</i><span>σ<sub>p</sub></span></span>), som gir <b>λ<sub>0</sub> ≈ 105 for S235</b> og ≈ 85 for S355. Kortere staver regnes med <b>Tetmajer</b> (rett linje, S235: σ<sub>k</sub> = 310 − 1,14 · λ; S355: σ<sub>k</sub> = 335 − 0,62 · λ) eller med <b>Johnson-parabelen</b> σ<sub>k</sub> = R<sub>e</sub> − <span class="br"><span>(R<sub>e</sub> · λ / 2π)²</span><i class="br-h">/</i><span>E</span></span>. Euler brukt på en kort stav gir altfor høy knekklast. Svært korte staver kontrolleres bare mot trykkspenningen σ = F/A ≤ R<sub>e</sub>/n.</p>
 <p class="small muted">Veiledende sikkerhetsfaktor mot knekk: 3–5 i Euler-området, høyere ved usikker innspenning, eksentrisk last eller støt. Bærende stålkonstruksjoner dimensjoneres etter NS-EN 1993-1-1 med knekkurver, som tar med skjevheter og egenspenninger og gir lavere kapasitet enn Euler og Tetmajer.</p>
 <h3>Eksempel: stempelstangen i en hydraulikksylinder</h3>
 <p>En sylinder Ø80/36 mm på 180 bar gir skyvekraften F = p · A = 18 N/mm² · 5027 mm² ≈ 90,5 kN (se <a href="#hydraulikk">Hydraulikk</a>). Sylinderen er festet med ledd i begge ender (tilfelle 2), og ved fullt utslag er knekklengden omtrent 1000 mm. Regnes hele lengden som stempelstang (på den sikre siden):</p>
 <div class="me12b-fx">
-  <div><b>I = <span class="br"><span><i class="br-h">(</i>π · 36⁴<i class="br-h">)</i></span><i class="br-h">/</i><span>64</span></span> ≈ 82 450 mm⁴</b><span>i = d / 4 = 9 mm, λ = 1000 / 9 ≈ 111 (Euler gjelder)</span></div>
-  <div><b>F<sub>k</sub> = <span class="br"><span><i class="br-h">(</i>π² · 210 000 · 82 450<i class="br-h">)</i></span><i class="br-h">/</i><span>1000²</span></span> ≈ 171 kN</b><span>sikkerhet n = 171 / 90,5 ≈ 1,9</span></div>
+  <div><b>I = <span class="br"><span><i class="br-h">(</i>π · 36⁴<i class="br-h">)</i></span><i class="br-h">/</i><span>64</span></span> ≈ 82 450 mm⁴</b><span>i = <span class="br"><span>d</span><i class="br-h">/</i><span>4</span></span> = 9 mm, λ = <span class="br"><span>1000</span><i class="br-h">/</i><span>9</span></span> ≈ 111 (Euler gjelder)</span></div>
+  <div><b>F<sub>k</sub> = <span class="br"><span><i class="br-h">(</i>π² · 210 000 · 82 450<i class="br-h">)</i></span><i class="br-h">/</i><span>1000²</span></span> ≈ 171 kN</b><span>sikkerhet n = <span class="br"><span>171</span><i class="br-h">/</i><span>90,5</span></span> ≈ 1,9</span></div>
   <div><b>Ikke godt nok</b><span>Produsenter regner ofte med n = 3,5. Kortere slag, tykkere stang eller fast innfesting i bunnen trengs.</span></div>
 </div>
 <p class="small muted">Sylinderprodusenter (for eksempel Bosch Rexroth) oppgir tillatt slaglengde for hver stangdiameter og innfesting med sikkerhetsfaktor 3,5 mot knekk. Bruk produsentens diagram når det finnes.</p>
@@ -7937,7 +7937,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   <div class="hurtig-h">Hurtigoppslag</div>
   <div class="hurtig-g">
     <div><h4>Styrke</h4><b>σ<sub>maks</sub> = <span class="br"><span>M<sub>maks</sub></span><i class="br-h">/</i><span>W</span></span></b></div>
-    <div><h4>Stivhet</h4><b>f<sub>maks</sub> ≤ L / 300</b><span>vanlig krav for bjelker, veiledende</span></div>
+    <div><h4>Stivhet</h4><b>f<sub>maks</sub> ≤ <span class="br"><span>L</span><i class="br-h">/</i><span>300</span></span></b><span>vanlig krav for bjelker, veiledende</span></div>
     <div><h4>Fritt opplagt, punktlast midt på</h4><b>M = <span class="br"><span><i class="br-h">(</i>F · L<i class="br-h">)</i></span><i class="br-h">/</i><span>4</span></span></b><b>f = <span class="br"><span><i class="br-h">(</i>F · L³<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>48 · E · I<i class="br-h">)</i></span></span></b></div>
     <div><h4>Fritt opplagt, jevn last</h4><b>M = <span class="br"><span><i class="br-h">(</i>q · L²<i class="br-h">)</i></span><i class="br-h">/</i><span>8</span></span></b><b>f = <span class="br"><span><i class="br-h">(</i>5 · q · L⁴<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>384 · E · I<i class="br-h">)</i></span></span></b></div>
     <div><h4>Utkrager, punktlast i enden</h4><b>M = F · L</b><b>f = <span class="br"><span><i class="br-h">(</i>F · L³<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>3 · E · I<i class="br-h">)</i></span></span></b></div>
@@ -7971,7 +7971,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
 <p class="lead">En drager (bjelke) må være sterk nok, så bøyespenningen holder seg under tillatt verdi, og stiv nok, så den ikke synker mer enn tillatt. Ofte er det stivheten som bestemmer, særlig for lange spenn, fordi nedbøyningen øker med lengden i tredje eller fjerde potens.</p>
 <div class="me12b-fx">
   <div><b>σ<sub>maks</sub> = <span class="br"><span>M<sub>maks</sub></span><i class="br-h">/</i><span>W</span></span></b><span>største bøyespenning, MPa</span></div>
-  <div><b>f<sub>maks</sub> ≤ L / 300</b><span>vanlig krav til nedbøyning for bjelker (veiledende)</span></div>
+  <div><b>f<sub>maks</sub> ≤ <span class="br"><span>L</span><i class="br-h">/</i><span>300</span></span></b><span>vanlig krav til nedbøyning for bjelker (veiledende)</span></div>
 </div>
 <h3>Bjelkekalkulator</h3>
 <figure class="fig">
@@ -8714,10 +8714,10 @@ function renderTh(){
 }
 ["#th-l","#th-dt","#th-grip","#th-cl"].forEach(s=>$(s).oninput=renderTh);$("#th-mat").onchange=renderTh;renderTh();
 $("#phys-f").innerHTML=tblHTML(["Størrelse","Formel","Merknad"],[
-["Kraft","F = m · a","N, kg, m/s²"],["Tyngde","G = m · g","g = 9,81 m/s²"],["Trykk","p = F / A","1 bar = 0,1 N/mm²"],["Spenning","σ = F / A","N/mm² = MPa"],
-["Hookes lov","σ = E · ε","E: stål 210 GPa, aluminium 70 GPa"],["Arbeid","W = F · s","J = Nm"],["Effekt","P = W / t = F · v","W"],["Moment","M = F · r","Nm"],
-["Rotasjonseffekt","P = M · ω, ω = 2πn / 60","n i o/min"],["Periferihastighet","v = π · d · n / 60 000","m/s, d i mm"],["Friksjon","F = μ · N","μ stål mot stål tørt ≈ 0,15–0,2"],
-["Tetthet","ρ = m / V","kg/m³"],["Kinetisk energi","E = ½ · m · v²","J"],["Potensiell energi","E = m · g · h","J"],
+["Kraft","F = m · a","N, kg, m/s²"],["Tyngde","G = m · g","g = 9,81 m/s²"],["Trykk","p = <span class='br'><span>F</span><i class='br-h'>/</i><span>A</span></span>","1 bar = 0,1 N/mm²"],["Spenning","σ = <span class='br'><span>F</span><i class='br-h'>/</i><span>A</span></span>","N/mm² = MPa"],
+["Hookes lov","σ = E · ε","E: stål 210 GPa, aluminium 70 GPa"],["Arbeid","W = F · s","J = Nm"],["Effekt","P = <span class='br'><span>W</span><i class='br-h'>/</i><span>t</span></span> = F · v","W"],["Moment","M = F · r","Nm"],
+["Rotasjonseffekt","P = M · ω, ω = 2πn / 60","n i o/min"],["Periferihastighet","v = <span class='br'><span>π · d · n</span><i class='br-h'>/</i><span>60 000</span></span>","m/s, d i mm"],["Friksjon","F = μ · N","μ stål mot stål tørt ≈ 0,15–0,2"],
+["Tetthet","ρ = <span class='br'><span>m</span><i class='br-h'>/</i><span>V</span></span>","kg/m³"],["Kinetisk energi","E = ½ · m · v²","J"],["Potensiell energi","E = m · g · h","J"],
 ["Lengdeutvidelse","ΔL = α · L · ΔT","α i 1/K"],["Varmemengde","Q = m · c · ΔT","c stål ≈ 460 J/(kg·K)"]],[2]);
 $("#si-pre").innerHTML=tblHTML(["Prefiks","Symbol","Faktor"],[["giga","G","10⁹"],["mega","M","10⁶"],["kilo","k","10³"],["desi","d","10⁻¹"],["centi","c","10⁻²"],["milli","m","10⁻³"],["mikro","µ","10⁻⁶"],["nano","n","10⁻⁹"]]);
 
@@ -8958,20 +8958,20 @@ $("#sb-play").onclick=()=>{const D=num($("#k-big").value),d=num($("#k-small").va
 /* areal og volum med figurer */
 const GI=p=>`<svg viewBox="0 0 40 28" aria-hidden="true" style="width:40px;height:28px;vertical-align:middle;stroke:var(--accent);fill:var(--accent-soft);stroke-width:1.4;stroke-linejoin:round">${p}</svg>`;
 $("#geo-f").innerHTML=tblHTML(["","Figur","Areal / volum","Omkrets / overflate"],[
-[GI('<circle cx="20" cy="14" r="11"/><line x1="9" y1="14" x2="31" y2="14" stroke-dasharray="2 2"/>'),"Sirkel","A = π · d² / 4","O = π · d"],
+[GI('<circle cx="20" cy="14" r="11"/><line x1="9" y1="14" x2="31" y2="14" stroke-dasharray="2 2"/>'),"Sirkel","A = <span class='br'><span>π · d²</span><i class='br-h'>/</i><span>4</span></span>","O = π · d"],
 [GI('<rect x="6" y="6" width="28" height="16"/>'),"Rektangel","A = a · b","O = 2(a + b)"],
-[GI('<path d="M5 24 35 24 22 4Z"/><line x1="22" y1="4" x2="22" y2="24" stroke-dasharray="2 2"/>'),"Trekant","A = g · h / 2","–"],
-[GI('<path d="M4 24 36 24 28 6 12 6Z"/>'),"Trapes","A = (a + b) · h / 2","–"],
+[GI('<path d="M5 24 35 24 22 4Z"/><line x1="22" y1="4" x2="22" y2="24" stroke-dasharray="2 2"/>'),"Trekant","A = <span class='br'><span>g · h</span><i class='br-h'>/</i><span>2</span></span>","–"],
+[GI('<path d="M4 24 36 24 28 6 12 6Z"/>'),"Trapes","A = <span class='br'><span>(a + b) · h</span><i class='br-h'>/</i><span>2</span></span>","–"],
 [GI('<path d="M13 3h14l7 11-7 11H13L6 14Z"/>'),"Sekskant (nøkkelvidde s)","A = 0,866 · s²","Hjørnemål e = 1,155 · s"],
-[GI('<path d="M8 24 8 4A20 20 0 0 1 28 24Z"/>'),"Sirkelsektor (vinkel v)","A = π · r² · v / 360","Bue b = π · r · v / 180"],
-[GI('<circle cx="20" cy="14" r="11" fill="none"/><line x1="11" y1="20" x2="29" y2="20" stroke-width="2.4"/>'),"Korde","s = 2r · sin(v / 2)","–"],
-[GI('<ellipse cx="20" cy="6" rx="10" ry="3"/><path d="M10 6v16a10 3 0 0 0 20 0V6"/>'),"Sylinder","V = π · d² · h / 4","Mantel M = π · d · h"],
-[GI('<path d="M20 3 30 23a10 3 0 0 1-20 0Z"/>'),"Kjegle","V = π · r² · h / 3","Mantel M = π · r · s"],
-[GI('<ellipse cx="20" cy="6" rx="6" ry="2"/><path d="M14 6 9 23a11 3 0 0 0 22 0L26 6"/>'),"Avkortet kjegle","V = π · h · (R² + R·r + r²) / 3","–"],
-[GI('<circle cx="20" cy="14" r="11"/><ellipse cx="20" cy="14" rx="11" ry="3" fill="none" stroke-dasharray="2 2"/>'),"Kule","V = π · d³ / 6","O = π · d²"],
-[GI('<path d="M20 3 34 22 22 26 6 22Z"/><path d="M20 3 22 26" fill="none"/>'),"Pyramide","V = G · h / 3","–"]],[]);
+[GI('<path d="M8 24 8 4A20 20 0 0 1 28 24Z"/>'),"Sirkelsektor (vinkel v)","A = <span class='br'><span>π · r² · v</span><i class='br-h'>/</i><span>360</span></span>","Bue b = <span class='br'><span>π · r · v</span><i class='br-h'>/</i><span>180</span></span>"],
+[GI('<circle cx="20" cy="14" r="11" fill="none"/><line x1="11" y1="20" x2="29" y2="20" stroke-width="2.4"/>'),"Korde","s = 2r · sin(<span class='br'><span>v</span><i class='br-h'>/</i><span>2</span></span>)","–"],
+[GI('<ellipse cx="20" cy="6" rx="10" ry="3"/><path d="M10 6v16a10 3 0 0 0 20 0V6"/>'),"Sylinder","V = <span class='br'><span>π · d² · h</span><i class='br-h'>/</i><span>4</span></span>","Mantel M = π · d · h"],
+[GI('<path d="M20 3 30 23a10 3 0 0 1-20 0Z"/>'),"Kjegle","V = <span class='br'><span>π · r² · h</span><i class='br-h'>/</i><span>3</span></span>","Mantel M = π · r · s"],
+[GI('<ellipse cx="20" cy="6" rx="6" ry="2"/><path d="M14 6 9 23a11 3 0 0 0 22 0L26 6"/>'),"Avkortet kjegle","V = <span class='br'><span>π · h · (R² + R·r + r²)</span><i class='br-h'>/</i><span>3</span></span>","–"],
+[GI('<circle cx="20" cy="14" r="11"/><ellipse cx="20" cy="14" rx="11" ry="3" fill="none" stroke-dasharray="2 2"/>'),"Kule","V = <span class='br'><span>π · d³</span><i class='br-h'>/</i><span>6</span></span>","O = π · d²"],
+[GI('<path d="M20 3 34 22 22 26 6 22Z"/><path d="M20 3 22 26" fill="none"/>'),"Pyramide","V = <span class='br'><span>G · h</span><i class='br-h'>/</i><span>3</span></span>","–"]],[]);
 $("#trig-f").innerHTML=tblHTML(["Sammenheng","Formel"],[["Sinus","sin A = motstående / hypotenus"],["Cosinus","cos A = hosliggende / hypotenus"],["Tangens","tan A = motstående / hosliggende"],["Pytagoras","c² = a² + b²"],
-["Sinussetningen","a / sin A = b / sin B = c / sin C"],["Cosinussetningen","c² = a² + b² − 2ab · cos C"],["Vinkelsum","A + B + C = 180°"],["Grader → radianer","rad = grader · π / 180"]]);
+["Sinussetningen","a / sin A = b / sin B = c / sin C"],["Cosinussetningen","c² = a² + b² − 2ab · cos C"],["Vinkelsum","A + B + C = 180°"],["Grader → radianer","rad = grader · <span class='br'><span>π</span><i class='br-h'>/</i><span>180</span></span>"]]);
 
 /* =========================================================
    FORKLARENDE FIGURER OG ANIMASJONER (kap. 1–14)
@@ -10700,17 +10700,17 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
   $("#m3a-tfig").innerHTML=s;
 
   $("#m3a-tform").innerHTML=tblHTML(["Størrelse","Formel","Enhet"],[
-    ["Turtall","n = v<sub>c</sub> · 1000 / (π · D)","o/min"],
+    ["Turtall","n = <span class='br'><span>v<sub>c</sub> · 1000</span><i class='br-h'>/</i><span><i class='br-h'>(</i>π · D<i class='br-h'>)</i></span></span>","o/min"],
     ["Matehastighet","v<sub>f</sub> = f · n","mm/min"],
-    ["Bearbeidingstid","T = L / (f · n)","min"],
+    ["Bearbeidingstid","T = <span class='br'><span>L</span><i class='br-h'>/</i><span><i class='br-h'>(</i>f · n<i class='br-h'>)</i></span></span>","min"],
     ["Sponvolum","Q = v<sub>c</sub> · a<sub>p</sub> · f","cm³/min"],
     ["Spontykkelse","h = f · sin κ<sub>r</sub>","mm"],
     ["Spesifikk skjærkraft","k<sub>c</sub> = k<sub>c1.1</sub> · h<sup>−m<sub>c</sub></sup>","N/mm²"],
     ["Skjærkraft","F<sub>c</sub> = k<sub>c</sub> · a<sub>p</sub> · f","N"],
-    ["Skjæreffekt","P<sub>c</sub> = v<sub>c</sub> · a<sub>p</sub> · f · k<sub>c</sub> / (60 · 10³)","kW"],
-    ["Effekt fra motoren","P<sub>mot</sub> = P<sub>c</sub> / η","kW"],
-    ["Teoretisk profilhøyde","R<sub>t</sub> ≈ f² / (8 · r<sub>ε</sub>) · 1000","µm"],
-    ["Middelruhet (tilnærming)","R<sub>a</sub> ≈ R<sub>t</sub> / 4","µm"]],[1]);
+    ["Skjæreffekt","P<sub>c</sub> = <span class='br'><span>v<sub>c</sub> · a<sub>p</sub> · f · k<sub>c</sub></span><i class='br-h'>/</i><span><i class='br-h'>(</i>60 · 10³<i class='br-h'>)</i></span></span>","kW"],
+    ["Effekt fra motoren","P<sub>mot</sub> = <span class='br'><span>P<sub>c</sub></span><i class='br-h'>/</i><span>η</span></span>","kW"],
+    ["Teoretisk profilhøyde","R<sub>t</sub> ≈ <span class='br'><span>f²</span><i class='br-h'>/</i><span><i class='br-h'>(</i>8 · r<sub>ε</sub><i class='br-h'>)</i></span></span> · 1000","µm"],
+    ["Middelruhet (tilnærming)","R<sub>a</sub> ≈ <span class='br'><span>R<sub>t</sub></span><i class='br-h'>/</i><span>4</span></span>","µm"]],[1]);
   $("#m3a-kctab").innerHTML=tblHTML(["Materiale","ISO","HB","k<sub>c1.1</sub> (N/mm²)","m<sub>c</sub>","k<sub>c</sub> ved h = 0,1","k<sub>c</sub> ved h = 0,3"],
     M3KC.map((m,i)=>[m[0],m3sw(m[1]),m[2],m3nb(m[3]),fmt(m[4],2),m3nb(m3kc(i,.1)),m3nb(m3kc(i,.3))]));
 
@@ -10874,19 +10874,19 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
   $("#m3a-mfig1").innerHTML=s;
 
   $("#m3a-mform").innerHTML=tblHTML(["Størrelse","Formel","Enhet"],[
-    ["Turtall","n = v<sub>c</sub> · 1000 / (π · D)","o/min"],
+    ["Turtall","n = <span class='br'><span>v<sub>c</sub> · 1000</span><i class='br-h'>/</i><span><i class='br-h'>(</i>π · D<i class='br-h'>)</i></span></span>","o/min"],
     ["Matehastighet","v<sub>f</sub> = f<sub>z</sub> · z · n","mm/min"],
-    ["Sponvolum","Q = a<sub>e</sub> · a<sub>p</sub> · v<sub>f</sub> / 1000","cm³/min"],
-    ["Inngrepsvinkel","φ<sub>s</sub> = arccos(1 − 2 · a<sub>e</sub> / D)","rad"],
-    ["Midlere spontykkelse","h<sub>m</sub> = f<sub>z</sub> · sin κ<sub>r</sub> · 2 · a<sub>e</sub> / (D · φ<sub>s</sub>)","mm"],
-    ["… når a<sub>e</sub>/D < 0,1","h<sub>m</sub> ≈ f<sub>z</sub> · sin κ<sub>r</sub> · √(a<sub>e</sub> / D)","mm"],
+    ["Sponvolum","Q = <span class='br'><span>a<sub>e</sub> · a<sub>p</sub> · v<sub>f</sub></span><i class='br-h'>/</i><span>1000</span></span>","cm³/min"],
+    ["Inngrepsvinkel","φ<sub>s</sub> = arccos(1 − <span class='br'><span>2 · a<sub>e</sub></span><i class='br-h'>/</i><span>D</span></span>)","rad"],
+    ["Midlere spontykkelse","h<sub>m</sub> = f<sub>z</sub> · sin <span class='br'><span>κ<sub>r</sub> · 2 · a<sub>e</sub></span><i class='br-h'>/</i><span><i class='br-h'>(</i>D · φ<sub>s</sub><i class='br-h'>)</i></span></span>","mm"],
+    ["… når a<sub>e</sub>/D < 0,1","h<sub>m</sub> ≈ f<sub>z</sub> · sin κ<sub>r</sub> · √(<span class='br'><span>a<sub>e</sub></span><i class='br-h'>/</i><span>D</span></span>)","mm"],
     ["Maks spontykkelse (a<sub>e</sub> < D/2)","h<sub>ex</sub> = f<sub>z</sub> · sin κ<sub>r</sub> · √(1 − (1 − 2 · a<sub>e</sub>/D)²)","mm"],
-    ["Korrigert tannmating","f<sub>z,korr</sub> = f<sub>z</sub> / √(1 − (1 − 2 · a<sub>e</sub>/D)²)","mm"],
+    ["Korrigert tannmating","f<sub>z,korr</sub> = <span class='br'><span>f<sub>z</sub></span><i class='br-h'>/</i><span>√</span></span>(1 − (1 − 2 · a<sub>e</sub>/D)²)","mm"],
     ["Spesifikk skjærkraft","k<sub>c</sub> = k<sub>c1.1</sub> · h<sub>m</sub><sup>−m<sub>c</sub></sup>","N/mm²"],
-    ["Skjæreffekt","P<sub>c</sub> = a<sub>e</sub> · a<sub>p</sub> · v<sub>f</sub> · k<sub>c</sub> / (60 · 10⁶)","kW"],
+    ["Skjæreffekt","P<sub>c</sub> = <span class='br'><span>a<sub>e</sub> · a<sub>p</sub> · v<sub>f</sub> · k<sub>c</sub></span><i class='br-h'>/</i><span><i class='br-h'>(</i>60 · 10⁶<i class='br-h'>)</i></span></span>","kW"],
     ["Effektiv diameter, kulefres","D<sub>eff</sub> = 2 · √(a<sub>p</sub> · (D − a<sub>p</sub>))","mm"]],[1]);
   const TH=[.5,.4,.3,.2,.15,.1,.05,.02];
-  $("#m3a-thin").innerHTML=tblHTML(["a<sub>e</sub> / D","h<sub>ex</sub> / f<sub>z</sub>","h<sub>m</sub> / f<sub>z</sub>","Faktor for f<sub>z</sub>","Eksempel: f<sub>z</sub> 0,05 blir"],TH.map(x=>{const q=Math.sqrt(1-(1-2*x)*(1-2*x)),ph=Math.acos(1-2*x),hm=2*x/ph;return [fmt(x,2).replace(/0$/,""),fmt(q,2),fmt(hm,2),fmt(1/q,2),fmt(.05/q,3)]}));
+  $("#m3a-thin").innerHTML=tblHTML(["<span class='br'><span>a<sub>e</sub></span><i class='br-h'>/</i><span>D</span></span>","<span class='br'><span>h<sub>ex</sub></span><i class='br-h'>/</i><span>f<sub>z</sub></span></span>","<span class='br'><span>h<sub>m</sub></span><i class='br-h'>/</i><span>f<sub>z</sub></span></span>","Faktor for f<sub>z</sub>","Eksempel: f<sub>z</sub> 0,05 blir"],TH.map(x=>{const q=Math.sqrt(1-(1-2*x)*(1-2*x)),ph=Math.acos(1-2*x),hm=2*x/ph;return [fmt(x,2).replace(/0$/,""),fmt(q,2),fmt(hm,2),fmt(1/q,2),fmt(.05/q,3)]}));
 
   // kulefres
   {const cx=150,cy=60,R=60,ap=25,ys=cy+R-ap,hw=Math.sqrt(R*R-(R-ap)*(R-ap));
@@ -10970,14 +10970,14 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
   s+=TX(xt+14,yc-30,"σ = 118°",{size:13,mono:1});
   $("#m3a-bfig").innerHTML=s;
   $("#m3a-bform").innerHTML=tblHTML(["Størrelse","Formel","Enhet"],[
-    ["Turtall","n = v<sub>c</sub> · 1000 / (π · D)","o/min"],
+    ["Turtall","n = <span class='br'><span>v<sub>c</sub> · 1000</span><i class='br-h'>/</i><span><i class='br-h'>(</i>π · D<i class='br-h'>)</i></span></span>","o/min"],
     ["Matehastighet","v<sub>f</sub> = f · n","mm/min"],
     ["Spisslengde","l<sub>s</sub> = (D/2) / tan(σ/2) ≈ 0,3 · D ved 118°","mm"],
-    ["Boretid","T = (L + l<sub>s</sub>) / v<sub>f</sub> (legg til tilløp)","min"],
-    ["Sponvolum","Q = v<sub>c</sub> · D · f / 4","cm³/min"],
-    ["Spontykkelse","h = (f / 2) · sin κ<sub>r</sub>","mm"],
-    ["Skjæreffekt","P<sub>c</sub> = v<sub>c</sub> · D · f · k<sub>c</sub> / (240 · 10³)","kW"],
-    ["Dreiemoment","M<sub>c</sub> = P<sub>c</sub> · 30 · 10³ / (π · n)","Nm"],
+    ["Boretid","T = <span class='br'><span><i class='br-h'>(</i>L + l<sub>s</sub><i class='br-h'>)</i></span><i class='br-h'>/</i><span>v<sub>f</sub></span></span> (legg til tilløp)","min"],
+    ["Sponvolum","Q = <span class='br'><span>v<sub>c</sub> · D · f</span><i class='br-h'>/</i><span>4</span></span>","cm³/min"],
+    ["Spontykkelse","h = (<span class='br'><span>f</span><i class='br-h'>/</i><span>2</span></span>) · sin κ<sub>r</sub>","mm"],
+    ["Skjæreffekt","P<sub>c</sub> = <span class='br'><span>v<sub>c</sub> · D · f · k<sub>c</sub></span><i class='br-h'>/</i><span><i class='br-h'>(</i>240 · 10³<i class='br-h'>)</i></span></span>","kW"],
+    ["Dreiemoment","M<sub>c</sub> = <span class='br'><span>P<sub>c</sub> · 30 · 10³</span><i class='br-h'>/</i><span><i class='br-h'>(</i>π · n<i class='br-h'>)</i></span></span>","Nm"],
     ["Matekraft (veiledende)","F<sub>f</sub> ≈ 0,5 · k<sub>c</sub> · (D/2) · f · sin κ<sub>r</sub>","N"]],[1]);
   const sel=$("#m3a-bmat");m3fillMat(sel,1);
   function calc(){
@@ -11005,7 +11005,7 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
   g+=m3dim(wx-wr,wy+wr+12,wx+wr,wy+wr+12,"m3a-ag")+TX(wx-wr-8,wy+wr+16,"d",{size:14,mono:1,anchor:"end"});
   g+=TX(372,70,`${m3sb("v","s")} = π · d · n / 60 000`,{size:14,mono:1})+TX(372,98,"d i mm, n i o/min, v i m/s",{size:12,fill:"var(--ink-2)"})+TX(372,140,`q = ${m3sb("v","s")} / ${m3sb("v","w")}`,{size:14,mono:1})+TX(372,168,"Begge i samme enhet",{size:12,fill:"var(--ink-2)"});
   $("#m3a-gfig").innerHTML=g;
-  $("#m3a-gform").innerHTML=tblHTML(["Størrelse","Formel"],[["Periferihastighet","v<sub>s</sub> = π · d · n / 60 000 (m/s)"],["Høyeste turtall","n<sub>maks</sub> = v<sub>maks</sub> · 60 000 / (π · d)"],["Hastighetsforhold","q = v<sub>s</sub> / v<sub>w</sub>"],["Emnehastighet","v<sub>w</sub> = π · d<sub>w</sub> · n<sub>w</sub> / 1000 (m/min)"]],[1]);
+  $("#m3a-gform").innerHTML=tblHTML(["Størrelse","Formel"],[["Periferihastighet","v<sub>s</sub> = <span class='br'><span>π · d · n</span><i class='br-h'>/</i><span>60 000</span></span> (m/s)"],["Høyeste turtall","n<sub>maks</sub> = <span class='br'><span>v<sub>maks</sub> · 60 000</span><i class='br-h'>/</i><span><i class='br-h'>(</i>π · d<i class='br-h'>)</i></span></span>"],["Hastighetsforhold","q = <span class='br'><span>v<sub>s</sub></span><i class='br-h'>/</i><span>v<sub>w</sub></span></span>"],["Emnehastighet","v<sub>w</sub> = <span class='br'><span>π · d<sub>w</sub> · n<sub>w</sub></span><i class='br-h'>/</i><span>1000</span></span> (m/min)"]],[1]);
   const COL=[["Blå","var(--accent)",50],["Gul","var(--zone)",63],["Rød","var(--bad)",80],["Grønn","var(--ok)",100],["Blå + gul","var(--accent)",125]];
   $("#m3a-gcol").innerHTML=tblHTML(["Stripe","Maks v<sub>s</sub> (m/s)"],COL.map(c=>[`<span class="m3a-sw" style="background:${c[1]}"></span>${c[0]==="Blå + gul"?`<span class="m3a-sw" style="background:var(--zone)"></span>`:""}${c[0]}`,c[2]]));
   const ch=$("#m3a-gch");COL.forEach(c=>{const b=document.createElement("button");b.type="button";b.className="chip";b.innerHTML=`${c[0]} ${c[2]}`;b.onclick=()=>{$("#m3a-gv").value=c[2];gcalc()};ch.appendChild(b)});
@@ -11394,8 +11394,8 @@ function fyPlayState(btn,o,on){o.on=on;const b=fyE(btn);b.textContent=on?"❚❚
   m.value=g3(num(k.value)/3.6);show();
 })();
 fyE("fy11a-kin-tbl").innerHTML=tblHTML(["Sammenheng","Formel","Merknad"],[
-["Fart","v = s / t","m/s"],["Akselerasjon","a = Δv / Δt","m/s²"],["Fart etter tiden t","v = v₀ + a · t","v₀ = startfart"],
-["Strekning","s = v₀ · t + ½ · a · t²","Startfart pluss tilleggsstrekning"],["Uten tid","v² = v₀² + 2 · a · s","Brukes for bremselengde"],["Med middelfart","s = (v₀ + v) / 2 · t","Gjelder bare ved konstant a"]],[2]);
+["Fart","v = <span class='br'><span>s</span><i class='br-h'>/</i><span>t</span></span>","m/s"],["Akselerasjon","a = Δv / Δt","m/s²"],["Fart etter tiden t","v = v₀ + a · t","v₀ = startfart"],
+["Strekning","s = v₀ · t + ½ · a · t²","Startfart pluss tilleggsstrekning"],["Uten tid","v² = v₀² + 2 · a · s","Brukes for bremselengde"],["Med middelfart","s = <span class='br'><span><i class='br-h'>(</i>v₀ + v<i class='br-h'>)</i></span><i class='br-h'>/</i><span>2</span></span> · t","Gjelder bare ved konstant a"]],[2]);
 
 // animert s–t og v–t
 (function(){
@@ -11655,7 +11655,7 @@ fyE("fy11a-frt2").innerHTML=tblHTML(["Materialpar","Tørr µₖ","Smurt µₖ"],
     if(g<0||g>=180){out.innerHTML=fyErr("Rillevinkelen må være mellom 0 og 180°.");return}
     const mu2=g>0?mu/Math.sin(g/2*D2R):mu,k=Math.exp(mu2*b*D2R),F1=F2*k;
     out.innerHTML=`<div class="callout">F₁ = ${g3(F1)} N<small>F₁ = F₂ · e<sup>µ′·β</sup> &nbsp;med β = ${fmt(b*D2R,3)} rad</small></div>
-    ${fyKv([["Forhold F₁ / F₂",g3(k)],["Effektiv µ′",fmt(mu2,3)],["Overført kraft F₁ − F₂",g3(F1-F2)+" N"]])}`;
+    ${fyKv([["Forhold <span class='br'><span>F₁</span><i class='br-h'>/</i><span>F₂</span></span>",g3(k)],["Effektiv µ′",fmt(mu2,3)],["Overført kraft F₁ − F₂",g3(F1-F2)+" N"]])}`;
   }
   ids.forEach(i=>fyE(i).addEventListener("input",run));run();
 })();
@@ -11764,7 +11764,7 @@ const fyLIQ=[["Ferskvann",1000],["Sjøvann (ca.)",1025],["Hydraulikkolje (ca.)",
     if(p1+PA<=0){out.innerHTML=fyErr("Overtrykket kan ikke være lavere enn −1,013 bar.");return}
     const pa2=(p1+PA)*V1/V2*T2/T1,pe2=pa2-PA;
     out.innerHTML=`<div class="callout">p₂ = ${g3(pe2)} bar overtrykk<small>p₂ = p₁ · (V₁ / V₂) · (T₂ / T₁), absolutt trykk og kelvin</small></div>
-    ${fyKv([["p₁ absolutt",g3(p1+PA)+" bar"],["p₂ absolutt",g3(pa2)+" bar"],["T₁ / T₂",fmt(T1,2)+" / "+fmt(T2,2)+" K"],["Endring",(pe2>=p1?"+":"")+g3(pe2-p1)+" bar"]])}
+    ${fyKv([["p₁ absolutt",g3(p1+PA)+" bar"],["p₂ absolutt",g3(pa2)+" bar"],["<span class='br'><span>T₁</span><i class='br-h'>/</i><span>T₂</span></span>",fmt(T1,2)+" / "+fmt(T2,2)+" K"],["Endring",(pe2>=p1?"+":"")+g3(pe2-p1)+" bar"]])}
     <p class="small muted" style="margin:0">Regner du med overtrykk og °C direkte, blir svaret feil. Derfor blir en gassflaske i sola farlig: trykket stiger med temperaturen.</p>`;
   }
   ids.forEach(i=>fyE(i).addEventListener("input",run));run();
@@ -11886,7 +11886,7 @@ const M_MAT=[["S235 (Re 235)",210000,235],["S355 (Re 355)",210000,355],["C45 +N 
     const sg=Math.abs(F)/A,eps=sg/E,dL=Math.abs(F)*L/(E*A),n=Re/sg;
     out.innerHTML=`<div class="callout">σ = ${g3(sg)} MPa<small>${F<0?"trykk":"strekk"} · σ = F / A = ${M_g(Math.abs(F))} N / ${g3(A)} mm²</small></div>
     <dl class="kv"><div><dt>Areal A</dt><dd>${g3(A)} mm²</dd></div><div><dt>Tøyning ε</dt><dd>${g3(eps*1000)} ‰</dd></div><div><dt>${F<0?"Forkortelse":"Forlengelse"} ΔL</dt><dd>${fmt(dL,3)} mm</dd></div><div><dt>n = Re / σ</dt><dd>${g3(n)}</dd></div></dl>
-    <p style="margin:0">${M_pill(n,1.5)} <span class="small muted">${n<1?"Spenningen er over flytegrensen. Forlengelsen blir varig, og Hookes lov gjelder ikke lenger.":n<1.5?"Under 1,5 i sikkerhet mot flyt er for lite ved vanlig statisk last.":"ΔL = F · L / (E · A) gjelder fordi spenningen er under flytegrensen."}</span></p>
+    <p style="margin:0">${M_pill(n,1.5)} <span class="small muted">${n<1?"Spenningen er over flytegrensen. Forlengelsen blir varig, og Hookes lov gjelder ikke lenger.":n<1.5?"Under 1,5 i sikkerhet mot flyt er for lite ved vanlig statisk last.":"ΔL = <span class='br'><span>F · L</span><i class='br-h'>/</i><span><i class='br-h'>(</i>E · A<i class='br-h'>)</i></span></span> gjelder fordi spenningen er under flytegrensen."}</span></p>
     <p class="small muted" style="margin:0">Negativ kraft regnes som trykk. Lange, slanke staver i trykk må også kontrolleres for knekk.</p>`;
   }
   function setDims(){M_dims(dims,D[prof.value]);dims.querySelectorAll("input").forEach(e=>e.oninput=calc);calc()}
@@ -12598,8 +12598,8 @@ const e5bF=(x,d=1)=>isFinite(x)?fmt(x,d):"–";
 /* ---------- 4 Tannhjul ---------- */
 {
   $("#e5b-gf").innerHTML=tblHTML(["Størrelse","Formel"],[["Delesirkel","d = m · z"],["Toppsirkel","d<sub>a</sub> = m · (z + 2)"],["Fotsirkel","d<sub>f</sub> = m · (z − 2,5)"],
-    ["Tannhøyde","h = 2,25 · m (topphøyde h<sub>a</sub> = m, fothøyde h<sub>f</sub> = 1,25 · m)"],["Toppklaring","c = 0,25 · m"],["Deling","p = π · m"],["Tanntykkelse på delesirkelen","s = p / 2 = π · m / 2"],
-    ["Grunnsirkel","d<sub>b</sub> = d · cos 20°"],["Akseavstand","a = m · (z<sub>1</sub> + z<sub>2</sub>) / 2"],["Utveksling","i = z<sub>2</sub> / z<sub>1</sub> = n<sub>1</sub> / n<sub>2</sub>"]],[0,1]);
+    ["Tannhøyde","h = 2,25 · m (topphøyde h<sub>a</sub> = m, fothøyde h<sub>f</sub> = 1,25 · m)"],["Toppklaring","c = 0,25 · m"],["Deling","p = π · m"],["Tanntykkelse på delesirkelen","s = <span class='br'><span>p</span><i class='br-h'>/</i><span>2</span></span> = <span class='br'><span>π · m</span><i class='br-h'>/</i><span>2</span></span>"],
+    ["Grunnsirkel","d<sub>b</sub> = d · cos 20°"],["Akseavstand","a = <span class='br'><span>m · (z<sub>1</sub> + z<sub>2</sub>)</span><i class='br-h'>/</i><span>2</span></span>"],["Utveksling","i = <span class='br'><span>z<sub>2</sub></span><i class='br-h'>/</i><span>z<sub>1</sub></span></span> = <span class='br'><span>n<sub>1</sub></span><i class='br-h'>/</i><span>n<sub>2</sub></span></span>"]],[0,1]);
   const S1=[0.05,0.06,0.08,0.1,0.12,0.16,0.2,0.25,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.25,1.5,2,2.5,3,4,5,6,8,10,12,16,20,25,32,40,50,60];
   const S2=[0.055,0.07,0.09,0.11,0.14,0.18,0.22,0.28,0.35,0.45,0.55,0.65,0.75,0.85,0.95,1.125,1.375,1.75,2.25,2.75,3.5,4.5,5.5,7,9,11,14,18,22,28,36,45,55,70];
   const fs=x=>String(x).replace(".",",");
@@ -12776,7 +12776,7 @@ const E9num=id=>{const v=E9(id).value.trim();return v===""?NaN:num(v)};
 }
 /* ===== 1 R, L, C ===== */
 {
-  E9("rlc-t").innerHTML=tblHTML(["Komponent","Motstand i AC","Høyere f gir","Strømmen i forhold til spenningen","Effekt"],[["Motstand R","R","samme R","i fase (φ = 0°)","aktiv, blir varme"],["Spole L","X<sub>L</sub> = 2π · f · L","større X<sub>L</sub>","ligger 90° etter","reaktiv (induktiv)"],["Kondensator C","X<sub>C</sub> = 1 / (2π · f · C)","mindre X<sub>C</sub>","ligger 90° foran","reaktiv (kapasitiv)"]],[1,2,3,4]);
+  E9("rlc-t").innerHTML=tblHTML(["Komponent","Motstand i AC","Høyere f gir","Strømmen i forhold til spenningen","Effekt"],[["Motstand R","R","samme R","i fase (φ = 0°)","aktiv, blir varme"],["Spole L","X<sub>L</sub> = 2π · f · L","større X<sub>L</sub>","ligger 90° etter","reaktiv (induktiv)"],["Kondensator C","X<sub>C</sub> = <span class='br'><span>1</span><i class='br-h'>/</i><span><i class='br-h'>(</i>2π · f · C<i class='br-h'>)</i></span></span>","mindre X<sub>C</sub>","ligger 90° foran","reaktiv (kapasitiv)"]],[1,2,3,4]);
   const svg=E9("rlcf"),TXT={R:"Motstand: strøm og spenning er i fase. De har topp og null samtidig.",L:"Spole: strømmen ligger 90° etter spenningen. Spolen bygger opp et magnetfelt som bremser endringen i strømmen.",C:"Kondensator: strømmen ligger 90° foran spenningen. Strømmen er størst når kondensatoren lades fortest, det vil si når spenningen passerer null."};
   function draw(k){
     const sh={R:0,L:-90,C:90}[k]*D2R,cx=90,cy=110,Ru=78,Ri=56,x0=200,x1=585,yc=110;
@@ -12955,7 +12955,7 @@ const E9num=id=>{const v=E9(id).value.trim();return v===""?NaN:num(v)};
   E9chips(E9("kb-n"),[["400","400 V (TN)"],["230","230 V (IT)"]],"400",k=>{net=+k;draw()});
   E9chips(E9("kb-m"),[["230","Δ/Y 230/400 V"],["400","Δ/Y 400/690 V"]],"230",k=>{mot=+k;draw()});
   draw();
-  E9("yd-t").innerHTML=tblHTML(["Størrelse","Stjerne (Y)","Trekant (Δ)"],[["Spenning over hver vikling","U<sub>f</sub> = U / √3","U<sub>f</sub> = U"],["Strøm i hver vikling","I<sub>f</sub> = I","I<sub>f</sub> = I / √3"],["Linjespenning","U = √3 · U<sub>f</sub>","U = U<sub>f</sub>"],["Linjestrøm","I = I<sub>f</sub>","I = √3 · I<sub>f</sub>"],["Effekt","P = √3 · U · I · cos φ","P = √3 · U · I · cos φ"],["Nøytralleder","kan kobles til nullpunktet","ingen"]],[1,2]);
+  E9("yd-t").innerHTML=tblHTML(["Størrelse","Stjerne (Y)","Trekant (Δ)"],[["Spenning over hver vikling","U<sub>f</sub> = <span class='br'><span>U</span><i class='br-h'>/</i><span>√3</span></span>","U<sub>f</sub> = U"],["Strøm i hver vikling","I<sub>f</sub> = I","I<sub>f</sub> = <span class='br'><span>I</span><i class='br-h'>/</i><span>√3</span></span>"],["Linjespenning","U = √3 · U<sub>f</sub>","U = U<sub>f</sub>"],["Linjestrøm","I = I<sub>f</sub>","I = √3 · I<sub>f</sub>"],["Effekt","P = √3 · U · I · cos φ","P = √3 · U · I · cos φ"],["Nøytralleder","kan kobles til nullpunktet","ingen"]],[1,2]);
   E9("plate-t").innerHTML=tblHTML(["Merkeskilt","Spenning per vikling","400 V-nett (TN)","230 V-nett (IT)","Y-Δ-start på 400 V"],[["Δ/Y 230/400 V","230 V","Stjerne (Y)","Trekant (Δ)","Nei"],["Δ/Y 400/690 V","400 V","Trekant (Δ)","Ikke egnet (bare 1/3 moment)","Ja"]],[1,2,3,4]);
 }
 /* trefase visere */
@@ -14713,8 +14713,8 @@ const bfilter=(tbl,q,tag,tagOk)=>{tbl.querySelectorAll("tbody tr").forEach(tr=>{
   $("#m3b-gform").innerHTML=tblHTML(["Størrelse","Formel","Merknad"],[
     ["Bor, skjærende gjengebor","d ≈ D − P","Gir ca. 75–80 % gjenge for metrisk gjenge"],
     ["Bor, formende gjengebor","d ≈ D − 0,45 · P","Materialet flyter opp mot lillediameteren. Følg produsentens tabell"],
-    ["Gjengeprosent","g = (D − d) / (1,299 · P) · 100 %","1,299 · P = 2 · 0,6495 · P (to ganger ¾ av H)"],
-    ["Bor for ønsket gjengeprosent","d = D − 1,299 · P · g / 100","Tomme: P = 25,4 / TPI"],
+    ["Gjengeprosent","g = <span class='br'><span><i class='br-h'>(</i>D − d<i class='br-h'>)</i></span><i class='br-h'>/</i><span><i class='br-h'>(</i>1,299 · P<i class='br-h'>)</i></span></span> · 100 %","1,299 · P = 2 · 0,6495 · P (to ganger ¾ av H)"],
+    ["Bor for ønsket gjengeprosent","d = D − <span class='br'><span>1,299 · P · g</span><i class='br-h'>/</i><span>100</span></span>","Tomme: P = 25,4 / TPI"],
     ["Minste lillediameter","D<sub>1</sub> = D − 1,0825 · P","Boret må ikke være mindre enn dette"]],[1,2]);
 
   const sel=$("#m3b-gsel");
@@ -14789,7 +14789,7 @@ const bfilter=(tbl,q,tag,tagOk)=>{tbl.querySelectorAll("tbody tr").forEach(tr=>{
   const PL={bs:[[15,16,17,18,19,20],[21,23,27,29,31,33],[37,39,41,43,47,49]],ci:[[24,25,28,30,34,37,38,39,41,42,43],[46,47,49,51,53,54,57,58,59,62,66]]};
   const PLN={bs:["Skive 1","Skive 2","Skive 3"],ci:["Side 1","Side 2"]};
   $("#m3b-dplt").innerHTML=tblHTML(["Hullskive","Hullsirkler"],[...PL.bs.map((c,i)=>["Brown & Sharpe "+(i+1),c.join("  ")]),...PL.ci.map((c,i)=>["Cincinnati side "+(i+1),c.join("  ")])],[1]);
-  $("#m3b-dform").innerHTML=tblHTML(["Størrelse","Formel","Merknad"],[["Sveivomdreininger per deling","n<sub>k</sub> = i / N = 40 / N","i = 40 (utveksling), N = antall delinger"],["Brøkdel i hull","a / h = rest / N, utvidet","h = hulltall på en sirkel som er delelig med nevneren"],["Vinkeldeling","n<sub>k</sub> = α / 9°","1 omdreining = 9°, 1 hull = 9° / h"]],[1,2]);
+  $("#m3b-dform").innerHTML=tblHTML(["Størrelse","Formel","Merknad"],[["Sveivomdreininger per deling","n<sub>k</sub> = <span class='br'><span>i</span><i class='br-h'>/</i><span>N</span></span> = <span class='br'><span>40</span><i class='br-h'>/</i><span>N</span></span>","i = 40 (utveksling), N = antall delinger"],["Brøkdel i hull","a / h = rest / N, utvidet","h = hulltall på en sirkel som er delelig med nevneren"],["Vinkeldeling","n<sub>k</sub> = <span class='br'><span>α</span><i class='br-h'>/</i><span>9</span></span>°","1 omdreining = 9°, 1 hull = 9° / h"]],[1,2]);
   const circles=k=>PL[k].flatMap((c,pi)=>c.map(h=>({h,pi})));
   const solve=(N,k)=>{const q=Math.floor(40/N),r=40-q*N;if(r===0)return{q,a:0,h:null,opts:[]};const g=bgcd(r,N),a0=r/g,b=N/g;
     const opts=circles(k).filter(c=>c.h%b===0).map(c=>({...c,a:a0*c.h/b}));return{q,a:opts[0]?opts[0].a:null,h:opts[0]?opts[0].h:null,opts,a0,b}};
@@ -15032,7 +15032,7 @@ const bfilter=(tbl,q,tag,tagOk)=>{tbl.querySelectorAll("tbody tr").forEach(tr=>{
     ["Gjengedybde utvendig h<sub>3</sub>","h<sub>3</sub> = 0,6134 · P",...[1,1.5,2].map(p=>fmt(.613435*p,3))],
     ["Gjengedybde innvendig H<sub>1</sub>","H<sub>1</sub> = 0,5413 · P",...[1,1.5,2].map(p=>fmt(.541266*p,3))],
     ["Lillediameter bolt d<sub>3</sub>","d<sub>3</sub> = d − 1,2269 · P","d − "+fmt(1.22687,3),"d − "+fmt(1.84030,3),"d − "+fmt(2.45374,3)]],[1]);
-  $("#m3b-tinf").innerHTML=tblHTML(["Størrelse","Formel"],[["Akkumulert dybde etter pass k","a<sub>k</sub> = a<sub>p</sub> / √(n − 1) · √φ"],["φ","0,3 i pass 1, 1 i pass 2, 2 i pass 3 … n − 1 i pass n"],["Innmating i pass k","Δa<sub>p</sub> = a<sub>k</sub> − a<sub>k−1</sub>"],["X-diameter utvendig","X<sub>k</sub> = D − 2 · a<sub>k</sub>"],["X-diameter innvendig","X<sub>k</sub> = D − 2 · a<sub>p</sub> + 2 · a<sub>k</sub>"]],[1]);
+  $("#m3b-tinf").innerHTML=tblHTML(["Størrelse","Formel"],[["Akkumulert dybde etter pass k","a<sub>k</sub> = <span class='br'><span>a<sub>p</sub></span><i class='br-h'>/</i><span>√</span></span>(n − 1) · √φ"],["φ","0,3 i pass 1, 1 i pass 2, 2 i pass 3 … n − 1 i pass n"],["Innmating i pass k","Δa<sub>p</sub> = a<sub>k</sub> − a<sub>k−1</sub>"],["X-diameter utvendig","X<sub>k</sub> = D − 2 · a<sub>k</sub>"],["X-diameter innvendig","X<sub>k</sub> = D − 2 · a<sub>p</sub> + 2 · a<sub>k</sub>"]],[1]);
   const passes=(ap,n)=>{const r=[];for(let k=1;k<=n;k++){const phi=k===1?.3:k-1;r.push({k,phi,a:ap*Math.sqrt(phi/(n-1))})}return r};
   bon(["m3b-tty","m3b-tD","m3b-tP","m3b-tn","m3b-tap"],()=>{
     const ext=$("#m3b-tty").value==="u",D=bv("m3b-tD"),P=bv("m3b-tP"),n=Math.round(bv("m3b-tn")),o=$("#m3b-tout");
@@ -17034,7 +17034,7 @@ const a9sub=n=>String(n).split("").map(c=>"₀₁₂₃₄₅₆₇₈₉"[+c]||
     if(!(U>0)||!C.length||C.some(c=>!(c>0))){o.innerHTML='<p class="err">Fyll inn spenning og minst én positiv kapasitans (tomme felt hoppes over).</p>';return}
     const Ct=cm==="p"?C.reduce((a,b)=>a+b,0):1/C.reduce((a,b)=>a+1/b,0),Q=Ct*U,W=.5*Ct*U*U;
     const rows=C.map((c,i)=>{const u=cm==="p"?U:Q/c;return ["C"+a9sub(i+1),a9eng(c,"F"),a9g(u)+" V",a9eng(c*u,"C"),a9g(.5*c*u*u)+" J"]});
-    o.innerHTML=`<div class="callout">C = ${a9eng(Ct,"F")}<small>${cm==="p"?"C₁ + C₂ + …":"1 / (1/C₁ + 1/C₂ + …)"}</small></div>
+    o.innerHTML=`<div class="callout">C = ${a9eng(Ct,"F")}<small>${cm==="p"?"C₁ + C₂ + …":"<span class='br'><span>1</span><i class='br-h'>/</i><span><i class='br-h'>(</i>1/C₁ + 1/C₂ + …<i class='br-h'>)</i></span></span>"}</small></div>
     <dl class="kv el9a-nt"><div><dt>Ladning Q = C · U</dt><dd>${a9eng(Q,"C")}</dd></div><div><dt>Energi W = ½ C U²</dt><dd>${a9g(W)} J</dd></div></dl>
     <div class="tbl" style="margin:0">${tblHTML(["","C","U","Q","W"],rows)}</div>
     ${W>=5?'<p><span class="pill bad">Farlig energi</span> Over noen få joule kan utladningen gi brannskader, sterk smell og farlig støt. Lad ut med motstand.</p>':""}`;
@@ -17246,7 +17246,7 @@ const a9sub=n=>String(n).split("").map(c=>"₀₁₂₃₄₅₆₇₈₉"[+c]||
     if(!Ls.length||Ls.some(x=>!(x>0))||!(R>0)||!(U>0)){o.innerHTML='<p class="err">Fyll inn minst én positiv induktans, R og U (tomme L-felt hoppes over).</p>';lsD=null;lsDraw();return}
     const L=lm==="s"?Ls.reduce((a,b)=>a+b,0):1/Ls.reduce((a,b)=>a+1/b,0),tau=L/R,I=U/R,W=.5*L*I*I;
     lsD={L,R,U,tau,I};
-    o.innerHTML=`<div class="callout">τ = ${a9eng(tau,"s")}<small>L = ${a9eng(L,"H")} (${lm==="s"?"L₁ + L₂ + …":"1 / (1/L₁ + 1/L₂ + …)"}), τ = L / R</small></div>
+    o.innerHTML=`<div class="callout">τ = ${a9eng(tau,"s")}<small>L = ${a9eng(L,"H")} (${lm==="s"?"L₁ + L₂ + …":"<span class='br'><span>1</span><i class='br-h'>/</i><span><i class='br-h'>(</i>1/L₁ + 1/L₂ + …<i class='br-h'>)</i></span></span>"}), τ = L / R</small></div>
     <dl class="kv el9a-nt"><div><dt>Sluttstrøm I = U / R</dt><dd>${a9eng(I,"A")}</dd></div><div><dt>5τ (full strøm)</dt><dd>${a9eng(5*tau,"s")}</dd></div><div><dt>Energi W = ½ L I²</dt><dd>${a9eng(W,"J")}</dd></div><div><dt>Strømøkning i starten U / L</dt><dd>${a9eng(U/L,"A/s")}</dd></div></dl>`;
     lsDraw();
   }
@@ -17414,7 +17414,7 @@ const sv=(x,d)=>`<span class="fy11b-sw" style="background:${x}"></span>`;
 /* ---------- 11.5 Temperatur ---------- */
 $("#fy11b-tform").innerHTML=tblHTML(["Fra → til","Formel","Eksempel"],[
  ["°C → K","T = t + 273,15","20 °C = 293,15 K"],["K → °C","t = T − 273,15","0 K = −273,15 °C"],
- ["°C → °F","t<sub>F</sub> = 1,8 · t + 32","100 °C = 212 °F"],["°F → °C","t = (t<sub>F</sub> − 32) / 1,8","−40 °F = −40 °C"],
+ ["°C → °F","t<sub>F</sub> = 1,8 · t + 32","100 °C = 212 °F"],["°F → °C","t = <span class='br'><span><i class='br-h'>(</i>t<sub>F</sub> − 32<i class='br-h'>)</i></span><i class='br-h'>/</i><span>1,8</span></span>","−40 °F = −40 °C"],
  ["ΔT","1 K = 1 °C = 1,8 °F","ΔT 50 °C = 50 K = 90 °F"]],[1,2]);
 {
   const C=$("#fy11b-tc"),K=$("#fy11b-tk"),F=$("#fy11b-tf"),out=$("#fy11b-tout"),svg=$("#fy11b-thermo");
@@ -17823,8 +17823,8 @@ $("#fy11b-anode").innerHTML=tblHTML(["Anode","Brukes i","Potensial","Merknad"],[
 
 /* ---------- 11.9 Løsninger ---------- */
 $("#fy11b-konsf").innerHTML=tblHTML(["Størrelse","Formel","Eksempel"],[
- ["Masseprosent","m<sub>stoff</sub> / m<sub>løsning</sub> · 100 %","20 g salt i 180 g vann: 20 / 200 = 10 %"],
- ["Volumprosent","V<sub>stoff</sub> / V<sub>løsning</sub> · 100 %","6 l konsentrat i 100 l ferdig emulsjon = 6 %"],
+ ["Masseprosent","<span class='br'><span>m<sub>stoff</sub></span><i class='br-h'>/</i><span>m<sub>løsning</sub></span></span> · 100 %","20 g salt i 180 g vann: <span class='br'><span>20</span><i class='br-h'>/</i><span>200</span></span> = 10 %"],
+ ["Volumprosent","<span class='br'><span>V<sub>stoff</sub></span><i class='br-h'>/</i><span>V<sub>løsning</sub></span></span> · 100 %","6 l konsentrat i 100 l ferdig emulsjon = 6 %"],
  ["Blandingsforhold","konsentrat : vann","6 % ≈ 1 : 15,7 (6 l konsentrat + 94 l vann)"]],[1,2]);
 {
   const c1=$("#fy11b-c1"),c2=$("#fy11b-c2"),v2=$("#fy11b-v2"),out=$("#fy11b-cout");
