@@ -1366,7 +1366,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 .m3b-ctl input[type="range"]{flex:1;min-width:140px}
 .m3b-ctl input:not([type="range"]){max-width:110px}
 .m3b-ctl .mono{min-width:80px}
-.m3b-nomo svg{max-width:460px;max-height:calc(100vh - 120px);margin:0 auto}
+.m3b-nomo svg{max-width:560px;max-height:calc(100vh - 120px);margin:0 auto}
 .m3b-formler p{margin:.45em 0}
 .m3b-pre{margin:0;padding:10px 12px;font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--paper);white-space:pre;color:var(--ink)}
 .m3b-pre .m3b-cm{color:var(--ink-2)}
@@ -1594,7 +1594,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 
 <h3>Nomogram for omdreiningstall (r/min)</h3>
 <figure class="fig m3b-nomo">
-  <svg id="m3b-nfig" viewBox="0 0 440 760" role="img" aria-label="Nomogram med tre loddrette skalaer: diameter d i mm til venstre, omdreiningstall n i r/min i midten og skjærehastighet V i m/min til høyre. En rett linje fra d = 40 til V = 80 krysser midtskalaen ved n ≈ 637." style="touch-action:none;cursor:ns-resize"></svg>
+  <svg id="m3b-nfig" viewBox="0 0 540 760" role="img" aria-label="Nomogram med tre loddrette skalaer: diameter d i mm til venstre, omdreiningstall n i r/min i midten og skjærehastighet V i m/min til høyre. En rett linje fra d = 40 til V = 80 krysser midtskalaen ved n ≈ 637." style="touch-action:none;cursor:ns-resize"></svg>
   <div class="m3b-ctl"><label for="m3b-nDr" class="small muted">d (mm)</label><input type="range" id="m3b-nDr" min="0.4771" max="3.301" step="0.002" value="1.602"><input id="m3b-nD" inputmode="decimal" value="40" aria-label="Diameter d i mm"></div>
   <div class="m3b-ctl"><label for="m3b-nVr" class="small muted">V (m/min)</label><input type="range" id="m3b-nVr" min="0.699" max="2.699" step="0.002" value="1.903"><input id="m3b-nV" inputmode="decimal" value="80" aria-label="Skjærehastighet V i m/min"></div>
   <div class="callout" id="m3b-nout"></div>
@@ -14866,7 +14866,7 @@ const bfilter=(tbl,q,tag,tagOk)=>{tbl.querySelectorAll("tbody tr").forEach(tr=>{
   /* Tre parallelle log-skalaer. y øker nedover.
      d: yL = cL - M·lg d (øker oppover), n: yM = cM + M/2·lg n, V: yR = cR + M·lg V.
      Midtskala midt mellom (t = 0,5) og halv modul gir (yL+yR)/2 = yM når n = 1000·V/(π·d). */
-  const M=240,XL=70,XM=220,XR=370,cL=62+M*Math.log10(2000),cM=85,cR=2*cM+M*(3-Math.log10(Math.PI))-cL;
+  const M=240,XL=80,XM=270,XR=460,cL=62+M*Math.log10(2000),cM=85,cR=2*cM+M*(3-Math.log10(Math.PI))-cL;
   const yL=d=>cL-M*Math.log10(d),yM=n=>cM+M/2*Math.log10(n),yR=V=>cR+M*Math.log10(V);
   const nf=v=>v>=10000?v.toLocaleString("nb-NO"):String(v).replace(".",",");
   const ticks=(lo,hi,ppd)=>{const out=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)for(let k=1;k<=9;k++){
@@ -14882,7 +14882,7 @@ const bfilter=(tbl,q,tag,tagOk)=>{tbl.querySelectorAll("tbody tr").forEach(tr=>{
       s+=`<line x1="${x-w}" y1="${y}" x2="${x+w}" y2="${y}" stroke="var(--ink)" stroke-width="${lab?1.6:l?1.2:0.9}"/>`});
     labs.forEach(v=>{s+=TX(side<0?x-12:x+12,(yf(v)+4.3).toFixed(1),nf(v),{size:ppd<M?12:13,anchor:side<0?"end":"start"})});
     return s};
-  let base=TX(14,20,"d = diameter",{size:14})+TX(XM,20,"n = omdreiningstall",{size:14,anchor:"middle"})+TX(430,20,"V = skjærehastighet",{size:14,anchor:"end"});
+  let base=TX(14,20,"d = diameter",{size:14})+TX(XM,20,"n = omdreiningstall",{size:14,anchor:"middle"})+TX(530,20,"V = skjærehastighet",{size:14,anchor:"end"});
   base+=TX(14,48,"d = diam./mm",{size:15,weight:600})+TX(XM,70,"r/min",{size:15,weight:600,anchor:"middle"})+TX(XR,73,"m/min",{size:15,weight:600,anchor:"middle"});
   base+=scale(XL,3,2000,M,yL,LAB.d,-1)+scale(XM,1,10000,M/2,yM,LAB.n,1)+scale(XR,5,500,M,yR,LAB.V,1);
   const halo=`paint-order="stroke" stroke="var(--sheet)" stroke-width="4" stroke-linejoin="round"`;
