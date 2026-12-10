@@ -1369,6 +1369,11 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 .m3b-ctl.m3b-unk input{opacity:.55}
 .m3b-ctl.m3b-unk input:not([type="range"]){opacity:1;font-weight:700;color:var(--zone)}
 .m3b-nomo svg{max-width:560px;max-height:calc(100vh - 120px);margin:0 auto}
+.m3b-side{display:grid;gap:10px;align-content:start;min-width:0}
+@media (min-width:760px){.m3b-nomo{grid-template-columns:auto minmax(240px,1fr);align-items:start}
+.m3b-nomo svg{width:min(560px,calc(clamp(520px,100vh - 90px,820px) * 540 / 760));height:auto;max-width:none;max-height:none}
+.m3b-side{font-size:14px}.m3b-side .m3b-ctl{gap:6px}.m3b-side .m3b-ctl:first-child{flex-wrap:wrap}.m3b-side .m3b-ctl{flex-wrap:nowrap}.m3b-side .m3b-ctl input[type="range"]{min-width:60px}.m3b-side .m3b-ctl input:not([type="range"]){max-width:70px}.m3b-side .m3b-ctl label{white-space:nowrap}
+.m3b-side .chip{padding:4px 8px}.m3b-side .m3b-formler{border-top:1px solid var(--line);padding-top:6px}}
 .m3b-formler p{margin:.45em 0}
 .m3b-pre{margin:0;padding:10px 12px;font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--paper);white-space:pre;color:var(--ink)}
 .m3b-pre .m3b-cm{color:var(--ink-2)}
@@ -1597,14 +1602,14 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <h3>Nomogram for omdreiningstall (r/min)</h3>
 <figure class="fig m3b-nomo">
   <svg id="m3b-nfig" viewBox="0 0 540 760" role="img" aria-label="Nomogram med tre loddrette skalaer: diameter d i mm til venstre, omdreiningstall n i r/min i midten og skjærehastighet V i m/min til høyre. En rett linje fra d = 40 til V = 80 krysser midtskalaen ved n ≈ 637." style="touch-action:none;cursor:ns-resize"></svg>
+  <div class="m3b-side">
   <div class="m3b-ctl"><span class="small muted">Finn:</span><div class="chips" id="m3b-nuk" role="group" aria-label="Velg hva du skal finne"><button type="button" class="chip" data-k="d">d (diameter)</button><button type="button" class="chip" data-k="n" aria-pressed="true">n (omdreiningstall)</button><button type="button" class="chip" data-k="V">V (skjærehastighet)</button></div></div>
   <div class="m3b-ctl"><label for="m3b-nDr" class="small muted">d (mm)</label><input type="range" id="m3b-nDr" min="0.4771" max="3.301" step="0.002" value="1.602"><input id="m3b-nD" inputmode="decimal" value="40" aria-label="Diameter d i mm"></div>
   <div class="m3b-ctl"><label for="m3b-nNr" class="small muted">n (r/min)</label><input type="range" id="m3b-nNr" min="0" max="4" step="0.002" value="2.804"><input id="m3b-nN" inputmode="decimal" value="?" aria-label="Omdreiningstall n i r/min"></div>
   <div class="m3b-ctl"><label for="m3b-nVr" class="small muted">V (m/min)</label><input type="range" id="m3b-nVr" min="0.699" max="2.699" step="0.002" value="1.903"><input id="m3b-nV" inputmode="decimal" value="80" aria-label="Skjærehastighet V i m/min"></div>
   <div class="callout" id="m3b-nout"></div>
   <figcaption>Velg hva du skal finne. Dra på de to andre skalaene for å flytte linjalen, eller skriv inn verdiene.</figcaption>
-</figure>
-<div class="m3b-formler">
+  <div class="m3b-formler">
   <p>Skjærehastighetsformel: V = <span class="br"><span>π · d · n</span><i class="br-h">/</i><span>1000</span></span> (m/min)</p>
   <p>Omdreiningstallet: n = <span class="br"><span>V · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · d<i class="br-h">)</i></span></span> (r/min)</p>
   <p>Diameteren: d = <span class="br"><span>V · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · n<i class="br-h">)</i></span></span> (mm)</p>
@@ -1612,6 +1617,8 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <p>n = <span class="br"><span>V · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · d<i class="br-h">)</i></span></span> = <span class="br"><span>80 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 40<i class="br-h">)</i></span></span> ≈ 637 r/min</p>
   <p>Følg eksempelet i nomogrammet.</p>
 </div>
+  </div>
+</figure>
 
 <h3>Slik leser du nomogrammet</h3>
 <ol class="m3b-steps">
