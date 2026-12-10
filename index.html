@@ -1366,6 +1366,8 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 .m3b-ctl input[type="range"]{flex:1;min-width:140px}
 .m3b-ctl input:not([type="range"]){max-width:110px}
 .m3b-ctl .mono{min-width:80px}
+.m3b-ctl.m3b-unk input{opacity:.55}
+.m3b-ctl.m3b-unk input:not([type="range"]){opacity:1;font-weight:700;color:var(--zone)}
 .m3b-nomo svg{max-width:560px;max-height:calc(100vh - 120px);margin:0 auto}
 .m3b-formler p{margin:.45em 0}
 .m3b-pre{margin:0;padding:10px 12px;font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--paper);white-space:pre;color:var(--ink)}
@@ -1590,19 +1592,22 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="m3-nomogram">
   <div class="topic-h"><span class="tno">3.13</span><h3>Nomogrammer</h3><a class="up" href="#maskinering" aria-label="Til innholdet i emne 3">↑ Innhold</a></div>
-  <p class="lead">Et nomogram er en grafisk regnetabell. Legg en linjal fra diameteren d på venstre skala til skjærehastigheten V på høyre skala. Omdreiningstallet n leser du der linjalen krysser midtskalaen. Da slipper du å regne.</p>
+  <p class="lead">Et nomogram er en grafisk regnetabell. Kjenner du to av størrelsene d, n og V, legger du en linjal gjennom dem og leser den tredje der linjalen krysser den siste skalaen. Da slipper du å regne.</p>
 
 <h3>Nomogram for omdreiningstall (r/min)</h3>
 <figure class="fig m3b-nomo">
   <svg id="m3b-nfig" viewBox="0 0 540 760" role="img" aria-label="Nomogram med tre loddrette skalaer: diameter d i mm til venstre, omdreiningstall n i r/min i midten og skjærehastighet V i m/min til høyre. En rett linje fra d = 40 til V = 80 krysser midtskalaen ved n ≈ 637." style="touch-action:none;cursor:ns-resize"></svg>
+  <div class="m3b-ctl"><span class="small muted">Finn:</span><div class="chips" id="m3b-nuk" role="group" aria-label="Velg hva du skal finne"><button type="button" class="chip" data-k="d">d (diameter)</button><button type="button" class="chip" data-k="n" aria-pressed="true">n (omdreiningstall)</button><button type="button" class="chip" data-k="V">V (skjærehastighet)</button></div></div>
   <div class="m3b-ctl"><label for="m3b-nDr" class="small muted">d (mm)</label><input type="range" id="m3b-nDr" min="0.4771" max="3.301" step="0.002" value="1.602"><input id="m3b-nD" inputmode="decimal" value="40" aria-label="Diameter d i mm"></div>
+  <div class="m3b-ctl"><label for="m3b-nNr" class="small muted">n (r/min)</label><input type="range" id="m3b-nNr" min="0" max="4" step="0.002" value="2.804"><input id="m3b-nN" inputmode="decimal" value="?" aria-label="Omdreiningstall n i r/min"></div>
   <div class="m3b-ctl"><label for="m3b-nVr" class="small muted">V (m/min)</label><input type="range" id="m3b-nVr" min="0.699" max="2.699" step="0.002" value="1.903"><input id="m3b-nV" inputmode="decimal" value="80" aria-label="Skjærehastighet V i m/min"></div>
   <div class="callout" id="m3b-nout"></div>
-  <figcaption>Dra på venstre eller høyre skala for å flytte linjalen, eller skriv inn d og V.</figcaption>
+  <figcaption>Velg hva du skal finne. Dra på de to andre skalaene for å flytte linjalen, eller skriv inn verdiene.</figcaption>
 </figure>
 <div class="m3b-formler">
   <p>Skjærehastighetsformel: V = <span class="br"><span>π · d · n</span><i class="br-h">/</i><span>1000</span></span> (m/min)</p>
   <p>Omdreiningstallet: n = <span class="br"><span>V · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · d<i class="br-h">)</i></span></span> (r/min)</p>
+  <p>Diameteren: d = <span class="br"><span>V · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · n<i class="br-h">)</i></span></span> (mm)</p>
   <p><b>Eksempel:</b> Akseldiameter d = 40 mm, skjærehastighet V = 80 m/min</p>
   <p>n = <span class="br"><span>V · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · d<i class="br-h">)</i></span></span> = <span class="br"><span>80 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 40<i class="br-h">)</i></span></span> ≈ 637 r/min</p>
   <p>Følg eksempelet i nomogrammet.</p>
@@ -1610,9 +1615,9 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 
 <h3>Slik leser du nomogrammet</h3>
 <ol class="m3b-steps">
-  <li>Finn diameteren d på venstre skala (verktøy-Ø ved boring og fresing, emne-Ø ved dreiing).</li>
-  <li>Finn skjærehastigheten V på høyre skala.</li>
-  <li>Legg en linjal mellom de to punktene og les n der den krysser midtskalaen.</li>
+  <li>Finn de to størrelsene du kjenner på hver sin skala. d er verktøy-Ø ved boring og fresing, emne-Ø ved dreiing.</li>
+  <li>Legg en linjal gjennom de to punktene, og forleng den til den tredje skalaen.</li>
+  <li>Les av svaret der linjalen krysser den tredje skalaen. Eksempel: kjenner du n og V, leser du d på venstre skala.</li>
   <li>Velg nærmeste turtallstrinn på maskinen som er <b>lavere</b>, så V ikke blir for høy.</li>
 </ol>
 <p class="small muted">V er det samme som v<sub>c</sub> i resten av håndboka. Alle tre skalaene er logaritmiske. Midtskalaen står midt mellom de to andre og har halvparten så lange tierintervaller. Derfor treffer en rett linje alltid riktig n.</p>
@@ -14889,30 +14894,42 @@ const bfilter=(tbl,q,tag,tagOk)=>{tbl.querySelectorAll("tbody tr").forEach(tr=>{
   const lbl=(x,y,t,a)=>`<text x="${x}" y="${y}" font-family="var(--body)" font-size="16" font-style="italic" font-weight="600" fill="var(--ink)" text-anchor="${a}" ${halo}>${t}</text>`;
   const svg=$("#m3b-nfig");
   const fv=x=>String(+x.toPrecision(x<10?2:3)).replace(".",",");
-  const setD=d=>{$("#m3b-nD").value=fv(d);$("#m3b-nDr").value=Math.log10(d)};
-  const setV=V=>{$("#m3b-nV").value=fv(V);$("#m3b-nVr").value=Math.log10(V)};
+  /* Velg ukjent: d, n eller V. De to andre er kjente og kan dras/skrives inn. */
+  const S={d:{lo:3,hi:2000,x:XL,y:yL,inp:"m3b-nD",unit:"mm"},n:{lo:1,hi:10000,x:XM,y:yM,inp:"m3b-nN",unit:"r/min"},V:{lo:5,hi:500,x:XR,y:yR,inp:"m3b-nV",unit:"m/min"}};
+  const val={d:40,n:1000*80/(Math.PI*40),V:80};let unk="n";
+  const fromY={d:y=>Math.pow(10,(cL-y)/M),n:y=>Math.pow(10,(y-cM)/(M/2)),V:y=>Math.pow(10,(y-cR)/M)};
+  const br=(t,b)=>`<span class="br"><span>${t}</span><i class="br-h">/</i><span><i class="br-h">(</i>${b}<i class="br-h">)</i></span></span>`;
+  function solve(){const {d,n,V}=val;
+    if(unk==="n")val.n=1000*V/(Math.PI*d);else if(unk==="V")val.V=Math.PI*d*n/1000;else val.d=1000*V/(Math.PI*n)}
+  function sync(){for(const k in S){const v=val[k],i=$("#"+S[k].inp),r=$("#"+S[k].inp+"r");
+      if(document.activeElement!==i||k===unk)i.value=k===unk?"?":fv(v);r.value=Math.log10(clamp(v,S[k].lo,S[k].hi));
+      i.readOnly=r.disabled=k===unk;i.closest(".m3b-ctl").classList.toggle("m3b-unk",k===unk)}
+    document.querySelectorAll("#m3b-nuk .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===unk))}
   function draw(){
-    const d=bv("m3b-nD"),V=bv("m3b-nV");
-    if(!(d>0)||!(V>0)){svg.innerHTML=base;$("#m3b-nout").innerHTML="Skriv inn d og V.";return}
-    const dc=clamp(d,3,2000),Vc=clamp(V,5,500),n=1000*Vc/(Math.PI*dc);
-    const a=yL(dc),b=yR(Vc),k=(b-a)/(XR-XL),xa=XL-22,xb=XR+30,ym=(a+b)/2;
-    let s=base+`<line x1="${xa}" y1="${(a+k*(xa-XL)).toFixed(1)}" x2="${xb}" y2="${(a+k*(xb-XL)).toFixed(1)}" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
-    s+=`<circle cx="${XL}" cy="${a.toFixed(1)}" r="4" fill="var(--zone)" stroke="var(--ink)"/><circle cx="${XR}" cy="${b.toFixed(1)}" r="4" fill="var(--zone)" stroke="var(--ink)"/>`;
-    s+=lbl(XL+14,(a+(k>0?-10:22)).toFixed(1),`d = ${fv(dc)}`,"start")+lbl(XM-14,(ym-10).toFixed(1),"n = ?","end")+lbl(XR-14,(b-10).toFixed(1),`V = ${fv(Vc)}`,"end");
+    const kn=Object.keys(S).filter(k=>k!==unk),[p,q]=kn.map(k=>[S[k].x,S[k].y(val[k])]);
+    const k=(q[1]-p[1])/(q[0]-p[0]),at=x=>p[1]+k*(x-p[0]),xa=XL-22,xb=XR+30;
+    let s=base+`<line x1="${xa}" y1="${at(xa).toFixed(1)}" x2="${xb}" y2="${at(xb).toFixed(1)}" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+    kn.forEach(j=>{s+=`<circle cx="${S[j].x}" cy="${S[j].y(val[j]).toFixed(1)}" r="4.5" fill="var(--zone)" stroke="var(--ink)"/>`});
+    const t=j=>j===unk?`${j} = ?`:`${j} = ${fv(val[j])}`;
+    s+=lbl(XL+14,(at(XL)+(k>0?-10:22)).toFixed(1),t("d"),"start")+lbl(XM-14,(at(XM)-10).toFixed(1),t("n"),"end")+lbl(XR-14,(at(XR)-10).toFixed(1),t("V"),"end");
     svg.innerHTML=s;
-    const ut=n<1||n>10000?" Utenfor midtskalaen.":"";
-    $("#m3b-nout").innerHTML=`n ≈ ${bnb(n)} r/min<small>d = ${fv(dc)} mm, V = ${fv(Vc)} m/min. Kontroll: n = <span class="br"><span>${fv(Vc)} · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · ${fv(dc)}<i class="br-h">)</i></span></span> = ${g3(n)}.${(d!==dc||V!==Vc)?" Verdien er utenfor skalaen og er satt til nærmeste ende.":""}${ut}</small>`}
-  $("#m3b-nDr").addEventListener("input",e=>{setD(Math.pow(10,+e.target.value));draw()});
-  $("#m3b-nVr").addEventListener("input",e=>{setV(Math.pow(10,+e.target.value));draw()});
-  ["m3b-nD","m3b-nV"].forEach(i=>$("#"+i).addEventListener("input",()=>{const d=bv("m3b-nD"),V=bv("m3b-nV");if(d>0)$("#m3b-nDr").value=Math.log10(d);if(V>0)$("#m3b-nVr").value=Math.log10(V);draw()}));
-  let side=0;
-  const pick=e=>{const m=svg.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
-    if(!side)side=p.x<XM?-1:1;
-    if(side<0)setD(clamp(Math.pow(10,(cL-p.y)/M),3,2000));else setV(clamp(Math.pow(10,(p.y-cR)/M),5,500));draw()};
-  svg.addEventListener("pointerdown",e=>{side=0;try{svg.setPointerCapture(e.pointerId)}catch(_){ }pick(e);svg.dataset.drag=1});
+    const u=val[unk],ut=u<S[unk].lo||u>S[unk].hi?" Svaret ligger utenfor skalaen.":"";
+    const {d,n,V}=val,F={n:`n = ${br("V · 1000","π · d")} = ${br(fv(V)+" · 1000","π · "+fv(d))}`,V:`V = ${br("π · d · n","1000")} = ${br("π · "+fv(d)+" · "+fv(n),"1000")}`,d:`d = ${br("V · 1000","π · n")} = ${br(fv(V)+" · 1000","π · "+fv(n))}`}[unk];
+    $("#m3b-nout").innerHTML=`${unk} ≈ ${unk==="n"?bnb(u):fv(u)} ${S[unk].unit}<small>Kontroll: ${F} = ${g3(u)}.${ut}</small>`}
+  const upd=()=>{solve();sync();draw()};
+  $("#m3b-nuk").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;unk=b.dataset.k;upd()});
+  for(const k in S){
+    $("#"+S[k].inp+"r").addEventListener("input",e=>{if(k===unk)return;val[k]=Math.pow(10,+e.target.value);$("#"+S[k].inp).value=fv(val[k]);upd()});
+    $("#"+S[k].inp).addEventListener("input",e=>{if(k===unk)return;const v=num(e.target.value);if(v>0){val[k]=v;upd()}});
+    $("#"+S[k].inp).addEventListener("change",()=>sync())}
+  let side=null;
+  const pick=e=>{const m=svg.getScreenCTM();if(!m)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+    if(!side){side=Object.keys(S).filter(j=>j!==unk).sort((a,b)=>Math.abs(pt.x-S[a].x)-Math.abs(pt.x-S[b].x))[0]}
+    const v=+clamp(fromY[side](pt.y),S[side].lo,S[side].hi).toPrecision(2);val[side]=v;$("#"+S[side].inp).value=fv(v);upd()};
+  svg.addEventListener("pointerdown",e=>{side=null;try{svg.setPointerCapture(e.pointerId)}catch(_){ }pick(e);svg.dataset.drag=1});
   svg.addEventListener("pointermove",e=>{if(svg.dataset.drag)pick(e)});
   ["pointerup","pointercancel"].forEach(t=>svg.addEventListener(t,()=>{delete svg.dataset.drag}));
-  draw();
+  upd();
 }
 
 /* ---------- 3.14 sliping ---------- */
