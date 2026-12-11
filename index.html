@@ -41,6 +41,9 @@
   --ok:#51cf66; --ok-soft:#183020; --warn:#ffa94d; --warn-soft:#3a2516; --bad:#ff6b6b; --bad-soft:#3a1c1c; color-scheme:dark}
 
 *{box-sizing:border-box}
+/* Tekniske figurer med stål og verktøy: lyst tegningsark også i mørk modus, så linjer og tekst får god kontrast */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) svg.ark{--paper:#f5f7fa; --sheet:#ffffff; --ink:#14181d; --ink-2:#56606c; --line:#d9dfe6; --accent:#1c6fd1; --accent-soft:#e4eefc; --zone:#e8590c; --zone-soft:#fff0e5; --ok:#2b8a3e; --bad:#c92a2a; --bad-soft:#fdeaea; background:#f5f7fa;border-radius:8px;color-scheme:light}}
+:root[data-theme="dark"] svg.ark{--paper:#f5f7fa; --sheet:#ffffff; --ink:#14181d; --ink-2:#56606c; --line:#d9dfe6; --accent:#1c6fd1; --accent-soft:#e4eefc; --zone:#e8590c; --zone-soft:#fff0e5; --ok:#2b8a3e; --bad:#c92a2a; --bad-soft:#fdeaea; background:#f5f7fa;border-radius:8px;color-scheme:light}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
   background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:24px 24px}
@@ -983,7 +986,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <h3>Hva er skjærehastighet?</h3>
 <p>v<sub>c</sub> er hvor fort eggen beveger seg gjennom materialet. Et punkt på kanten går π · D for hver omdreining, så samme v<sub>c</sub> krever høyere turtall på en liten fres enn på en stor.</p>
 <figure class="fig">
-    <svg id="fig-vc" viewBox="0 0 600 250" role="img" aria-label="Roterende verktøy med skjærehastighet i kanten"></svg>
+    <svg id="fig-vc" class="ark" viewBox="0 0 600 250" role="img" aria-label="Roterende verktøy med skjærehastighet i kanten"></svg>
     <div class="ctrl"><button class="chip play" id="vc-play" type="button"></button><span class="small muted">Sakte film. Følger verdiene i kalkulatoren.</span></div>
     
   </figure>
@@ -1034,7 +1037,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <summary>Les mer: forklaring og figurer</summary>
 <p class="lead">Ved dreiing roterer emnet og verktøyet mates langs eller på tvers. v<sub>c</sub> regnes på diameteren som skjæres. Skjæredybden a<sub>p</sub> og matingen f gir sponets tverrsnitt, og dermed kraft og effekt.</p>
 <figure class="fig">
-  <svg id="m3a-tfig" viewBox="0 52 600 252" role="img" aria-label="Lengdedreiing sett ovenfra med emnediameter, skjæredybde, mating og innstillingsvinkel"></svg>
+  <svg id="m3a-tfig" class="ark" viewBox="0 52 600 252" role="img" aria-label="Lengdedreiing sett ovenfra med emnediameter, skjæredybde, mating og innstillingsvinkel"></svg>
   <figcaption>Lengdedreiing sett ovenfra. v<sub>c</sub> virker vinkelrett på arket, i eggens punkt. Innstillingsvinkelen κ<sub>r</sub> måles mellom hovedeggen og matingsretningen.</figcaption>
 </figure>
 <h3>Spesifikk skjærkraft k<sub>c</sub></h3>
@@ -1101,7 +1104,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <p class="lead">En konus er bestemt av to diametre og lengden mellom dem. Konisiteten C = <span class="br"><span><i class="br-h">(</i>D − d<i class="br-h">)</i></span><i class="br-h">/</i><span>L</span></span> skrives som 1 : x. Vinkelen du stiller inn på maskinen, er den halve konusvinkelen α/2, der tan(α/2) = <span class="br"><span><i class="br-h">(</i>D − d<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>2 · L<i class="br-h">)</i></span></span>.</p>
 <h3>Metoder</h3>
 <figure class="fig">
-  <svg id="m3a-kfig" viewBox="0 0 600 440" role="img" aria-label="Fire metoder for konusdreiing"></svg>
+  <svg id="m3a-kfig" class="ark" viewBox="0 0 600 440" role="img" aria-label="Fire metoder for konusdreiing"></svg>
   <figcaption>Konusen er tegnet brattere enn vanlig for å vise prinsippet.</figcaption>
 </figure>
 <h3>Kalkulator: forskyvning av pinoldokken</h3>
@@ -1245,13 +1248,13 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <summary>Les mer: forklaring og figurer</summary>
 <p class="lead">Ved boring regnes v<sub>c</sub> på borets ytterdiameter, og f er mating per omdreining for hele boret. Spissen må mates inn i tillegg til hulldybden, og det tar tid.</p>
 <figure class="fig">
-  <svg id="m3a-bfig" viewBox="0 0 600 220" role="img" aria-label="Spiralbor med spissvinkel 118 grader og spisslengde"></svg>
+  <svg id="m3a-bfig" class="ark" viewBox="0 0 600 220" role="img" aria-label="Spiralbor med spissvinkel 118 grader og spisslengde"></svg>
   <figcaption>Spisslengden l<sub>s</sub> = (D/2) / tan(σ/2). For σ = 118° blir l<sub>s</sub> ≈ 0,3 · D. For 140° (vanlig på hardmetallbor) blir den ≈ 0,18 · D.</figcaption>
 </figure>
 <h3>Sliping: periferihastighet</h3>
 <p>Slipeskiva tåler bare en bestemt periferihastighet. Over den kan sentrifugalkraften sprenge skiva. Maks hastighet (m/s) og maks turtall står på skiva eller etiketten. Ingen av dem skal overskrides. Den samme maskinen kan ha skiver med ulik grense, så sjekk hver gang du skifter skive.</p>
 <figure class="fig">
-  <svg id="m3a-gfig" viewBox="0 0 600 220" role="img" aria-label="Slipeskive og emne ved rundsliping med hastighetene vs og vw"></svg>
+  <svg id="m3a-gfig" class="ark" viewBox="0 0 600 220" role="img" aria-label="Slipeskive og emne ved rundsliping med hastighetene vs og vw"></svg>
   <figcaption>Ved rundsliping roterer både skive og emne. Forholdet q = <span class="br"><span>v<sub>s</sub></span><i class="br-h">/</i><span>v<sub>w</sub></span></span> (begge i samme enhet) styrer hvor mye hvert korn tar.</figcaption>
 </figure>
 <p>Høy q (rask skive, langsomt emne) gir små spon per korn og fin overflate, men mer varme. Lav q gir grovere sliping med større fare for at skiva slites ujevnt. Veiledende: q ≈ 60–80 ved grovsliping og 80–120 ved finsliping.</p>
@@ -1700,7 +1703,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 
 <h3>Koordinatsystem og nullpunkter</h3>
 <figure class="fig">
-  <svg id="m3b-cfig" viewBox="0 0 600 300" role="img" aria-label="Akser og nullpunkter på fresemaskin og dreiebenk"></svg>
+  <svg id="m3b-cfig" class="ark" viewBox="0 0 600 300" role="img" aria-label="Akser og nullpunkter på fresemaskin og dreiebenk"></svg>
   <figcaption>Aksene følger høyrehåndsregelen. Z er alltid spindelens akse, og positiv retning går bort fra emnet. På dreiebenken programmeres X som diameter.</figcaption>
 </figure>
 <div class="tbl" id="m3b-cnul"></div>
@@ -9031,6 +9034,33 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const ARR=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
 const ARRC=(id,c)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs>`;
+/* felles tekniske tegnefunksjoner for maskinering (stål, chuck, dreiestål, rotasjonspil) */
+const m3stal=id=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8894"/><stop offset=".38" stop-color="#e4e8ed"/><stop offset="1" stop-color="#6f7a86"/></linearGradient></defs>`;
+const m3snitt=id=>`<defs><pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#dfe4ea"/><line x1="0" y1="0" x2="0" y2="7" stroke="#3b444d" stroke-width=".9"/></pattern></defs>`;
+/* chuck sett fra siden: forflate ved x, senter yc, emneradius r; backene ligger an mot emnet og trapper utover */
+const m3chuck=(id,x,yc,r,W=58)=>{const H=r+30;let s=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a535c"/><stop offset=".5" stop-color="#8f9aa5"/><stop offset="1" stop-color="#5a646e"/></linearGradient></defs>`;
+  s+=`<rect x="${x-W}" y="${yc-H}" width="${W}" height="${2*H}" rx="3" fill="url(#${id})" stroke="#2b3238" stroke-width="1.2"/><line x1="${x-W}" y1="${yc-H+10}" x2="${x}" y2="${yc-H+10}" stroke="#2b3238" stroke-width=".7"/><line x1="${x-W}" y1="${yc+H-10}" x2="${x}" y2="${yc+H-10}" stroke="#2b3238" stroke-width=".7"/>`;
+  [-1,1].forEach(k=>{const y0=yc+k*r;s+=`<path d="M${x} ${y0}H${x+22}V${y0+k*13}H${x+13}V${y0+k*26}H${x}Z" fill="#a9b3bd" stroke="#2b3238" stroke-width="1"/>`});return s};
+/* dreiestål: DNMG-skjær i PDJNR-holder sett ovenfra (som i leksjonene). Spissen ligger i (x,y). fy=-1 speiler (holder over emnet) */
+const m3dreiestal=(id,x,y,sc=1,fy=1)=>`<g transform="translate(${x} ${y}) scale(${sc} ${sc*fy})"><defs><linearGradient id="${id}h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="81" y2="0"><stop offset="0" stop-color="#2f353a"/><stop offset=".3" stop-color="#4f575e"/><stop offset="1" stop-color="#353c42"/></linearGradient><linearGradient id="${id}i" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="32.4" y2="55"><stop offset="0" stop-color="#e2c25a"/><stop offset=".55" stop-color="#c9a640"/><stop offset="1" stop-color="#a8862c"/></linearGradient></defs>
+<path d="M28.8 20.2Q30.5 19.1 32.2 20.1L79.3 49Q81 50 81 52L81 100L16 100L16 94.5Q16 93 14.6 92.6L7.4 90.4Q6 90 5.9 88.5L1 38.9Q.9 38 1.7 37.4Z" fill="url(#${id}h)" stroke="#111" stroke-opacity=".6"/>
+<path d="M16 86V93M17 86.5L81 86.5M16 93H81" stroke="rgba(255,255,255,.18)" fill="none"/>
+<rect x="36" y="44" width="7" height="13" rx="3.5" transform="rotate(-32 39.5 50.5)" fill="#1f2428" stroke="#7d858c" stroke-width=".8"/>
+<circle cx="15" cy="64" r="7" fill="#1f2428" stroke="#7d858c" stroke-width=".8"/><circle cx="15" cy="64" r="3.4" fill="none" stroke="#7d858c" stroke-width="1.4"/>
+<path d="M-1.7 -1Q-1.8 -3 -.1 -1.9L30.4 17.1Q32.1 18.2 32.2 20.2L34 55Q34.2 58 31.6 56.4L2 37.9Q.3 36.9 .2 34.9Z" fill="#8b9298"/>
+<path d="M.1 1.8Q0 0 1.5 1L29.5 18.4Q30.5 19.1 30.6 20.3L32.3 53.2Q32.4 55 30.9 54.1L2.9 36.6Q1.9 36 1.8 34.8Z" fill="url(#${id}i)" stroke="#6e5517"/>
+<path d="M2.5 6.1Q2.4 4.1 4.1 5.2L27.1 19.5Q28.4 20.3 28.5 21.8L29.9 48.9Q30 50.9 28.3 49.9L5.3 35.5Q4 34.7 3.9 33.2Z" fill="#8f7225"/>
+<path d="M5.2 10.6Q5.1 8.6 6.8 9.6L24.4 20.6Q26.1 21.7 26.2 23.7L27.3 44.4Q27.4 46.4 25.7 45.4L8 34.4Q6.4 33.3 6.2 31.3Z" fill="#d4b24c" stroke="rgba(80,60,10,.5)" stroke-width=".8"/>
+<circle cx="16.2" cy="27.5" r="6.6" fill="#b8962f"/><circle cx="16.2" cy="27.5" r="5" fill="#1b1f22"/><circle cx="17.8" cy="26.3" r="2.4" fill="#6a7279"/></g>`;
+/* rotasjonspil rundt en vannrett akse (perspektiv, tynn blekkstrek, fylt spiss utenfor emnet). dir=1: forsiden går nedover i bildet */
+const m3rot=(cx,cy,r,dir=1)=>{const ry=r+8,rx=.4*ry,t0=-100*D2R,t1=82*D2R,P=t=>[cx+rx*Math.cos(t),cy+dir*ry*Math.sin(t)];
+  let d="";for(let i=0;i<=40;i++){const p=P(t0+(t1-t0)*i/40);d+=(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}
+  const e=P(t1),tx=-rx*Math.sin(t1),ty=dir*ry*Math.cos(t1),n=Math.hypot(tx,ty),ux=tx/n,uy=ty/n,L=clamp(.5*ry,9,18),w=.25*L;
+  return `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="M${(e[0]+ux*L).toFixed(1)} ${(e[1]+uy*L).toFixed(1)}L${(e[0]-uy*w).toFixed(1)} ${(e[1]+ux*w).toFixed(1)}L${(e[0]+uy*w).toFixed(1)} ${(e[1]-ux*w).toFixed(1)}Z" fill="var(--ink)"/>`};
+/* henvisningslinje med prikk */
+const m3hv=(x1,y1,x2,y2,t,o={})=>`<circle cx="${x1}" cy="${y1}" r="2" fill="${o.dot||"var(--ink)"}"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width=".9"/>`+TX(x2+(o.anchor==="end"?-4:4),y2+4,t,{size:13,anchor:o.anchor||"start"});
+/* ⊗ = bevegelse inn i arket */
+const m3inn=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#14181d" stroke-width="1.2"/><path d="M${x-4} ${y-4}L${x+4} ${y+4}M${x+4} ${y-4}L${x-4} ${y+4}" stroke="#14181d" stroke-width="1.2"/>`;
 function dial(x,y,r,val,tipY){ // val -1..1
   const a=(-90+clamp(val,-1.2,1.2)*110)*D2R;let t="";
   for(let i=-5;i<=5;i++){const b=(-90+i*22)*D2R;t+=`<line x1="${x+(r-4)*Math.cos(b)}" y1="${y+(r-4)*Math.sin(b)}" x2="${x+r*Math.cos(b)}" y2="${y+r*Math.sin(b)}" stroke="var(--ink-2)" stroke-width="1"/>`}
@@ -9259,19 +9289,22 @@ function dial(x,y,r,val,tipY){ // val -1..1
   function draw(){
     const op=+cOp.value,d=num($("#c-d").value),vc=num($("#c-vc").value),z=op===2||op===3?clamp(Math.round(num($("#c-z").value))||1,1,12):(op<=1?2:1);
     const n=d>0&&vc>0?vc*1000/(Math.PI*d):0,R=clamp(20+(d||10)*1.6,28,92),cx=180,cy=125,turn=op===4;
-    let s=`${ARRC("vca","var(--bad)")}${ARR("vcb")}`;
-    if(turn){s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>`;
-      for(let i=0;i<8;i++){const a=ang+i*Math.PI/4;s+=`<line x1="${cx+R*.3*Math.cos(a)}" y1="${cy+R*.3*Math.sin(a)}" x2="${cx+R*.8*Math.cos(a)}" y2="${cy+R*.8*Math.sin(a)}" stroke="var(--line)" stroke-width="3"/>`}
-      s+=`<path d="M${cx+R+2} ${cy}l26 -10v20z" fill="var(--zone)" stroke="var(--ink)"/>${TX(cx+R+34,cy+4,"skjær",{size:11})}`}
-    else{let teeth="";for(let i=0;i<z;i++){const a=ang+i*2*Math.PI/z,a2=a+.28;teeth+=`L${cx+(R+9)*Math.cos(a)} ${cy+(R+9)*Math.sin(a)}L${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}`}
-      let p="";const steps=z*6;for(let i=0;i<=steps;i++){}
-      s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>`;
-      for(let i=0;i<z;i++){const a=ang+i*2*Math.PI/z;s+=`<path d="M${cx+R*Math.cos(a-.12)} ${cy+R*Math.sin(a-.12)}L${cx+(R+10)*Math.cos(a)} ${cy+(R+10)*Math.sin(a)}L${cx+R*Math.cos(a+.22)} ${cy+R*Math.sin(a+.22)}Z" fill="var(--zone)" stroke="var(--ink)" stroke-width="1"/>`}}
-    const pa=ang,px=cx+R*Math.cos(pa),py=cy+R*Math.sin(pa),tx=-Math.sin(pa),ty=Math.cos(pa);
-    s+=`<circle cx="${cx}" cy="${cy}" r="4" fill="var(--ink)"/><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-R}" stroke="var(--ink-2)" stroke-dasharray="3 3"/>
-    <circle cx="${px}" cy="${py}" r="5" fill="var(--bad)"/><line x1="${px}" y1="${py}" x2="${px+tx*50}" y2="${py+ty*50}" stroke="var(--bad)" stroke-width="2.5" marker-end="url(#vca)"/>${TX(px+tx*60,py+ty*60+4,'v<tspan dy="3" font-size="9">c</tspan>',{mono:1,size:13,fill:"var(--bad)",anchor:"middle"})}
-    <line x1="${cx-R}" y1="${cy+R+22}" x2="${cx+R}" y2="${cy+R+22}" stroke="var(--ink)" marker-start="url(#vcb)" marker-end="url(#vcb)"/>${TX(cx,cy+R+38,"D = "+f1(d||0)+" mm",{mono:1,size:12,anchor:"middle"})}
-    <path d="M${cx-R-18} ${cy+20}A${R+18} ${R+18} 0 0 1 ${cx-20} ${cy-R-18}" fill="none" stroke="var(--ink-2)" marker-end="url(#vcb)"/>${TX(cx-R-20,cy-R+6,"n",{mono:1,size:13,anchor:"end"})}`;
+    let s=`${ARRC("vca","var(--bad)")}${ARR("vcb")}`+m3snitt("vc-sn")+`<defs><radialGradient id="vc-ende"><stop offset="0" stop-color="#e9edf1"/><stop offset="1" stop-color="#aab4be"/></radialGradient></defs>`;
+    if(turn){s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#vc-ende)" stroke="#3b444d" stroke-width="1.3"/>`;
+      for(let i=0;i<2;i++){const a=ang+i*Math.PI/2;s+=`<line x1="${cx-(R+8)*Math.cos(a)}" y1="${cy-(R+8)*Math.sin(a)}" x2="${cx+(R+8)*Math.cos(a)}" y2="${cy+(R+8)*Math.sin(a)}" stroke="#3b444d" stroke-width=".8" stroke-dasharray="12 3 2 3"/>`}
+      // dreiestål sett fra enden: skjæret ligger på senterhøyde, sponflaten opp
+      const x0=cx+R;s+=`<path d="M${x0+1} ${cy}H${x0+34}V${cy+7}H${x0+4}Z" fill="#c9a640" stroke="#6e5517"/><path d="M${x0+4} ${cy+7}H${x0+90}V${cy+30}H${x0+8}Z" fill="#454d55" stroke="#1f2428"/>`;
+      s+=m3hv(x0+20,cy+3,x0+44,cy-26,"skjær")}
+    else{// endefres i snitt: hver tann har sponflate foran (i rotasjonsretningen) og klaringsflate bak
+      const P=(r,a)=>`${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}`,st=2*Math.PI/z;let d="";
+      for(let i=0;i<z;i++){const a=ang+i*st;d+=(i?"L":"M")+P(R,a)+"L"+P(R*.6,a+.05*st)+"Q"+P(R*.38,a+.45*st)+" "+P(R*.95,a+.72*st);
+        for(let k=1;k<=6;k++){const u=k/6;d+="L"+P(R*(.95+.05*u),a+(.72+.28*u)*st)}}
+      s+=`<path d="${d}Z" fill="url(#vc-sn)" stroke="#3b444d" stroke-width="1.3"/>`;}
+    const pa=turn?0:ang,px=cx+R*Math.cos(pa),py=cy+R*Math.sin(pa),tx=-Math.sin(pa),ty=Math.cos(pa);
+    s+=`<circle cx="${cx}" cy="${cy}" r="2.5" fill="#14181d"/>
+    <circle cx="${px}" cy="${py}" r="3.5" fill="var(--bad)"/><line x1="${px}" y1="${py}" x2="${px+tx*50}" y2="${py+ty*50}" stroke="var(--bad)" stroke-width="1.6" marker-end="url(#vca)"/>${TX(turn?px+16:px+tx*60,turn?py+44:py+ty*60+4,'v<tspan dy="3" font-size="9">c</tspan>',{mono:1,size:13,fill:"var(--bad)",anchor:"middle"})}
+    <line x1="${cx-R}" y1="${cy+R+22}" x2="${cx+R}" y2="${cy+R+22}" stroke="var(--ink)" marker-start="url(#vcb)" marker-end="url(#vcb)"/><line x1="${cx-R}" y1="${cy}" x2="${cx-R}" y2="${cy+R+28}" stroke="var(--ink-2)" stroke-width=".8"/><line x1="${cx+R}" y1="${cy}" x2="${cx+R}" y2="${cy+R+28}" stroke="var(--ink-2)" stroke-width=".8"/>${TX(cx,cy+R+38,"D = "+f1(d||0)+" mm",{mono:1,size:12,anchor:"middle"})}
+    <path d="M${cx-R-18} ${cy+20}A${R+18} ${R+18} 0 0 1 ${cx-20} ${cy-R-18}" fill="none" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#vcb)"/>${TX(cx-R-20,cy-R+6,"n",{mono:1,size:13,anchor:"end"})}`;
     const L=330;
     s+=TX(L,40,turn?"Dreiing: emnet roterer":"Verktøyet roterer",{size:15,weight:600})+
     TX(L,66,`Omkrets π · D = ${g3(Math.PI*(d||0))} mm`,{mono:1,size:12})+
@@ -10701,31 +10734,28 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
 
 /* ---------- 2: dreiing ---------- */
 {
-  // figur
-  const N=[330,192],k=75*D2R,e1=[-Math.cos(k),Math.sin(k)],e2=[Math.cos(25*D2R),Math.sin(25*D2R)],sz=64;
-  const P=(p,a,s)=>[p[0]+a[0]*s,p[1]+a[1]*s];
-  const A1=P(N,e1,sz),A2=P(N,e2,sz),A3=P(A1,e2,sz),dx=18/Math.tan(k);
-  let s=ARR("m3a-ad")+ARRC("m3a-aa","var(--accent)");
-  s+=`<rect x="20" y="60" width="50" height="180" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><rect x="70" y="72" width="22" height="16" fill="var(--paper)" stroke="var(--ink)"/><rect x="70" y="212" width="22" height="16" fill="var(--paper)" stroke="var(--ink)"/>`;
-  s+=`<path d="M70 90H${330-dx}L330 108H470V192H330L${330-dx} 210H70Z" fill="var(--zone-soft)" stroke="var(--ink)" stroke-width="1.5"/>`;
-  s+=`<line x1="40" y1="150" x2="495" y2="150" stroke="var(--ink-2)" stroke-dasharray="14 4 2 4"/>`;
-  s+=`<rect x="352" y="236" width="62" height="64" fill="var(--paper)" stroke="var(--ink)"/>`;
-  s+=`<path d="M${N}L${A1}L${A3}L${A2}Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${(A1[0]+A2[0])/2}" cy="${(A1[1]+A2[1])/2}" r="7" fill="none" stroke="var(--ink-2)"/>`;
-  s+=`<line x1="${N[0]}" y1="${N[1]}" x2="${A1[0]}" y2="${A1[1]}" stroke="var(--accent)" stroke-width="3"/>`;
-  // kappa
-  const r=40,a0=Math.atan2(e1[1],e1[0]);s+=`<line x1="${N[0]}" y1="${N[1]}" x2="${N[0]-60}" y2="${N[1]}" stroke="var(--ink-2)" stroke-dasharray="4 3"/>`;
-  s+=`<path d="M${N[0]+r*Math.cos(a0)} ${N[1]+r*Math.sin(a0)}A${r} ${r} 0 0 1 ${N[0]-r} ${N[1]}" fill="none" stroke="var(--ink)"/>`;
-  s+=TX(272,236,m3sb("κ","r"),{size:15});
-  // D
-  s+=m3dim(112,92,112,208,"m3a-ad")+TX(118,128,"D",{size:15,mono:1});
-  // ap
-  s+=`<line x1="470" y1="192" x2="520" y2="192" stroke="var(--ink-2)" stroke-dasharray="3 3"/><line x1="${330-dx}" y1="210" x2="520" y2="210" stroke="var(--ink-2)" stroke-dasharray="3 3"/>`+m3dim(512,180,512,192,"m3a-ad").replace('marker-start="url(#m3a-ad)" ','')+m3dim(512,222,512,210,"m3a-ad").replace('marker-start="url(#m3a-ad)" ','')+TX(522,206,m3sb("a","p"),{size:15});
-  // feed
-  s+=`<line x1="290" y1="276" x2="210" y2="276" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#m3a-aa)"/>`+TX(205,296,"Mating f (mm/omdr)",{size:13,anchor:"middle",fill:"var(--accent)"});
-  // n
-  s+=`<path d="M190 84 A34 12 0 0 1 250 84" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#m3a-ad)"/>`+TX(220,66,"n",{size:15,mono:1,anchor:"middle"});
-  s+=TX(345,182,"⊙ "+m3sb("v","c"),{size:14});
-  s+=TX(440,240,"Holder",{size:12,fill:"var(--ink-2)"})+TX(400,98,"bearbeidet",{size:12,fill:"var(--ink-2)",anchor:"middle"});
+  // figur: lengdedreiing sett ovenfra, DNMG-skjær i PDJNR-holder (κr 93°)
+  const yc=150,Ru=58,Rm=36,xs=330,xe=470,tip=[xs,yc+Rm],ap=Ru-Rm;
+  let s=ARR("m3a-ad")+m3stal("m3a-tst");
+  s+=m3chuck("m3a-tch",95,yc,Ru);
+  s+=`<path d="M95 ${yc-Ru}H${xs}V${yc-Rm}H${xe}V${yc+Rm}H${xs+1.2}L${xs} ${yc+Ru}H95Z" fill="url(#m3a-tst)" stroke="#3b444d" stroke-width="1.3"/>`;
+  s+=`<line x1="40" y1="${yc}" x2="500" y2="${yc}" stroke="#3b444d" stroke-width=".9" stroke-dasharray="14 4 2 4"/>`;
+  s+=m3dreiestal("m3a-tds",tip[0],tip[1],1);
+  // κr mellom matingsretning og hovedeggen
+  const r=34,ae=Math.atan2(37,2);
+  s+=`<line x1="${tip[0]}" y1="${tip[1]}" x2="${tip[0]-62}" y2="${tip[1]}" stroke="#14181d" stroke-width=".9" stroke-dasharray="4 3"/>`;
+  s+=`<path d="M${tip[0]-r} ${tip[1]}A${r} ${r} 0 0 0 ${(tip[0]+r*Math.cos(ae)).toFixed(1)} ${(tip[1]+r*Math.sin(ae)).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="1"/>`;
+  s+=TX(272,240,m3sb("κ","r"," = 93°"),{size:14});
+  // D og ap (inne i stålet: mørk skrift)
+  s+=m3dim(140,yc-Ru,140,yc+Ru,"m3a-ad").replace(/var\(--ink\)/,"#14181d")+TX(146,yc-24,"D",{size:15,mono:1,fill:"#14181d"});
+  s+=`<line x1="228" y1="${tip[1]}" x2="${xs}" y2="${tip[1]}" stroke="#14181d" stroke-width=".9" stroke-dasharray="3 3"/>`+m3dim(236,tip[1]+1,236,yc+Ru-1,"m3a-ad").replace(/var\(--ink\)/,"#14181d")+TX(230,yc+Ru-5,m3sb("a","p"),{size:14,anchor:"end",fill:"#14181d"});
+  // vc inn i arket ved spissen
+  s+=m3inn(306,tip[1]-14)+TX(298,tip[1]-9,m3sb("v","c"),{size:14,anchor:"end",fill:"#14181d"});
+  // rotasjon n: oversiden går mot stålet
+  s+=m3rot(200,yc,Ru,1)+TX(222,yc-Ru-12,"n",{size:15,mono:1});
+  // mating
+  s+=`<line x1="312" y1="282" x2="232" y2="282" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#m3a-ad)"/>`+TX(226,287,"Mating f (mm/omdr)",{size:13,anchor:"end"});
+  s+=m3hv(400,yc-Rm,430,70,"bearbeidet")+m3hv(352,214,452,214,"Skjær DNMG")+m3hv(395,265,452,250,"Holder PDJNR");
   $("#m3a-tfig").innerHTML=s;
 
   $("#m3a-tform").innerHTML=tblHTML(["Størrelse","Formel","Enhet"],[
@@ -10794,36 +10824,37 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
 {
   let s=ARR("m3a-ak")+ARRC("m3a-akb","var(--accent)");
   const panel=(x,y,t)=>`<rect x="${x+4}" y="${y+4}" width="292" height="212" fill="none" stroke="var(--line)"/>`+TX(x+14,y+24,t,{size:14,weight:600});
-  const chuck=(x,y)=>`<rect x="${x}" y="${y}" width="26" height="110" fill="var(--paper)" stroke="var(--ink)"/>`;
-  const tool=(x,y,up)=>up?`<path d="M${x} ${y}L${x-9} ${y-22}L${x+9} ${y-22}Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.4"/>`:`<path d="M${x} ${y}L${x-9} ${y+22}L${x+9} ${y+22}Z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.4"/>`;
+  let cn=0;const chuck=(x,y,r,yc)=>m3chuck("m3a-kc"+(cn++),x+26,yc??y+55,r,26);
+  let tn=0;const tool=(x,y,up)=>m3dreiestal("m3a-kt"+(tn++),x,y,.45,up?-1:1);
   // a toppsleide
   s+=panel(0,0,"a) Toppsleide");
-  s+=chuck(14,52)+`<path d="M40 77H120L200 92V122L120 137H40Z" fill="var(--zone-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
+  s+=m3stal("m3a-kst")+chuck(14,52,30)+`<path d="M40 77H120L200 92V122L120 137H40Z" fill="url(#m3a-kst)" stroke="#3b444d" stroke-width="1.3"/>`;
   const ang=Math.atan(15/80)/D2R;
   s+=`<g transform="rotate(${-ang} 170 172)"><rect x="110" y="160" width="130" height="24" fill="var(--paper)" stroke="var(--ink)"/></g>`;
-  s+=tool(155,132.5,false).replace(/L(\S+) (\S+)L(\S+) (\S+)Z/,(m,a,b,c,d)=>`L${a} ${+b+8}L${c} ${+d+8}Z`);
-  s+=`<line x1="228" y1="142" x2="138" y2="159" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#m3a-akb)"/>`;
+  s+=tool(160,129.5,false);
+  s+=`<line x1="228" y1="142" x2="138" y2="159" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#m3a-akb)"/>`;
   s+=TX(150,206,"Sleiden dreies α/2. Mates for hånd.",{size:12,anchor:"middle",fill:"var(--ink-2)"});
   // b pinoldokk
   s+=panel(300,0,"b) Forskyvning av pinoldokk");
-  s+=`<path d="M345 73L555 103V147H345Z" fill="var(--zone-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
+  s+=`<path d="M345 73L555 103V147H345Z" fill="url(#m3a-kst)" stroke="#3b444d" stroke-width="1.3"/>`;
   s+=`<path d="M318 102L340 110L318 118Z" fill="var(--ink-2)"/><path d="M582 117L560 125L582 133Z" fill="var(--ink-2)"/>`;
   s+=`<line x1="315" y1="110" x2="590" y2="110" stroke="var(--ink-2)" stroke-dasharray="10 3 2 3"/><line x1="340" y1="110" x2="560" y2="125" stroke="var(--ink-2)" stroke-dasharray="3 3"/>`;
   s+=m3dim(588,110,588,125,"m3a-ak").replace('marker-start="url(#m3a-ak)" ','')+TX(573,100,"S",{size:14,mono:1});
-  s+=tool(450,147,false)+`<line x1="480" y1="186" x2="420" y2="186" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#m3a-akb)"/>`;
+  s+=tool(450,147,false)+`<line x1="480" y1="186" x2="420" y2="186" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#m3a-akb)"/>`;
   s+=TX(450,206,"Verktøyet går parallelt med benken.",{size:12,anchor:"middle",fill:"var(--ink-2)"});
   // c konuslinjal
   s+=panel(0,220,"c) Konuslinjal");
-  s+=chuck(14,272)+`<path d="M40 305H90L230 318V334L90 347H40Z" fill="var(--zone-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
+  s+=chuck(14,272,21,326)+`<path d="M40 305H90L230 318V334L90 347H40Z" fill="url(#m3a-kst)" stroke="#3b444d" stroke-width="1.3"/>`;
   const a2=Math.atan(13/140)/D2R;
   s+=`<g transform="translate(0 14) rotate(${a2} 160 252)"><rect x="70" y="246" width="190" height="10" fill="var(--paper)" stroke="var(--ink)"/><rect x="${150}" y="242" width="22" height="18" fill="var(--accent-soft)" stroke="var(--accent)"/></g>`;
-  s+=`<line x1="161" y1="276" x2="161" y2="290" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 3"/>`+tool(161,311.6,true);
-  s+=`<line x1="210" y1="378" x2="150" y2="378" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#m3a-akb)"/>`;
+  s+=tool(161,311.6,true);
+  s+=`<line x1="210" y1="378" x2="150" y2="378" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#m3a-akb)"/>`;
   s+=TX(150,426,"Linjalen stilles α/2. Maskinmating.",{size:12,anchor:"middle",fill:"var(--ink-2)"});
   // d CNC
   s+=panel(300,220,"d) CNC");
-  s+=chuck(314,282)+`<path d="M340 300H400L540 314V346L400 360H340Z" fill="var(--zone-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
-  s+=`<path d="M560 290L540 314L400 300L400 286" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#m3a-akb)"/>`;
+  s+=chuck(314,282,30,330)+`<path d="M340 300H400L540 314V346L400 360H340Z" fill="url(#m3a-kst)" stroke="#3b444d" stroke-width="1.3"/>`;
+  s+=tool(470,307,true);
+  s+=`<path d="M560 290L540 314L400 300L400 286" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#m3a-akb)"/>`;
   s+=`<line x1="520" y1="395" x2="570" y2="395" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#m3a-ak)"/><line x1="520" y1="395" x2="520" y2="365" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#m3a-ak)"/>`+TX(574,399,"Z",{size:13,mono:1})+TX(510,370,"X",{size:13,mono:1,anchor:"end"});
   s+=TX(420,396,"G01 X… Z…",{size:13,mono:1,anchor:"middle"})+TX(450,426,"Begge akser styres samtidig.",{size:12,anchor:"middle",fill:"var(--ink-2)"});
   $("#m3a-kfig").innerHTML=s;
@@ -10985,18 +11016,25 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
 
 /* ---------- 5: boring og sliping ---------- */
 {
-  let s=ARR("m3a-ao");
-  const x0=200,yc=105,Dp=80,ls=Dp/2/Math.tan(59*D2R),L=220,xt=x0+L+ls;
-  s+=`<path d="M${x0} 20H580V200H${x0}V${yc+Dp/2}H${x0+L}L${xt} ${yc}L${x0+L} ${yc-Dp/2}H${x0}Z" fill="var(--zone-soft)" stroke="var(--ink)" stroke-width="1.4"/>`;
-  s+=`<path d="M40 ${yc-Dp/2}H${x0+L}L${xt} ${yc}L${x0+L} ${yc+Dp/2}H40Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/>`;
-  for(let i=0;i<7;i++){const x=80+i*48;s+=`<path d="M${x} ${yc-Dp/2}L${x+30} ${yc+Dp/2}" stroke="var(--ink-2)"/>`}
-  s+=`<line x1="20" y1="${yc}" x2="${xt+30}" y2="${yc}" stroke="var(--ink-2)" stroke-dasharray="12 3 2 3"/>`;
-  s+=m3dim(60,yc-Dp/2,60,yc+Dp/2,"m3a-ao")+TX(66,yc-6,"D",{size:14,mono:1});
-  s+=`<line x1="${x0}" y1="200" x2="${x0}" y2="215" stroke="var(--ink-2)"/><line x1="${x0+L}" y1="${yc+Dp/2}" x2="${x0+L}" y2="215" stroke="var(--ink-2)" stroke-dasharray="3 3"/><line x1="${xt}" y1="${yc}" x2="${xt}" y2="215" stroke="var(--ink-2)" stroke-dasharray="3 3"/>`;
-  s+=m3dim(x0,170,x0+L,170,"m3a-ao")+TX(x0+L/2,164,"L",{size:14,mono:1,anchor:"middle"});
-  s+=m3dim(x0+L,170,xt,170,"m3a-ao").replace(/marker-start="url\(#m3a-ao\)" marker-end="url\(#m3a-ao\)"/,"")+TX(xt+6,186,m3sb("l","s"),{size:14});
-  s+=`<path d="M${xt-34*Math.cos(59*D2R)} ${yc-34*Math.sin(59*D2R)}A34 34 0 0 1 ${xt-34*Math.cos(59*D2R)} ${yc+34*Math.sin(59*D2R)}" fill="none" stroke="var(--ink)" transform="translate(0 0)"/>`;
-  s+=TX(xt+14,yc-30,"σ = 118°",{size:13,mono:1});
+  let s=ARR("m3a-ao")+m3snitt("m3a-bsn")+`<defs><linearGradient id="m3a-bst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8894"/><stop offset=".38" stop-color="#e4e8ed"/><stop offset="1" stop-color="#6f7a86"/></linearGradient></defs>`;
+  const x0=200,yc=100,Dp=80,ls=Dp/2/Math.tan(59*D2R),L=220,xt=x0+L+ls,top=yc-Dp/2,bot=yc+Dp/2,xr=510;
+  // emnet i snitt med blindhull (kjegleformet bunn)
+  s+=`<path d="M${x0} 26H${xr}V174H${x0}V${bot}H${x0+L}L${xt} ${yc}L${x0+L} ${top}H${x0}Z" fill="url(#m3a-bsn)" stroke="#14181d" stroke-width="1.4"/>`;
+  // bor: skaft + spiralspor + spiss med to hovedegger
+  const body=`M40 ${top}H${x0+L}L${xt} ${yc}L${x0+L} ${bot}H40Z`;
+  s+=`<defs><clipPath id="m3a-bcl"><path d="${body}"/></clipPath></defs><path d="${body}" fill="url(#m3a-bst)"/>`;
+  let fl="";for(let x=118;x<xt+40;x+=56){fl+=`<path d="M${x} ${top}C${x+8} ${top+26} ${x+30} ${bot-26} ${x+38} ${bot}H${x+62}C${x+54} ${bot-26} ${x+32} ${top+26} ${x+24} ${top}Z" fill="#5f6b78" fill-opacity=".55" stroke="#3b444d" stroke-width=".8"/>`}
+  s+=`<g clip-path="url(#m3a-bcl)">${fl}</g><path d="${body}" fill="none" stroke="#14181d" stroke-width="1.4"/><line x1="118" y1="${top}" x2="118" y2="${bot}" stroke="#3b444d" stroke-width=".8"/>`;
+  s+=`<line x1="20" y1="${yc}" x2="${xr+20}" y2="${yc}" stroke="#14181d" stroke-width=".8" stroke-dasharray="12 3 2 3"/>`;
+  s+=m3dim(60,top,60,bot,"m3a-ao").replace("var(--ink)","#14181d")+TX(66,yc-8,"D",{size:14,mono:1,fill:"#14181d"});
+  // σ mellom de to hovedeggene (buen på innsiden av spissen)
+  const r=34,c=Math.cos(59*D2R)*r,sn=Math.sin(59*D2R)*r;
+  s+=`<path d="M${xt-c} ${yc-sn}A${r} ${r} 0 0 0 ${xt-c} ${yc+sn}" fill="none" stroke="#14181d" stroke-width="1.1"/>`;
+  s+=m3hv(xt-r*Math.cos(28*D2R),yc+r*Math.sin(28*D2R),xr+14,150,"σ = 118°");
+  // mål under emnet
+  s+=`<line x1="${x0}" y1="174" x2="${x0}" y2="212" stroke="var(--ink-2)" stroke-width=".8"/><line x1="${x0+L}" y1="${bot}" x2="${x0+L}" y2="212" stroke="var(--ink-2)" stroke-width=".8" stroke-dasharray="3 3"/><line x1="${xt}" y1="${yc}" x2="${xt}" y2="212" stroke="var(--ink-2)" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  s+=m3dim(x0,204,x0+L,204,"m3a-ao")+TX(x0+L/2,198,"L",{size:14,mono:1,anchor:"middle"});
+  s+=m3dim(x0+L,204,xt,204,"m3a-ao").replace(/marker-start="url\(#m3a-ao\)" marker-end="url\(#m3a-ao\)"/,"")+`<line x1="${x0+L-14}" y1="204" x2="${x0+L}" y2="204" stroke="var(--ink)" marker-end="url(#m3a-ao)"/><line x1="${xt+14}" y1="204" x2="${xt}" y2="204" stroke="var(--ink)" marker-end="url(#m3a-ao)"/>`+TX(xt+18,209,m3sb("l","s"),{size:14});
   $("#m3a-bfig").innerHTML=s;
   $("#m3a-bform").innerHTML=tblHTML(["Størrelse","Formel","Enhet"],[
     ["Turtall","n = <span class='br'><span>v<sub>c</sub> · 1000</span><i class='br-h'>/</i><span><i class='br-h'>(</i>π · D<i class='br-h'>)</i></span></span>","o/min"],
@@ -11022,17 +11060,23 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
   sel.onchange=calc;$("#m3a-bs").onchange=calc;["m3a-bD","m3a-bvc","m3a-bf","m3a-bL"].forEach(id=>$("#"+id).addEventListener("input",calc));calc();
 
   // sliping
-  let g=ARR("m3a-ag")+ARRC("m3a-agb","var(--accent)");
-  const wx=160,wy=110,wr=92,ex=wx+wr+42,er=42;
-  g+=`<circle cx="${wx}" cy="${wy}" r="${wr}" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${wx}" cy="${wy}" r="${wr-6}" fill="none" stroke="var(--ink-2)" stroke-dasharray="2 4"/>`;
-  g+=`<rect x="${wx-6}" y="${wy-wr+6}" width="12" height="${wr-36}" fill="var(--accent)"/><circle cx="${wx}" cy="${wy}" r="30" fill="var(--sheet)" stroke="var(--ink)"/><circle cx="${wx}" cy="${wy}" r="10" fill="var(--paper)" stroke="var(--ink)"/>`;
-  g+=TX(wx-12,wy-50,"stripe",{size:12,anchor:"end",fill:"var(--ink-2)"});
-  g+=`<circle cx="${ex}" cy="${wy}" r="${er}" fill="var(--zone-soft)" stroke="var(--ink)" stroke-width="1.6"/>`;
-  g+=`<path d="M${wx+wr*Math.cos(-2.2)} ${wy+wr*Math.sin(-2.2)}A${wr} ${wr} 0 0 1 ${wx+wr*Math.cos(-1.0)} ${wy+wr*Math.sin(-1.0)}" fill="none" stroke="var(--ink)" stroke-width="2" transform="translate(0 -10) scale(1)" marker-end="url(#m3a-ag)"/>`+TX(wx,8+12,"n",{size:14,mono:1,anchor:"middle"});
-  g+=`<line x1="${wx+wr}" y1="${wy+8}" x2="${wx+wr}" y2="${wy+62}" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#m3a-agb)"/>`+TX(wx+wr-8,wy+80,m3sb("v","s"),{size:14,anchor:"end",fill:"var(--accent)"});
-  g+=`<path d="M${ex+(er+10)*Math.cos(-.4)} ${wy+(er+10)*Math.sin(-.4)}A${er+10} ${er+10} 0 0 0 ${ex+(er+10)*Math.cos(-1.6)} ${wy+(er+10)*Math.sin(-1.6)}" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#m3a-ag)"/>`+TX(ex+er+12,wy-36,m3sb("v","w"),{size:14});
-  g+=m3dim(wx-wr,wy+wr+12,wx+wr,wy+wr+12,"m3a-ag")+TX(wx-wr-8,wy+wr+16,"d",{size:14,mono:1,anchor:"end"});
-  g+=TX(372,70,`${m3sb("v","s")} = π · d · n / 60 000`,{size:14,mono:1})+TX(372,98,"d i mm, n i o/min, v i m/s",{size:12,fill:"var(--ink-2)"})+TX(372,140,`q = ${m3sb("v","s")} / ${m3sb("v","w")}`,{size:14,mono:1})+TX(372,168,"Begge i samme enhet",{size:12,fill:"var(--ink-2)"});
+  let g=ARR("m3a-ag")+ARRC("m3a-agb","var(--accent)")+`<defs><radialGradient id="m3a-gsk"><stop offset=".3" stop-color="#b9b3a8"/><stop offset="1" stop-color="#8e877b"/></radialGradient><radialGradient id="m3a-gem"><stop offset="0" stop-color="#e9edf1"/><stop offset="1" stop-color="#9aa5b0"/></radialGradient><pattern id="m3a-gkorn" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="#6f685d"/><circle cx="3.5" cy="3" r=".5" fill="#d8d2c8"/></pattern></defs>`;
+  const wx=160,wy=112,wr=92,er=42,ex=wx+wr+er;
+  // slipeskive sett fra siden: slipemiddel, fargestripe på etiketten, flens og spindel
+  g+=`<circle cx="${wx}" cy="${wy}" r="${wr}" fill="url(#m3a-gsk)" stroke="#3b444d" stroke-width="1.3"/><circle cx="${wx}" cy="${wy}" r="${wr}" fill="url(#m3a-gkorn)" opacity=".7"/>`;
+  g+=`<circle cx="${wx}" cy="${wy}" r="46" fill="#f1f3f5" stroke="#3b444d"/><path d="M${wx-4} ${wy-46}h8v26h-8z" fill="var(--accent)"/>`;
+  g+=`<circle cx="${wx}" cy="${wy}" r="22" fill="#9aa5b0" stroke="#3b444d"/><circle cx="${wx}" cy="${wy}" r="9" fill="#5f6b78" stroke="#3b444d"/>`;
+  g+=m3hv(wx+2,wy-36,wx-70,wy-60,"fargestripe",{anchor:"end"})+m3hv(wx-16,wy+14,wx-108,wy+70,"flens",{anchor:"end"});
+  // emne (rundsliping) i kontakt med skiva
+  g+=`<circle cx="${ex}" cy="${wy}" r="${er}" fill="url(#m3a-gem)" stroke="#3b444d" stroke-width="1.3"/><line x1="${ex-er-8}" y1="${wy}" x2="${ex+er+8}" y2="${wy}" stroke="#3b444d" stroke-width=".8" stroke-dasharray="10 3 2 3"/><line x1="${ex}" y1="${wy-er-8}" x2="${ex}" y2="${wy+er+8}" stroke="#3b444d" stroke-width=".8" stroke-dasharray="10 3 2 3"/>`;
+  // begge roterer med klokka: i kontaktpunktet går overflatene hver sin vei
+  const arc=(cx,cy,r,a0,a1)=>`<path d="M${(cx+r*Math.cos(a0)).toFixed(1)} ${(cy+r*Math.sin(a0)).toFixed(1)}A${r} ${r} 0 0 1 ${(cx+r*Math.cos(a1)).toFixed(1)} ${(cy+r*Math.sin(a1)).toFixed(1)}" fill="none" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#m3a-ag)"/>`;
+  g+=arc(wx,wy,wr+10,-2.3,-1.0)+TX(wx-58,18,"n",{size:14,mono:1});
+  g+=arc(ex,wy,er+10,-2.0,-.7)+TX(ex+30,wy-er-12,m3sb("n","w"),{size:14,mono:1});
+  g+=`<line x1="${wx+wr-4}" y1="${wy+10}" x2="${wx+wr-4}" y2="${wy+62}" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#m3a-agb)"/>`+TX(wx+wr-12,wy+72,m3sb("v","s"),{size:14,anchor:"end",fill:"var(--accent)"});
+  g+=`<line x1="${wx+wr+4}" y1="${wy+30}" x2="${wx+wr+4}" y2="${wy-22}" stroke="var(--bad)" stroke-width="1.6" marker-end="url(#m3a-agr)"/>`+ARRC("m3a-agr","var(--bad)")+TX(wx+wr+12,wy-18,m3sb("v","w"),{size:14,fill:"var(--bad)"});
+  g+=`<line x1="${wx-wr}" y1="${wy}" x2="${wx-wr}" y2="${wy+wr+20}" stroke="var(--ink-2)" stroke-width=".8"/><line x1="${wx+wr}" y1="${wy+8}" x2="${wx+wr}" y2="${wy+wr+20}" stroke="var(--ink-2)" stroke-width=".8"/>`+m3dim(wx-wr,wy+wr+14,wx+wr,wy+wr+14,"m3a-ag")+TX(wx,wy+wr+10,"d",{size:14,mono:1,anchor:"middle"});
+  g+=TX(372,70,`${m3sb("v","s")} = π · d · n / 60 000`,{size:14,mono:1})+TX(372,98,"d i mm, n i o/min, v i m/s",{size:12,fill:"var(--ink-2)"})+TX(372,140,`q = ${m3sb("v","s")} / ${m3sb("v","w")}`,{size:14,mono:1})+TX(372,168,"Begge i samme enhet",{size:12,fill:"var(--ink-2)"})+TX(372,196,"Skive og emne roterer samme vei",{size:12,fill:"var(--ink-2)"});
   $("#m3a-gfig").innerHTML=g;
   $("#m3a-gform").innerHTML=tblHTML(["Størrelse","Formel"],[["Periferihastighet","v<sub>s</sub> = <span class='br'><span>π · d · n</span><i class='br-h'>/</i><span>60 000</span></span> (m/s)"],["Høyeste turtall","n<sub>maks</sub> = <span class='br'><span>v<sub>maks</sub> · 60 000</span><i class='br-h'>/</i><span><i class='br-h'>(</i>π · d<i class='br-h'>)</i></span></span>"],["Hastighetsforhold","q = <span class='br'><span>v<sub>s</sub></span><i class='br-h'>/</i><span>v<sub>w</sub></span></span>"],["Emnehastighet","v<sub>w</sub> = <span class='br'><span>π · d<sub>w</sub> · n<sub>w</sub></span><i class='br-h'>/</i><span>1000</span></span> (m/min)"]],[1]);
   const COL=[["Blå","var(--accent)",50],["Gul","var(--zone)",63],["Rød","var(--bad)",80],["Grønn","var(--ok)",100],["Blå + gul","var(--accent)",125]];
@@ -11082,10 +11126,10 @@ const m3kc=(i,h)=>M3KC[i][3]*Math.pow(h,-M3KC[i][4]);
 
   const sl=$("#m3a-vb");
   function vdraw(){
-    const b=+sl.value,cx=130,cy=120,R=100,s0=cy+R-14,s1=cy-R+14,yb=s0-(s0-s1)*b/15;
+    const b=+sl.value,cx=130,cy=120,R=100,s0=cy+R-14,s1=cy-R+14,yb=s1+(s0-s1)*b/15;
     let s=`<defs><clipPath id="m3a-vc"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs>`;
     s+=`<g clip-path="url(#m3a-vc)"><rect x="${cx-R}" y="${cy-R}" width="${2*R}" height="${2*R}" fill="var(--sheet)"/><rect x="${cx-R}" y="${cy-R}" width="${2*R}" height="${yb-(cy-R)}" fill="var(--accent)" fill-opacity=".55"/>`;
-    for(let v=0;v<=15;v++){const y=s0-(s0-s1)*v/15,w=v%5===0?22:12;s+=`<line x1="${cx-10}" y1="${y}" x2="${cx-10+w}" y2="${y}" stroke="var(--ink)" stroke-width="1.2"/>`;if(v%5===0)s+=TX(cx+18,y+5,v,{size:13,mono:1})}
+    for(let v=0;v<=15;v++){const y=s1+(s0-s1)*v/15,w=v%5===0?22:12;s+=`<line x1="${cx-10}" y1="${y}" x2="${cx-10+w}" y2="${y}" stroke="var(--ink)" stroke-width="1.2"/>`;if(v%5===0)s+=TX(cx+18,y+5,v,{size:13,mono:1})}
     s+=`<line x1="${cx-R}" y1="${yb}" x2="${cx+R}" y2="${yb}" stroke="var(--ink)" stroke-width="1"/></g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
     s+=TX(cx,cy+R+20,"Skala: Brix (%)",{size:12,fill:"var(--ink-2)",anchor:"middle"});
     const fa=m3v("m3a-vfa"),c=b*fa;
@@ -15057,14 +15101,14 @@ const bfilter=(tbl,q,tag,tagOk)=>{tbl.querySelectorAll("tbody tr").forEach(tr=>{
     s+=TX(150,18,"Fresemaskin",{size:14,anchor:"middle",weight:600});
     s+=`<path d="M30 230L230 230L270 200L70 200Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.3"/><path d="M30 230v14h200v-14M230 244l40-30v-14" fill="none" stroke="var(--ink)" stroke-width="1.3"/>`;
     s+=`<rect x="90" y="174" width="100" height="40" fill="var(--zone-soft)" stroke="var(--ink)"/><path d="M90 174L115 156H215L190 174Z" fill="var(--zone-soft)" stroke="var(--ink)"/><path d="M190 174L215 156V196L190 214Z" fill="var(--zone)" fill-opacity=".35" stroke="var(--ink)"/>`;
-    s+=`<rect x="146" y="60" width="18" height="70" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="138" y="30" width="34" height="30" fill="var(--paper)" stroke="var(--ink)"/>`;
+    s+=m3stal("m3b-cst")+`<defs><linearGradient id="m3b-cfr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8894"/><stop offset=".4" stop-color="#e4e8ed"/><stop offset="1" stop-color="#6f7a86"/></linearGradient></defs><rect x="132" y="26" width="46" height="22" fill="#5f6b78" stroke="#2b3238"/><path d="M138 48H172L166 64H144Z" fill="#8f9aa5" stroke="#2b3238"/><rect x="147" y="64" width="16" height="66" fill="url(#m3b-cfr)" stroke="#3b444d"/>`+[0,1,2,3].map(i=>`<path d="M147 ${84+i*12}L163 ${76+i*12}" stroke="#3b444d" stroke-width=".9"/>`).join("")+m3hv(163,110,200,110,"fres");
     s+=ax(90,174,150,174,"X",146,190)+ax(90,174,122,151,"Y",126,148)+ax(90,174,90,112,"Z",72,118);
     s+=nul(90,174,"W")+nul(40,222,"M")+nul(262,60,"R");
     // dreiebenk
     s+=TX(450,18,"Dreiebenk",{size:14,anchor:"middle",weight:600});
-    s+=`<rect x="320" y="90" width="26" height="120" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.3"/><rect x="346" y="112" width="16" height="20" fill="var(--paper)" stroke="var(--ink)"/><rect x="346" y="168" width="16" height="20" fill="var(--paper)" stroke="var(--ink)"/>`;
-    s+=`<rect x="346" y="126" width="150" height="48" fill="var(--zone-soft)" stroke="var(--ink)" stroke-width="1.3"/><line x1="305" y1="150" x2="585" y2="150" stroke="var(--ink-2)" stroke-dasharray="12 3 2 3"/>`;
-    s+=`<path d="M530 70L512 108L540 108Z" fill="var(--accent-soft)" stroke="var(--accent)"/><rect x="525" y="40" width="28" height="30" fill="var(--paper)" stroke="var(--ink)"/>`;
+    s+=m3chuck("m3b-cch",346,150,24,30);
+    s+=`<rect x="346" y="126" width="150" height="48" fill="url(#m3b-cst)" stroke="#3b444d" stroke-width="1.3"/><line x1="305" y1="150" x2="585" y2="150" stroke="var(--ink-2)" stroke-dasharray="12 3 2 3"/>`;
+    s+=m3dreiestal("m3b-cds",522,104,.5,-1);
     s+=ax(496,150,570,150,"Z",566,170)+ax(496,150,496,82,"X",478,88);
     s+=nul(496,150,"W")+nul(346,150,"M");
     s+=TX(440,240,"X programmeres som diameter",{size:12,anchor:"middle",fill:"var(--ink-2)"})+TX(440,258,"Z = 0 på endeflaten, minus inn i emnet",{size:12,anchor:"middle",fill:"var(--ink-2)"});
