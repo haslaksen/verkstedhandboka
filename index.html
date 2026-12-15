@@ -180,6 +180,10 @@ tr:hover td:first-child{background:var(--accent-soft)}
 .isob td.hl{background:var(--zone-soft)!important}
 .isob-fn{font-size:13px;font-weight:600;margin-top:4px}
 .isob-print{margin:4px 0 16px}
+#gjenger .tbl th+th,#gjenger .tbl td+td,#gjenger .tbl thead tr+tr th{border-left:1px solid color-mix(in srgb,var(--ink-2) 55%,var(--line))}
+#gjenger .tbl table{border-collapse:separate;border-spacing:0}
+#gjenger .tbl th,#gjenger .tbl td{border-bottom:1px solid var(--line)}
+.tbl-print{margin:-8px 0 16px}
 th.hl{color:var(--ink)}
 tr.click{cursor:pointer}
 .filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0}
@@ -18437,6 +18441,44 @@ window.addEventListener("hashchange",go);
   document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();inp.focus();inp.select()}});
 })();
 go();
+})();
+
+/* 6: «Skriv ut tabellen» under hver gjengetabell (A4, bare tabellen) */
+(function(){
+  const sek=document.getElementById("gjenger");if(!sek)return;
+  sek.querySelectorAll(".tbl[id]").forEach(tb=>{
+    let etter=tb,nx=tb.nextElementSibling;if(nx&&nx.matches("p.small.muted"))etter=nx;
+    const b=document.createElement("button");b.type="button";b.className="chip tbl-print";b.textContent="Skriv ut tabellen";
+    etter.after(b);b.onclick=()=>skriv(tb,etter===tb?null:etter);
+  });
+  function tittel(tb){
+    let h3="",h4="",tno="";
+    for(let e=tb.previousElementSibling;e;e=e.previousElementSibling){
+      if(!h4&&!h3&&e.tagName==="H4")h4=e.textContent;
+      if(e.tagName==="H3"){h3=e.textContent;break}
+    }
+    const t=tb.closest(".topic"),n=t&&t.querySelector(".tno");if(n)tno=n.textContent+" ";
+    return{h3:tno+h3,h4};
+  }
+  function skriv(tb,note){
+    const {h3,h4}=tittel(tb),kl=tb.cloneNode(true);
+    kl.querySelectorAll(".hl").forEach(e=>e.classList.remove("hl"));
+    kl.querySelectorAll("[tabindex]").forEach(e=>e.removeAttribute("tabindex"));
+    const tab=tb.querySelector("table");let bred=false;if(tab){const w=tab.style.width;tab.style.width="auto";bred=tab.scrollWidth>800;tab.style.width=w}
+    const css=[...document.styleSheets].map(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).join("\n")}catch(e){return ""}}).join("\n");
+    const f=document.createElement("iframe");f.style.cssText="position:fixed;width:0;height:0;border:0;right:0;bottom:0";document.body.appendChild(f);
+    const d=f.contentDocument;
+    d.open();d.write(`<!doctype html><html lang="no" data-theme="light"><head><meta charset="utf-8"><title> </title><style>${css}
+@page{size:A4 ${bred?"landscape":"portrait"};margin:12mm}html,body{background:#fff!important;padding:0!important;margin:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#000}
+.pt-h{font-family:var(--body);font-weight:700;font-size:17px;margin:0 0 4px}.pt-u{font-family:var(--body);font-weight:600;font-size:14px;margin:0 0 6px}
+#gjenger .tbl,.tbl{overflow:visible;border:1.5px solid #000;margin:0}
+table{font-size:11.5px;width:100%}th,td{padding:3px 6px;position:static!important;background:#fff!important;color:#000!important}
+th{font-size:11px}th,td{border-bottom:1px solid #777!important}thead tr:last-child th{border-bottom:1.5px solid #000!important}
+th+th,td+td,thead tr+tr th{border-left:1px solid #777!important}
+tr{break-inside:avoid}thead{display:table-header-group}
+.small.muted{font-size:11px;color:#000!important;margin-top:6px}</style></head><body id="gjenger"><div class="pt-h">${h3}</div>${h4?`<div class="pt-u">${h4}</div>`:""}${kl.outerHTML}${note?note.outerHTML:""}</body></html>`);d.close();
+    setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),1000)},250);
+  }
 })();
 </script>
 
