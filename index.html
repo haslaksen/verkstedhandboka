@@ -158,6 +158,28 @@ td.txt{font-family:var(--body);text-align:left;white-space:normal;min-width:220p
 tr:hover td{background:var(--accent-soft)}
 tr:hover td:first-child{background:var(--accent-soft)}
 .hl{background:var(--zone-soft)!important;color:var(--ink)}
+/* 2.5 tabell som i læreboka (NS-ISO 2768-1) */
+.isob{max-width:640px;margin:10px 0 8px;color:var(--ink);font-family:var(--body)}
+.isob-t{font-weight:700;font-size:17px;line-height:1.3;margin-bottom:10px}
+.isob-enh{text-align:right;font-size:12px;font-weight:600;margin-bottom:3px}
+.isob-w{overflow-x:auto}
+.isob table{width:100%;border-collapse:collapse;font-family:var(--body);font-size:15px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.isob th,.isob td{position:static;background:none;border:0;padding:1px 8px;white-space:nowrap;color:var(--ink)}
+.isob th{font-size:13px;font-weight:600;text-align:center;padding:4px 8px}
+.isob thead tr:last-child th{border-bottom:2px solid var(--ink)}
+.isob .vl{border-left:1.5px solid var(--ink)}
+.isob .isob-o{text-align:right;padding-right:2px}
+.isob .isob-u{text-align:right;padding-left:2px;padding-right:22px}
+.isob td.isob-v{text-align:left;padding-left:30px;font-family:var(--body)}
+.isob td{font-family:var(--body)}
+.isob tbody tr.g td{padding-top:16px}
+.isob tbody tr:first-child td{padding-top:8px}
+.isob tfoot td{padding-top:18px;padding-bottom:8px;text-align:center;vertical-align:top}
+.isob tfoot td.isob-it{text-align:center;line-height:1.3}
+.isob tr:hover td{background:none}
+.isob td.hl{background:var(--zone-soft)!important}
+.isob-fn{font-size:13px;font-weight:600;margin-top:4px}
+.isob-print{margin:4px 0 16px}
 th.hl{color:var(--ink)}
 tr.click{cursor:pointer}
 .filter{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0}
@@ -730,8 +752,8 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <div class="hurtig-h">Hurtigoppslag</div>
   <div class="hurtig-g">
     <div><h4>Tittelfeltet</h4><span>ISO 2768-mK: m = lengder og vinkler (del 1), K = form og beliggenhet (del 2)</span></div>
-    <div><h4>ISO 2768-m, lengder</h4><span>0,5–6: ±0,1 · 6–30: ±0,2 · 30–120: ±0,3 · 120–400: ±0,5 · 400–1000: ±0,8 mm</span></div>
-    <div><h4>ISO 2768-f, lengder</h4><span>0,5–6: ±0,05 · 6–30: ±0,1 · 30–120: ±0,15 · 120–400: ±0,2 mm</span></div>
+    <div><h4>ISO 2768-m, lengder</h4><span>0,5–6: ±0,1 · 6–30: ±0,2 · 30–120: ±0,3 · 120–315: ±0,5 · 315–1000: ±0,8 mm</span></div>
+    <div><h4>ISO 2768-f, lengder</h4><span>0,5–6: ±0,05 · 6–30: ±0,1 · 30–120: ±0,15 · 120–315: ±0,2 mm</span></div>
   </div>
 </div>
 <h3>Finn tillatt avvik</h3>
@@ -743,8 +765,13 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     </div>
     <div class="out" id="g-out" aria-live="polite"></div>
   </div>
-<h3>Lengdemål (± mm)</h3>
-<div class="tbl" id="g-lin"></div>
+<div class="isob" id="g-book">
+  <div class="isob-t">Toleranser for ikke toleransesatte mål<br>(NS-ISO 2768-1)<br>Tillatte avvik</div>
+  <div class="isob-enh">Mål i mm</div>
+  <div class="isob-w"><table id="g-lin"></table></div>
+  <div class="isob-fn"><sup>1)</sup> ISO grunntoleranser.</div>
+</div>
+<button class="chip isob-print" id="g-print" type="button">Skriv ut tabellen</button>
 <div class="two">
     <div><h3>Radier og fasehøyder (± mm)</h3><div class="tbl" id="g-rad"></div></div>
     <div><h3>Vinkler (etter korteste vinkelben)</h3><div class="tbl" id="g-ang"></div></div>
@@ -8193,8 +8220,11 @@ function renderFit(){
 [fHL,fHG,fSL,fSG].forEach(e=>e.onchange=renderFit);fS.oninput=renderFit;renderFit();
 
 /* ---------- kapittel 3 ---------- */
-const LIN_R=["0,5–3","3–6","6–30","30–120","120–400","400–1000","1000–2000","2000–4000"],LIN_U=[3,6,30,120,400,1000,2000,4000];
-const LIN={f:[.05,.05,.1,.15,.2,.3,.5,null],m:[.1,.1,.2,.3,.5,.8,1.2,2],c:[.2,.3,.5,.8,1.2,2,3,4],v:[null,.5,1,1.5,2.5,4,6,8]};
+/* 2.5 lengdemål: verdiene som i læreboka (NS-ISO 2768-1), Håkon 2026-12-15 */
+const LIN_O=[0.5,3,6,30,120,315,1000,2000,4000,8000,12000,16000],LIN_U=[3,6,30,120,315,1000,2000,4000,8000,12000,16000,20000];
+const tusen=n=>String(n).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,"\u2009");
+const LIN_R=LIN_U.map((u,i)=>tusen(LIN_O[i])+"–"+tusen(u));
+const LIN={f:[.05,.05,.1,.15,.2,.3,.5,.8,null,null,null,null],m:[.1,.1,.2,.3,.5,.8,1.2,2,3,4,5,6],c:[null,.2,.5,.8,1.2,2,3,4,5,6,7,8],v:[null,.5,1,1.5,2,3,4,6,8,10,12,12]};
 const RAD_R=["0,5–3","3–6","over 6"],RAD={f:[.2,.5,1],m:[.2,.5,1],c:[.4,1,2],v:[.4,1,2]};
 const ANG_R=["≤10","10–50","50–120","120–400","over 400"],ANG={f:["±1°","±0°30′","±0°20′","±0°10′","±0°5′"],m:["±1°","±0°30′","±0°20′","±0°10′","±0°5′"],c:["±1°30′","±1°","±0°30′","±0°15′","±0°10′"],v:["±3°","±2°","±1°","±0°30′","±0°20′"]};
 const CN={f:"f fin",m:"m middels",c:"c grov",v:"v meget grov"};
@@ -8205,7 +8235,23 @@ function simpleTable(rows,head,data,keys,fmtv){
 }
 const ck=["f","m","c","v"].map(k=>({key:k,label:CN[k]}));
 const pm=v=>"±"+String(v).replace(".",",");
-$("#g-lin").innerHTML=simpleTable(LIN_R,"Mål (mm)",LIN,ck,pm);
+(function(){
+  const pb=v=>v==null?"":"± "+String(v).replace(".",",");
+  let h=`<thead><tr><th colspan="2" rowspan="2" style="vertical-align:middle">Basismål<br><span style="display:flex;justify-content:space-around;margin-top:6px"><span>over</span><span>t. o. m.</span></span></th><th colspan="4" class="vl">Tillatte avvik<br>Nøyaktighetsgrad</th></tr>
+  <tr><th class="vl">Fin</th><th class="vl">Middels</th><th class="vl">Grov</th><th class="vl">Meget<br>grov</th></tr></thead><tbody>`;
+  LIN_U.forEach((u,i)=>h+=`<tr${i%3===0&&i?' class="g"':''}><td class="isob-o">${tusen(LIN_O[i])}&nbsp;-</td><td class="isob-u">${tusen(u)}</td>${["f","m","c","v"].map(k=>`<td class="vl isob-v">${pb(LIN[k][i])}</td>`).join("")}</tr>`);
+  h+=`</tbody><tfoot><tr><td colspan="2" class="isob-it">nærmeste IT&#8209;grad <sup>1)</sup><br>t.o.m. 500 mm</td><td class="vl">12</td><td class="vl">14</td><td class="vl">16</td><td class="vl">17</td></tr></tfoot>`;
+  $("#g-lin").innerHTML=h;
+  $("#g-print").onclick=()=>{
+    const css=[...document.styleSheets].map(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).join("\n")}catch(e){return ""}}).join("\n");
+    const f=document.createElement("iframe");f.style.cssText="position:fixed;width:0;height:0;border:0;right:0;bottom:0";document.body.appendChild(f);
+    const d=f.contentDocument;
+    d.open();d.write(`<!doctype html><html lang="no" data-theme="light"><head><meta charset="utf-8"><title> </title><style>${css}
+@page{size:A4 portrait;margin:15mm}html,body{background:#fff!important;padding:0!important;margin:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.isob{max-width:none;margin:0}.isob-t{font-size:20px}.isob table{font-size:15px}.isob tbody td{padding-top:3px;padding-bottom:3px}.isob tbody tr.g td{padding-top:18px}.isob td.hl{background:none!important}</style></head><body>${$("#g-book").outerHTML}</body></html>`);d.close();
+    setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),1000)},250);
+  };
+})();
 $("#g-rad").innerHTML=simpleTable(RAD_R,"Mål (mm)",RAD,ck,pm);
 $("#g-ang").innerHTML=simpleTable(ANG_R,"Lengde (mm)",ANG,ck,v=>v);
 const HK=["H","K","L"].map(k=>({key:k,label:"Klasse "+k}));
@@ -8216,12 +8262,12 @@ $("#g-sym").innerHTML=simpleTable(["≤100","100–300","300–1000","1000–300
 $("#g-run").innerHTML=simpleTable(["Alle mål"],"",{H:[.1],K:[.2],L:[.5]},HK,plain);
 function renderGen(){
   const d=num($("#g-size").value),c=$("#g-cls").value,out=$("#g-out");
-  if(!(d>=0.5)||d>4000){out.innerHTML=`<p class="err">ISO 2768-1 dekker lengdemål fra 0,5 til 4000 mm.</p>`;return}
+  if(!(d>=0.5)||d>20000){out.innerHTML=`<p class="err">Tabellen dekker mål fra 0,5 til 20 000 mm.</p>`;return}
   const i=LIN_U.findIndex(u=>d<=u),v=LIN[c][i];
-  document.querySelectorAll("#g-lin tbody tr").forEach((tr,k)=>tr.querySelectorAll("td").forEach((td,j)=>td.classList.toggle("hl",k===i&&(j===0||["f","m","c","v"][j-1]===c))));
+  document.querySelectorAll("#g-lin tbody tr").forEach((tr,k)=>tr.querySelectorAll("td").forEach((td,j)=>td.classList.toggle("hl",k===i&&(j<2||["f","m","c","v"][j-2]===c))));
   if(v==null){out.innerHTML=`<p class="err">Klasse ${c} har ingen verdi for ${LIN_R[i]} mm. Velg en annen klasse.</p>`;return}
   out.innerHTML=`<div class="callout">${fmt(d,d%1?2:0)} ± ${fmt(v,2)} mm<small>ISO 2768-${c} · intervall ${LIN_R[i]} mm</small></div>
-  <dl class="kv"><div><dt>Største mål</dt><dd>${fmt(d+v)}</dd></div><div><dt>Minste mål</dt><dd>${fmt(d-v)}</dd></div><div><dt>Total toleranse</dt><dd>${fmt(2*v)}</dd></div></dl>`;
+  <dl class="kv"><div><dt>Største mål</dt><dd>${fmt(d+v)}</dd></div><div><dt>Minste mål</dt><dd>${fmt(d-v)}</dd></div><div><dt>Toleransebredde</dt><dd>${fmt(2*v)}</dd></div></dl>`;
 }
 $("#g-size").oninput=renderGen;$("#g-cls").onchange=renderGen;renderGen();
 
@@ -9151,7 +9197,7 @@ function dial(x,y,r,val,tipY){ // val -1..1
 (function(){
   function draw(){
     const d=num($("#g-size").value),c=$("#g-cls").value,svg=$("#fig-draw");
-    let v=null;if(d>=0.5&&d<=4000){const i=LIN_U.findIndex(u=>d<=u);v=LIN[c][i]}
+    let v=null;if(d>=0.5&&d<=20000){const i=LIN_U.findIndex(u=>d<=u);v=LIN[c][i]}
     const ds=isNaN(d)?"?":fmt(d,d%1?1:0).replace(/,0$/,"");
     svg.innerHTML=`${ARR("da")}<rect x="4" y="4" width="592" height="242" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
     <path d="M70 60H330V95H380V150H70Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><circle cx="130" cy="105" r="16" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/>
