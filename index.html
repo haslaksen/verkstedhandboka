@@ -158,6 +158,34 @@ td.txt{font-family:var(--body);text-align:left;white-space:normal;min-width:220p
 tr:hover td{background:var(--accent-soft)}
 tr:hover td:first-child{background:var(--accent-soft)}
 .hl{background:var(--zone-soft)!important;color:var(--ink)}
+/* 3.11 skjærehastighetstabeller som i læreboka */
+.vcb{max-width:860px;margin:12px 0 6px;color:var(--ink);font-family:var(--body)}
+.vcb-t{font-weight:700;font-size:19px;line-height:1.2}
+.vcb-u{font-size:15px;margin:2px 0 6px}
+.vcb-w{overflow-x:auto}
+.vcb table{width:100%;border-collapse:collapse;font-family:var(--body);font-size:14.5px;border:1.5px solid var(--ink)}
+.vcb th,.vcb td{position:static;background:none;border:0;padding:0 7px;white-space:nowrap;color:var(--ink);font-family:var(--body)}
+.vcb th{font-size:13px;font-weight:400;text-align:center;vertical-align:bottom;padding:3px 6px;line-height:1.2}
+.vcb th.vcb-mh{text-align:left;vertical-align:top;border-right:1.5px solid var(--ink)}
+.vcb th.vcb-tl{text-align:left;vertical-align:top}
+.vcb th.vcb-b{vertical-align:top}
+.vcb th.bb{border-bottom:1px solid var(--ink)}
+.vcb thead tr:last-child th,.vcb thead th.vcb-mh{border-bottom:1.5px solid var(--ink)}
+.vcb thead th.vcb-b{border-bottom:1.5px solid var(--ink)}
+.vcb .vl{border-left:1px solid var(--ink)}
+.vcb td{text-align:right;vertical-align:bottom;line-height:1.25}
+.vcb td.vcb-m{text-align:left;line-height:1.2;padding-left:6px}
+.vcb td.vcb-in{padding-left:14px}
+.vcb tr.g2 td{padding-top:3px}
+.vcb tbody tr:first-child td{padding-top:4px}
+.vcb tbody tr:last-child td{padding-bottom:4px}
+.vcb .vcb-s{font-size:12.5px}
+.vcb td.vcb-std{vertical-align:middle;text-align:left;padding:0 6px 0 0;font-size:12.5px;line-height:1.15}
+.vcb td.vcb-std>span{display:flex;align-items:center;gap:6px}
+.vcb-br{width:9px;height:3.4em;flex:none}
+.vcb tr:hover td{background:none}
+.vcb-print{margin:2px 0 16px}
+.vcb-note ul{margin:4px 0 8px;padding-left:20px}.vcb-note li{margin:2px 0}
 /* 2.5 tabell som i læreboka (NS-ISO 2768-1) */
 .isob{max-width:640px;margin:10px 0 8px;color:var(--ink);font-family:var(--body)}
 .isob-t{font-weight:700;font-size:17px;line-height:1.3;margin-bottom:10px}
@@ -1539,6 +1567,37 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Fra tabell til maskin</h4><b>n = <span class="br"><span><i class="br-h">(</i>v<sub>c</sub> · 1000<i class="br-h">)</i></span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span></b><b>v<sub>f</sub> = f · n</b><span>boring og dreiing</span><b>v<sub>f</sub> = f<sub>z</sub> · z · n</b><span>fresing</span></div>
     <div><h4>Husk</h4><span>Verdiene er veiledende. Start i nedre del, og følg verktøyleverandøren</span></div>
   </div>
+</div>
+<h3>Anbefalte skjærehastigheter: dreiing og fresing</h3>
+<p class="small muted">Tabellene er kopiert fra læreboka. «Tidligere betegnelser se side 150» viser til læreboka.</p>
+<div class="vcb" id="vcb-drei">
+  <div class="vcb-t">Dreiing</div>
+  <div class="vcb-u">Anbefalte skjærehastigheter – m/min</div>
+  <div class="vcb-w"><table><thead><tr><th colspan="2" rowspan="3" class="vcb-mh">Materialer:<br>Tidligere betegnelser<br>se side 150</th><th colspan="2" rowspan="2" class="vl vcb-hss">Hurtigstål<br>Mating<br>mm/r</th><th colspan="8" class="vl bb">Hardmetall: mating mm/r, utstillingstid 60 min</th></tr>
+<tr><th colspan="2" class="vl">P10–P30</th><th colspan="2" class="vl">P35–P50</th><th colspan="2" class="vl">M20</th><th colspan="2" class="vl">K20</th></tr>
+<tr><th class="vl">0,15</th><th class="vl">0,3</th><th class="vl">0,15</th><th class="vl">0,3</th><th class="vl">0,15</th><th class="vl">0,3</th><th class="vl">0,15</th><th class="vl">0,3</th><th class="vl">0,15</th><th class="vl">0,3</th></tr></thead><tbody><tr class="vcb-gl"><td colspan="2" class="vcb-m">Konstruksjon- og maskinstål</td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td></tr><tr><td class="vcb-m vcb-in">S275JR</td><td rowspan="3" class="vcb-std"><span><svg class="vcb-br" viewBox="0 0 10 48" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 Q5 1 5 6 L5 20 Q5 24 9 24 Q5 24 5 28 L5 42 Q5 47 1 47" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><span>NS-EN<br>10025</span></span></td><td class="vl">40</td><td class="vl">30</td><td class="vl">220</td><td class="vl">150</td><td class="vl">150</td><td class="vl">120</td><td class="vl">230</td><td class="vl">150</td><td class="vl"></td><td class="vl"></td></tr><tr><td class="vcb-m vcb-in">S355JO</td><td class="vl">35</td><td class="vl">25</td><td class="vl">200</td><td class="vl">140</td><td class="vl">150</td><td class="vl">120</td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td></tr><tr><td class="vcb-m vcb-in">E335</td><td class="vl">»</td><td class="vl">»</td><td class="vl">160</td><td class="vl">120</td><td class="vl">120</td><td class="vl">100</td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td></tr><tr class="g2"><td colspan="2" class="vcb-m"><span class="vcb-s">Seigherdingsstål</span><br>NS-EN 10083</td><td class="vl">25</td><td class="vl">15</td><td class="vl">90</td><td class="vl">50</td><td class="vl">50</td><td class="vl">30</td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td></tr><tr class="g2"><td colspan="2" class="vcb-m"><span class="vcb-s">Rustfritt stål</span><br>NS-EN ISO 10088</td><td class="vl">15</td><td class="vl">10</td><td class="vl">100</td><td class="vl">70</td><td class="vl">150</td><td class="vl">120</td><td class="vl">120</td><td class="vl">70</td><td class="vl"></td><td class="vl"></td></tr><tr class="g2"><td colspan="2" class="vcb-m">Grått Støpejern<br>NS 11100</td><td class="vl">30</td><td class="vl">20</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">120</td><td class="vl">70</td></tr><tr class="g2"><td colspan="2" class="vcb-m">Støpestål<br>NS-EN 10293 (05)</td><td class="vl">30</td><td class="vl">20</td><td class="vl">140</td><td class="vl">80</td><td class="vl">80</td><td class="vl">50</td><td class="vl">100</td><td class="vl">50</td><td class="vl">/</td><td class="vl">/</td></tr><tr><td colspan="2" class="vcb-m">Messing</td><td class="vl">70</td><td class="vl">50</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">300</td><td class="vl">180</td></tr><tr class="g2"><td colspan="2" class="vcb-m">Aluminiumlege-<br>ringer NS 17001</td><td class="vl">120</td><td class="vl">80</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">500</td><td class="vl">200</td></tr><tr><td colspan="2" class="vcb-m">Nylon</td><td class="vl">100</td><td class="vl">75</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">500</td><td class="vl">200</td></tr><tr><td colspan="2" class="vcb-m">Bakelitt</td><td class="vl">»</td><td class="vl">»</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">250</td><td class="vl">150</td></tr><tr><td colspan="2" class="vcb-m">PVC</td><td class="vl">»</td><td class="vl">»</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">/</td><td class="vl">800</td><td class="vl">400</td></tr></tbody></table></div>
+</div>
+<button class="chip vcb-print" type="button" data-vcb="vcb-drei">Skriv ut tabellen</button>
+<div class="vcb" id="vcb-fres">
+  <div class="vcb-t">Fresing</div>
+  <div class="vcb-u">Anbefalte skjærehastigheter (v = m/min). Og matinger (s<sub>z</sub> = mm/tann)</div>
+  <div class="vcb-w"><table><thead><tr><th colspan="2" rowspan="3" class="vcb-mh">Materialer:<br>Tidligere betegnelser<br>se side 150</th><th colspan="4" class="vl bb">Hurtigstål</th><th colspan="4" class="vl bb">Hardmetall</th><th colspan="2" rowspan="2" class="vl vcb-tl">P25 og<br>K20</th></tr>
+<tr><th colspan="2" class="vl vcb-tl">Pinnefres</th><th rowspan="2" class="vl vcb-tl vcb-b">Ende-<br>plan-<br>fres<br>s<sub>z</sub></th><th rowspan="2" class="vl vcb-tl vcb-b">Skive-<br>profil-<br>fres<br>s<sub>z</sub></th><th colspan="2" class="vl vcb-tl bb">P25</th><th colspan="2" class="vl vcb-tl bb">K20</th></tr>
+<tr><th class="vl">V</th><th class="vl">s<sub>z</sub></th><th class="vl">V<br>Fin</th><th class="vl">V<br>Grov</th><th class="vl">V<br>Fin</th><th class="vl">V<br>Grov</th><th class="vl">s<sub>z</sub><br>Fin</th><th class="vl">s<sub>z</sub><br>Grov</th></tr></thead><tbody><tr class="vcb-gl"><td colspan="2" class="vcb-m">Konstruksjon- og maskinstål</td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td><td class="vl"></td></tr><tr><td class="vcb-m vcb-in">S275JR</td><td rowspan="3" class="vcb-std"><span><svg class="vcb-br" viewBox="0 0 10 48" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 Q5 1 5 6 L5 20 Q5 24 9 24 Q5 24 5 28 L5 42 Q5 47 1 47" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg><span>NS-EN<br>10025</span></span></td><td class="vl">35</td><td class="vl">0,07</td><td class="vl">0,1</td><td class="vl">0,05</td><td class="vl">150</td><td class="vl">110</td><td class="vl"></td><td class="vl"></td><td class="vl">0,08</td><td class="vl">0,15</td></tr><tr><td class="vcb-m vcb-in">S355JO</td><td class="vl">30</td><td class="vl">»</td><td class="vl">0,1</td><td class="vl">»</td><td class="vl">120</td><td class="vl">100</td><td class="vl"></td><td class="vl"></td><td class="vl">»</td><td class="vl">»</td></tr><tr><td class="vcb-m vcb-in">E335</td><td class="vl">25</td><td class="vl">0,06</td><td class="vl">0,08</td><td class="vl">»</td><td class="vl">110</td><td class="vl">90</td><td class="vl"></td><td class="vl"></td><td class="vl">»</td><td class="vl">»</td></tr><tr class="g2"><td colspan="2" class="vcb-m"><span class="vcb-s">Seigherdingsstål</span><br>NS-EN 10083</td><td class="vl">25</td><td class="vl">0,05</td><td class="vl">0,06</td><td class="vl">0,04</td><td class="vl">100</td><td class="vl">80</td><td class="vl"></td><td class="vl"></td><td class="vl">»</td><td class="vl">»</td></tr><tr class="g2"><td colspan="2" class="vcb-m"><span class="vcb-s">Rustfritt stål</span><br>NS-EN ISO 10088</td><td class="vl">20</td><td class="vl">0,03</td><td class="vl">0,05</td><td class="vl">0,05</td><td class="vl">100</td><td class="vl">50</td><td class="vl"></td><td class="vl"></td><td class="vl">»</td><td class="vl">»</td></tr><tr class="g2"><td colspan="2" class="vcb-m">Grått Støpejern<br>NS 11100</td><td class="vl">20</td><td class="vl">0,07</td><td class="vl">0,15</td><td class="vl">0,10</td><td class="vl">–</td><td class="vl">–</td><td class="vl">90</td><td class="vl">50</td><td class="vl">»</td><td class="vl">»</td></tr><tr class="g2"><td colspan="2" class="vcb-m">Støpestål<br>NS-EN 10293 (05)</td><td class="vl">20</td><td class="vl">0,06</td><td class="vl">0,12</td><td class="vl">»</td><td class="vl">120</td><td class="vl">50</td><td class="vl">–</td><td class="vl">–</td><td class="vl">»</td><td class="vl">»</td></tr><tr><td colspan="2" class="vcb-m">Messing</td><td class="vl">50</td><td class="vl">0,1</td><td class="vl">0,1</td><td class="vl">»</td><td class="vl"></td><td class="vl"></td><td class="vl">300</td><td class="vl">180</td><td class="vl">»</td><td class="vl">»</td></tr><tr class="g2"><td colspan="2" class="vcb-m">Aluminiumlege-<br>ringer NS 17001</td><td class="vl">180</td><td class="vl">0,1</td><td class="vl">0,2</td><td class="vl">0,15</td><td class="vl"></td><td class="vl"></td><td class="vl">500</td><td class="vl">200</td><td class="vl">»</td><td class="vl">»</td></tr><tr><td colspan="2" class="vcb-m">Nylon</td><td class="vl">60</td><td class="vl">0,08</td><td class="vl">0,15</td><td class="vl">0,10</td><td class="vl"></td><td class="vl"></td><td class="vl">»</td><td class="vl">»</td><td class="vl">»</td><td class="vl">»</td></tr><tr><td colspan="2" class="vcb-m">Bakelitt</td><td class="vl">60</td><td class="vl">0,08</td><td class="vl">»</td><td class="vl">»</td><td class="vl"></td><td class="vl"></td><td class="vl">250</td><td class="vl">150</td><td class="vl">»</td><td class="vl">»</td></tr><tr><td colspan="2" class="vcb-m">PVC</td><td class="vl">60</td><td class="vl">0,08</td><td class="vl">»</td><td class="vl">»</td><td class="vl"></td><td class="vl"></td><td class="vl">800</td><td class="vl">400</td><td class="vl">»</td><td class="vl">»</td></tr></tbody></table></div>
+</div>
+<button class="chip vcb-print" type="button" data-vcb="vcb-fres">Skriv ut tabellen</button>
+
+<div class="note vcb-note">
+<p><b>Slik leser du tabellene</b></p>
+<ul>
+<li><b>Velg rad</b> etter materialet du skal bearbeide.</li>
+<li><b>Velg kolonne</b> etter verktøyet: hurtigstål (HSS) eller hardmetall. Hardmetall er delt i ISO-grupper: <b>P</b> = stål, <b>M</b> = rustfritt stål, <b>K</b> = støpejern og ikke-jernmetaller (se 3.8). Lavt tall (P10) er hardt og slitesterkt, høyt tall (P50) er seigt.</li>
+<li><b>Dreiing:</b> velg matingen f (0,15 eller 0,3 mm/r). Større mating gir lavere skjærehastighet. «Utstillingstid 60 min» betyr at skjæret skal holde ca. 60 minutter i inngrep før det må skiftes (standtid).</li>
+<li><b>Fresing:</b> V er skjærehastigheten v<sub>c</sub> i m/min, og s<sub>z</sub> er matingen per tann (f<sub>z</sub>) i mm/tann. <b>Fin</b> = finfresing, <b>Grov</b> = grovfresing.</li>
+<li><b>»</b> betyr samme verdi som i raden over. <b>/</b> betyr at verktøyet ikke brukes til dette materialet. <b>–</b> betyr ikke anbefalt. Tom rute: ingen verdi oppgitt.</li>
+<li>Tallet fra tabellen er v<sub>c</sub>. Regn ut turtallet med n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span> (se 3.2). Verdiene er retningsgivende: juster etter spon, lyd og slitasje.</li>
+</ul>
+<p><b>Eksempel:</b> Du skal dreie S355JO med hardmetall P10–P30 og mating 0,3 mm/r. Tabellen gir v<sub>c</sub> = 140 m/min. Emnet er Ø50 mm: n = <span class="br"><span>140 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 50<i class="br-h">)</i></span></span> ≈ 890 o/min.</p>
 </div>
 <h3>Brotsjing: skjærehastighet v<sub>c</sub> (m/min, veiledende)</h3>
 <div class="two">
@@ -8258,6 +8317,16 @@ const pm=v=>"±"+String(v).replace(".",",");
     setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),1000)},250);
   };
 })();
+/* 3.11 skjærehastighetstabeller: utskrift */
+document.querySelectorAll(".vcb-print").forEach(b=>b.onclick=()=>{
+  const css=[...document.styleSheets].map(ss=>{try{return [...ss.cssRules].map(r=>r.cssText).join("\n")}catch(e){return ""}}).join("\n");
+  const f=document.createElement("iframe");f.style.cssText="position:fixed;width:0;height:0;border:0;right:0;bottom:0";document.body.appendChild(f);
+  const d=f.contentDocument;
+  d.open();d.write(`<!doctype html><html lang="no" data-theme="light"><head><meta charset="utf-8"><title> </title><style>${css}
+@page{size:A4 portrait;margin:12mm}html,body{background:#fff!important;padding:0!important;margin:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.vcb{max-width:none;margin:0}.vcb-w{overflow:visible}.vcb table{font-size:13px}</style></head><body>${document.getElementById(b.dataset.vcb).outerHTML}</body></html>`);d.close();
+  setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),1000)},250);
+});
 $("#g-rad").innerHTML=simpleTable(RAD_R,"Mål (mm)",RAD,ck,pm);
 $("#g-ang").innerHTML=simpleTable(ANG_R,"Lengde (mm)",ANG,ck,v=>v);
 const HK=["H","K","L"].map(k=>({key:k,label:"Klasse "+k}));
