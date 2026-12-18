@@ -159,13 +159,13 @@ tr:hover td{background:var(--accent-soft)}
 tr:hover td:first-child{background:var(--accent-soft)}
 .hl{background:var(--zone-soft)!important;color:var(--ink)}
 /* 3.11 skjærehastighetstabeller som i læreboka */
-.vcb{max-width:860px;margin:12px 0 6px;color:var(--ink);font-family:var(--body)}
-.vcb-t{font-weight:700;font-size:19px;line-height:1.2}
-.vcb-u{font-size:15px;margin:2px 0 6px}
+.vcb{--ink:#161616;--vcbf:Futura,"Futura PT","Futura Std","Century Gothic","Avenir Next",Avenir,"URW Gothic",var(--body);max-width:860px;margin:12px 0 6px;padding:14px 16px 16px;background:#fff;color:var(--ink);font-family:var(--vcbf);border:1px solid var(--line);color-scheme:light}
+.vcb-t{font-weight:700;font-size:21px;line-height:1.2;letter-spacing:.01em}
+.vcb-u{font-size:16px;margin:2px 0 6px}
 .vcb-w{overflow-x:auto}
-.vcb table{width:100%;border-collapse:collapse;font-family:var(--body);font-size:14.5px;border:1.5px solid var(--ink)}
-.vcb th,.vcb td{position:static;background:none;border:0;padding:0 7px;white-space:nowrap;color:var(--ink);font-family:var(--body)}
-.vcb th{font-size:13px;font-weight:400;text-align:center;vertical-align:bottom;padding:3px 6px;line-height:1.2}
+.vcb table{width:100%;border-collapse:collapse;font-family:var(--vcbf);font-size:16px;border:1.5px solid var(--ink)}
+.vcb th,.vcb td{position:static;background:none;border:0;padding:0 7px;white-space:nowrap;color:var(--ink);font-family:var(--vcbf);letter-spacing:0}
+.vcb th{font-size:15px;font-weight:400;text-align:center;vertical-align:bottom;padding:3px 6px;line-height:1.2}
 .vcb th.vcb-mh{text-align:left;vertical-align:top;border-right:1.5px solid var(--ink)}
 .vcb th.vcb-tl{text-align:left;vertical-align:top}
 .vcb th.vcb-b{vertical-align:top}
@@ -179,8 +179,8 @@ tr:hover td:first-child{background:var(--accent-soft)}
 .vcb tr.g2 td{padding-top:3px}
 .vcb tbody tr:first-child td{padding-top:4px}
 .vcb tbody tr:last-child td{padding-bottom:4px}
-.vcb .vcb-s{font-size:12.5px}
-.vcb td.vcb-std{vertical-align:middle;text-align:left;padding:0 6px 0 0;font-size:12.5px;line-height:1.15}
+.vcb .vcb-s{font-size:13.5px}
+.vcb td.vcb-std{vertical-align:middle;text-align:left;padding:0 6px 0 0;font-size:14px;line-height:1.15}
 .vcb td.vcb-std>span{display:flex;align-items:center;gap:6px}
 .vcb-br{width:9px;height:3.4em;flex:none}
 .vcb tr:hover td{background:none}
@@ -8324,7 +8324,7 @@ document.querySelectorAll(".vcb-print").forEach(b=>b.onclick=()=>{
   const d=f.contentDocument;
   d.open();d.write(`<!doctype html><html lang="no" data-theme="light"><head><meta charset="utf-8"><title> </title><style>${css}
 @page{size:A4 portrait;margin:12mm}html,body{background:#fff!important;padding:0!important;margin:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.vcb{max-width:none;margin:0}.vcb-w{overflow:visible}.vcb table{font-size:13px}</style></head><body>${document.getElementById(b.dataset.vcb).outerHTML}</body></html>`);d.close();
+.vcb{max-width:none;margin:0;border:0;padding:0}.vcb-w{overflow:visible}.vcb table{font-size:14px}.vcb th{font-size:13px}</style></head><body>${document.getElementById(b.dataset.vcb).outerHTML}</body></html>`);d.close();
   setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),1000)},250);
 });
 $("#g-rad").innerHTML=simpleTable(RAD_R,"Mål (mm)",RAD,ck,pm);

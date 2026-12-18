@@ -1,5 +1,5 @@
 /* Verkstedhåndboka – service worker. Gjør appen tilgjengelig uten nett. */
-const VERSION = "skjaerehastighet-bok-2026-12-18";
+const VERSION = "skjaerehastighet-bok-2026-12-18c";
 const CACHE = "vh-" + VERSION;
 const FONTS = "vh-fonts";
 const CORE = [
