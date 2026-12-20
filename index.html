@@ -7547,6 +7547,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   </div>
   <div class="hurtig-u">M moment (Nm) · F kraft (N) · a, b, x armer (m) · L spenn (m) · R opplagerkraft (N)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne opplagerkreftene på en bjelke, eller kraften du trenger på et spett eller en vektstang.</p><p><b>Slik:</b> Velg et punkt og sett summen av momentene til null. Moment = kraft × vinkelrett arm.</p><p><b>Eksempel:</b> Bjelke L = 4 m, last 10 kN 1 m fra A: R<sub>B</sub> = <span class="br"><span>10 · 1</span><i class="br-h">/</i><span>4</span></span> = 2,5 kN. R<sub>A</sub> = 10 − 2,5 = 7,5 kN.</p></div>
 <h3>Opplagerkrefter for bjelke på to opplegg</h3>
 <div class="calc">
   <div class="fields">
@@ -7636,6 +7637,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   </div>
   <div class="hurtig-u">x<sub>s</sub>, y<sub>s</sub> tyngdepunkt · A areal · L lengde · m masse · e avstand til vippekant · h<sub>s</sub> høyde til tyngdepunkt</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne tyngdepunktet til en sammensatt del, for eksempel før løft, eller sjekke om noe kan tippe.</p><p><b>Slik:</b> Del delen i enkle flater. Gang hvert areal med avstanden til tyngdepunktet sitt, legg sammen og del på samlet areal.</p><p><b>Eksempel:</b> To flater: 1000 mm² med tyngdepunkt x = 50 og 900 mm² med x = 5. x<sub>s</sub> = <span class="br"><span>1000 · 50 + 900 · 5</span><i class="br-h">/</i><span><i class="br-h">(</i>1000 + 900<i class="br-h">)</i></span></span> ≈ 28,7 mm.</p></div>
 <h3>Standardfigurer</h3>
 <div class="tbl" id="me12a-cgt"></div>
 <p class="small muted">Gjelder homogent materiale. Tynne skall: kjeglemantel h/3 og halvkuleskall r/2 fra grunnflaten. Kontroll: halvsirkel med r = 50 mm gir <span class="br"><span>4 · 50</span><i class="br-h">/</i><span><i class="br-h">(</i>3π<i class="br-h">)</i></span></span> = 21,2 mm fra diameteren.</p>
@@ -7695,6 +7697,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   </div>
   <div class="hurtig-u">n turtall (o/min) · z antall tenner · d diameter · η virkningsgrad · M moment (Nm) · P effekt (W)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne turtall og moment ut av et gir, en reimdrift eller en kjededrift.</p><p><b>Slik:</b> Utvekslingen i = n<sub>inn</sub> / n<sub>ut</sub>. Momentet øker like mye som turtallet synker, minus tapet (η).</p><p><b>Eksempel:</b> Motor 4 kW, 1450 o/min: M = <span class="br"><span>9550 · 4</span><i class="br-h">/</i><span>1450</span></span> ≈ 26,3 Nm. Gir med i = 3 og η = 0,97: 483 o/min og M ≈ 26,3 · 3 · 0,97 ≈ 77 Nm.</p></div>
 <h3>Moment, effekt og dreieretning</h3>
 <div class="tbl" id="me12a-eta"></div>
 <p class="small muted">Veiledende verdier per trinn ved full last og god smøring. Bruk produsentens data når de finnes.</p>
@@ -7783,6 +7786,7 @@ dl.kv.ma10x-kv dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   </div>
   <div class="hurtig-u">J treghetsmoment (kg·m²) · m masse (kg) · r radius (m) · ω vinkelhastighet (rad/s) · α vinkelakselerasjon (rad/s²)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne ut energien i noe som roterer, eller momentet som trengs for å få det opp i fart.</p><p><b>Slik:</b> Finn J for legemet i tabellen. Regn om turtallet til ω = 2π · n / 60. Rotasjonsenergien er ½ · J · ω².</p><p><b>Eksempel:</b> Skive 20 kg, r = 0,2 m: J = ½ · 20 · 0,2² = 0,4 kg·m². Ved 1500 o/min er ω ≈ 157 rad/s, og E = ½ · 0,4 · 157² ≈ 4,9 kJ.</p></div>
 <h3>Standardlegemer</h3>
 <div class="tbl" id="me12a-jt"></div>
 <p class="small muted">m er massen, r radius og L lengde. Homogent materiale. Den stiplede linjen i figuren er dreieaksen.</p>
@@ -7876,6 +7880,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   </div>
   <div class="hurtig-u">σ normalspenning, τ skjærspenning (MPa = N/mm²) · F kraft (N) · A areal (mm²) · R<sub>e</sub> flytegrense (MPa)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal kontrollere om en stang, bolt eller pinne tåler en last.</p><p><b>Slik:</b> Regn ut spenningen σ = F / A (eller τ for skjær). Sikkerheten er flytegrensen delt på spenningen.</p><p><b>Eksempel:</b> Rundstang Ø10 i S355 med 10 kN strekk: A ≈ 78,5 mm². σ = <span class="br"><span>10 000</span><i class="br-h">/</i><span>78,5</span></span> ≈ 127 MPa. Sikkerhet n = <span class="br"><span>355</span><i class="br-h">/</i><span>127</span></span> ≈ 2,8.</p></div>
 <h3>Normalspenning og Hookes lov</h3>
 <div class="calc">
   <div class="fields">
@@ -7952,6 +7957,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   </div>
   <div class="hurtig-u">I treghetsmoment (mm⁴) · W motstandsmoment (mm³) · M bøyemoment (Nmm)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne ut bøyespenningen i en bjelke, eller sammenligne hvor stiv profilen er.</p><p><b>Slik:</b> Finn W for tverrsnittet, og regn σ = M / W. Høyden i lastretningen teller mest, fordi den er i annen potens i W.</p><p><b>Eksempel:</b> Flattstål 60 × 10 på høykant: W = <span class="br"><span>10 · 60²</span><i class="br-h">/</i><span>6</span></span> = 6000 mm³. Liggende: <span class="br"><span>60 · 10²</span><i class="br-h">/</i><span>6</span></span> = 1000 mm³, seks ganger svakere.</p></div>
 <h3>Formler for vanlige tverrsnitt</h3>
 <div class="tbl" id="me12b-wi-tbl"></div>
 <p class="small muted">Alle formler gjelder bøying om den horisontale aksen gjennom tyngdepunktet (stiplet). 1 cm⁴ = 10 000 mm⁴, 1 cm³ = 1000 mm³. For valsede profiler (IPE, HEA, HEB) brukes tabellverdier, se bjelketabellene i <a href="#materialer">materialkapitlet</a> og profiltabellen under <i>Dragere – nedbøyning</i>.</p>
@@ -8009,6 +8015,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   </div>
   <div class="hurtig-u">τ skjærspenning (MPa) · M<sub>v</sub> vridningsmoment (Nmm) · W<sub>p</sub> polart motstandsmoment (mm³) · G skjærmodul (MPa)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal kontrollere eller dimensjonere en aksel som overfører moment.</p><p><b>Slik:</b> Regn ut momentet fra effekt og turtall. Finn W<sub>p</sub> for akselen, og regn τ = M<sub>v</sub> / W<sub>p</sub>.</p><p><b>Eksempel:</b> 4 kW ved 1450 o/min gir M ≈ 26,3 Nm. Aksel Ø20: W<sub>p</sub> ≈ 0,196 · 20³ ≈ 1571 mm³. τ = <span class="br"><span>26 300</span><i class="br-h">/</i><span>1571</span></span> ≈ 17 MPa.</p></div>
 <h3>Akseldimensjonering fra effekt og turtall</h3>
 <div class="calc">
   <div class="fields">
@@ -8058,6 +8065,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   </div>
   <div class="hurtig-u">R<sub>e</sub> flytegrense (MPa) · n sikkerhetsfaktor · G last (N)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne tillatt spenning for en del, eller kontrollere løfteutstyr.</p><p><b>Slik:</b> Velg sikkerhetsfaktor n etter lasttypen. σ<sub>till</sub> = R<sub>e</sub> / n, og τ<sub>till</sub> ≈ 0,58 · σ<sub>till</sub>.</p><p><b>Eksempel:</b> S355, rolig last, n = 2: σ<sub>till</sub> = <span class="br"><span>355</span><i class="br-h">/</i><span>2</span></span> ≈ 178 MPa. τ<sub>till</sub> ≈ 0,58 · 178 ≈ 103 MPa.</p></div>
 <h3>Veiledende sikkerhetsfaktorer</h3>
 <div class="tbl" id="me12b-t-n"></div>
 <h3>Tillatte spenninger ved statisk last</h3>
@@ -8115,6 +8123,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   </div>
   <div class="hurtig-u">F<sub>k</sub> knekklast (N) · L<sub>k</sub> knekklengde (mm) · E (MPa) · I (mm⁴)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal kontrollere at en søyle, et stag eller en sylinderstang ikke knekker.</p><p><b>Slik:</b> Finn knekklengden L<sub>k</sub> etter hvordan endene er festet. Regn ut F<sub>k</sub> med minste I, og del på sikkerhetsfaktoren.</p><p><b>Eksempel:</b> Rundstang Ø20, 1000 mm, ledd i begge ender (L<sub>k</sub> = L): I = <span class="br"><span>π · 20⁴</span><i class="br-h">/</i><span>64</span></span> ≈ 7854 mm⁴. F<sub>k</sub> = <span class="br"><span>π² · 210 000 · 7854</span><i class="br-h">/</i><span><i class="br-h">(</i>1000²<i class="br-h">)</i></span></span> ≈ 16,3 kN. Med n = 4 er tillatt last ca. 4 kN.</p></div>
 <div class="tbl" id="me12b-k-cases"></div>
 <h3>Knekkalkulator</h3>
 <div class="calc">
@@ -8176,6 +8185,7 @@ td.me12b-f{font-family:var(--mono);text-align:left;white-space:normal;min-width:
   </div>
   <div class="hurtig-u">F punktlast (N) · q jevn last (N/mm) · L spenn (mm) · E (MPa) · I (mm⁴) · W (mm³)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal kontrollere hvor mye en bjelke eller utkrager bøyer seg, og om den holder.</p><p><b>Slik:</b> Velg lasttilfellet i tabellen. Regn ut M<sub>maks</sub> og f<sub>maks</sub>, og sjekk at nedbøyningen er under L/300.</p><p><b>Eksempel:</b> Utkrager 500 mm, firkantstål 40 × 40 (I ≈ 213 300 mm⁴), 1000 N i enden: f = <span class="br"><span>1000 · 500³</span><i class="br-h">/</i><span><i class="br-h">(</i>3 · 210 000 · 213 300<i class="br-h">)</i></span></span> ≈ 0,93 mm.</p></div>
 <h3>Standard lasttilfeller</h3>
 <div class="tbl" id="me12b-n-tbl"></div>
 <p class="small muted">F = punktlast (N), q = jevnt fordelt last (N/mm = kN/m), L = spenn (mm), E = elastisitetsmodul (MPa), I = treghetsmoment (mm⁴). Egenvekten til bjelken kommer i tillegg som jevnt fordelt last.</p>
