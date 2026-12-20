@@ -450,6 +450,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Huskeregel</h4><span>Sett alt inn i SI-enheter, så kommer svaret ut i SI-enhet</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du lurer på hvilken enhet en størrelse har, eller vil sjekke at en formel gir riktig enhet.</p><p><b>Slik:</b> Gjør om alle tall til grunnenheter (m, kg, s, A, K) før du setter dem inn i formelen. Da kommer svaret ut i SI-enhet.</p><p><b>Eksempel:</b> F = m · a = 20 kg · 2 m/s² = 40 kg · m/s² = 40 N.</p></div>
 <h3>De sju grunnenhetene</h3>
 <div class="tbl si-tb"><table>
 <thead><tr><th>Størrelse</th><th>Symbol</th><th style="text-align:left">Enhet</th><th>Enhets&shy;symbol</th><th style="text-align:left">Definert ut fra (eksakt verdi)</th><th style="text-align:left">Bygger også på</th></tr></thead>
@@ -490,6 +491,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Temperatur</h4><span>t = T − 273,15. Lengdemål gjelder ved 20 °C</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne med kraft, trykk, energi eller effekt.</p><p><b>Slik:</b> Finn enheten i tabellen og se hva den er satt sammen av. Trykk og spenning i verkstedet regnes oftest i N/mm² (= MPa).</p><p><b>Eksempel:</b> 1000 N på et stempel med areal 50 mm²: p = <span class="br"><span>1000 N</span><i class="br-h">/</i><span>50 mm²</span></span> = 20 N/mm² = 20 MPa = 200 bar.</p></div>
 <div class="tbl si-tb"><table>
 <thead><tr><th>Størrelse</th><th style="text-align:left">Enhet</th><th>Symbol</th><th style="text-align:left">Andre SI-enheter</th><th style="text-align:left">I grunnenheter</th><th style="text-align:left">Verkstedeksempel</th></tr></thead>
 <tbody id="si-d-body"></tbody></table></div>
@@ -530,6 +532,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Toleranse</h4><span>(25 ± 0,1) mm eller 25 mm ± 0,1 mm</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skriver mål, måleresultater eller svar på en tegning, i en rapport eller på en prøve.</p><p><b>Slik:</b> Sjekk skrivemåten mot tabellen «Riktig og feil»: desimalkomma, mellomrom før enheten og riktig stor eller liten bokstav.</p><p><b>Eksempel:</b> «12.5mm» skrives 12,5 mm. «20°C» skrives 20 °C. «5 KG» skrives 5 kg.</p></div>
 <h3>Riktig og feil</h3>
 <div class="tbl si-rw"><table>
 <thead><tr><th>Feil</th><th>Riktig</th><th style="text-align:left">Hvorfor</th></tr></thead>
@@ -577,6 +580,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Volum</h4><span>1 l = 1 dm³ · 1 US gal = 3,785 l · 1 UK gal = 4,546 l</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Tegningen, katalogen eller manometeret bruker tommer, psi, hk eller andre ikke-metriske enheter.</p><p><b>Slik:</b> Finn enheten i tabellen og gang med tallet i kolonnen «= SI / metrisk». Den andre veien deler du, eller bruker kolonnen «Omvendt».</p><p><b>Eksempel:</b> 3/8″ = 0,375 · 25,4 mm = 9,525 mm. 150 psi = 150 · 0,06895 bar ≈ 10,3 bar.</p></div>
 <div class="filter">
   <input id="si-c-q" type="search" placeholder="Søk, f.eks. psi" aria-label="Søk i omregningstabellen">
 </div>
@@ -628,6 +632,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Potens</h4><span>mm² = (mm)² = 10⁻⁶ m² · mm³ = 10⁻⁹ m³</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Tallet blir veldig stort eller veldig lite, eller du skal bytte mellom mm, µm og m.</p><p><b>Slik:</b> Hvert trinn i tabellen er 10³, altså tre plasser for kommaet. For mm² og mm³ gjelder potensen også prefikset.</p><p><b>Eksempel:</b> 0,025 mm = 25 µm. 2500 N = 2,5 kN. 200 mm² = 200 · 10⁻⁶ m² = 0,0002 m².</p></div>
 <div class="tbl"><table>
 <thead><tr><th>I verkstedet</th><th style="text-align:left">Eksempel</th></tr></thead>
 <tbody>
@@ -691,6 +696,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Mål</h4><b>største mål = nominelt mål + øvre avvik</b><b>minste mål = nominelt mål + nedre avvik</b></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne hvor stor toleransebredden er for et mål med ISO-toleranse, for eksempel Ø40 H7.</p><p><b>Slik:</b> Tallet i toleransen (7) er raden IT7. Kolonnen er intervallet der det nominelle målet ligger. Svaret er toleransebredden i µm.</p><p><b>Eksempel:</b> Ø40 H7: rad IT7, kolonne 30–50 gir 25 µm. Toleransebredden er 0,025 mm.</p></div>
 <h3>Grunntoleranser IT1–IT16 (µm)</h3>
 <p class="small muted">Kolonnen for det nominelle målet over er markert. Intervallene gjelder «over – til og med».</p>
 <div class="tbl" id="it-table"></div>
@@ -710,6 +716,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="t2-tol">
   <div class="topic-h"><span class="tno">2.2</span><h3>ISO-toleranser – boring og aksel</h3><a class="up" href="#toleranser" aria-label="Til innholdet i emne 2">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal finne grensemålene for et hull eller en aksel, eller kontrollere et målt mål.</p><p><b>Slik:</b> Skriv inn nominelt mål, velg hull eller aksel, toleransegrad og bokstav. Største mål = nominelt mål + øvre avvik. Minste mål = nominelt mål + nedre avvik.</p><p><b>Eksempel:</b> Ø40 H7 har øvre avvik +0,025 og nedre avvik 0. Grensemålene er 40,000 og 40,025. Et målt hull på 40,012 er godkjent.</p></div>
   <h3>Slå opp toleranseklasse</h3>
   <div class="calc">
     <div class="fields">
@@ -743,6 +750,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Hullbasis</h4><span>Hullet lages som H, akselen tilpasses</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Hull og aksel skal passe sammen, og du skal finne klaringen eller grepet.</p><p><b>Slik:</b> Finn avvikene for akselen i tabellen og for hullet i 2.4. Største klaring = største hull − minste aksel. Minste klaring = minste hull − største aksel. Negativ verdi betyr grep.</p><p><b>Eksempel:</b> Ø25 H7/g6: hull 25,000–25,021, aksel 24,980–24,993. Største klaring = 25,021 − 24,980 = 0,041 mm. Minste klaring = 25,000 − 24,993 = 0,007 mm.</p></div>
 <h3>Beregn passning</h3>
 <div class="calc">
     <div class="fields">
@@ -776,6 +784,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="t2-boring">
   <div class="topic-h"><span class="tno">2.4</span><h3>ISO-pasninger – boring</h3><a class="up" href="#toleranser" aria-label="Til innholdet i emne 2">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal velge passning for en sammenstilling, eller finne grensemålene for et hull.</p><p><b>Slik:</b> Velg passning i tabellen etter hva delene skal gjøre (løpe, gli, sitte fast). Finn avvikene for hullet i tabellen under, i raden for det nominelle målet.</p><p><b>Eksempel:</b> Ø20 H7: raden 18–30 gir øvre avvik +21 µm og nedre avvik 0. Hullet skal være mellom 20,000 og 20,021 mm.</p></div>
   <h3>Anbefalte passninger (hullbasis)</h3>
   <p class="small muted">Trykk på en rad for å regne den ut for det nominelle målet over.</p>
   <div class="tbl"><table id="fit-presets"></table></div>
@@ -793,6 +802,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>ISO 2768-f, lengder</h4><span>0,5–6: ±0,05 · 6–30: ±0,1 · 30–120: ±0,15 · 120–315: ±0,2 mm</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Et mål på tegningen står uten toleranse, og tittelfeltet viser ISO 2768.</p><p><b>Slik:</b> Les klassen i tittelfeltet (f, m, c eller v). Finn raden der målet ligger, og les det tillatte avviket.</p><p><b>Eksempel:</b> Tittelfelt ISO 2768-m, mål 85 mm: raden 30–120 gir ± 0,3. Grensemålene er 84,7 og 85,3 mm.</p></div>
 <h3>Finn tillatt avvik</h3>
 <div class="calc">
     <div class="fields">
@@ -842,6 +852,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Måling</h4><span>Avlesning = største minus minste utslag på måleuret</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Tegningen har en toleranseramme med et geometrisk symbol.</p><p><b>Slik:</b> Finn symbolet i oversikten. Se om det trenger referanse, og hvordan det måles. Med måleur er avlesningen største minus minste utslag.</p><p><b>Eksempel:</b> Planhet 0,05 mm. Måleuret over flaten viser fra 0,02 til 0,06 mm. Avlesning 0,06 − 0,02 = 0,04 mm, som er innenfor 0,05. Flaten er godkjent.</p></div>
 <h3>Symbolene</h3>
 <div class="gd-detail" id="gd-detail" aria-live="polite"></div>
 <div id="gd-gallery"></div>
@@ -869,6 +880,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Bonustoleranse ved Ⓜ</h4><b>tillatt posisjon = oppgitt + (målt hull − minste hull)</b></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal lese en toleranseramme, eller hullet har Ⓜ og du vil vite hvor mye posisjonen kan avvike.</p><p><b>Slik:</b> Les rammen fra venstre: egenskap, toleranse, tillegg og referanser. Ved Ⓜ: tillatt posisjon = oppgitt toleranse + (målt hull − minste hull).</p><p><b>Eksempel:</b> Hull Ø10 +0,2/0 med posisjon Ø0,1 Ⓜ. Målt hull 10,12 gir tillatt posisjon Ø0,1 + (10,12 − 10,00) = Ø0,22.</p></div>
 <h3>Bonustoleranse ved Ⓜ</h3>
 <div class="calc">
     <div class="fields">
@@ -904,6 +916,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="t2-ovftegn">
   <div class="topic-h"><span class="tno">2.8</span><h3>Angivelse av overflatebeskaffenhet på tegninger</h3><a class="up" href="#toleranser" aria-label="Til innholdet i emne 2">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Tegningen har et overflatesymbol, og du skal vite hvordan flaten skal lages.</p><p><b>Slik:</b> Se på symbolet: strek betyr at flaten skal maskineres, sirkel betyr at materiale ikke skal fjernes. Tallet er største tillatte Ra i µm.</p><p><b>Eksempel:</b> Symbol med strek og «Ra 1,6»: flaten skal maskineres, og ruheten skal være høyst Ra 1,6 µm.</p></div>
   <h3>Overflatesymboler (ISO 1302 / 21920)</h3>
   <div class="mods" id="surf-sym"></div>
 </div>
@@ -917,6 +930,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Rz</h4><span>Rz ≈ 4,5 × Ra (grovt overslag)</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal gjøre om mellom Ra, Rz og N-klasse, eller vite hva en ruhet passer til.</p><p><b>Slik:</b> Finn verdien i tabellen. Ett trinn opp i N-klasse er omtrent dobbel Ra.</p><p><b>Eksempel:</b> Ra 1,6 µm er N7, Rz ca. 7,2 µm. Det er typisk fin dreiing eller fresing.</p></div>
 <h3>Ruhetsklasser</h3>
 <div class="tbl" id="ra-table"></div>
 <details class="lesmer">
@@ -933,6 +947,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="t2-ruhetprosess">
   <div class="topic-h"><span class="tno">2.10</span><h3>Ruhetsverdier ved forskjellige bearbeidingsprosesser</h3><a class="up" href="#toleranser" aria-label="Til innholdet i emne 2">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal velge bearbeidingsmetode som klarer kravet til ruhet på tegningen.</p><p><b>Slik:</b> Finn Ra-kravet på aksen. Velg en metode der stolpen går ned forbi kravet.</p><p><b>Eksempel:</b> Et hull skal ha Ra 0,8. Boring gir 1,6–6,3 og klarer det ikke. Brotsjing gir 0,4–1,6 og klarer det.</p></div>
   <h3>Hva gir ulike bearbeidingsmetoder? (Ra µm, typisk)</h3>
   <div class="diagram" style="padding:14px">
     <div class="bars" id="ra-bars"></div>
