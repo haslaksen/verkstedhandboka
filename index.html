@@ -1009,6 +1009,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">v<sub>c</sub> skjærehastighet (m/min) · D diameter (mm) · n turtall (o/min) · f mating (mm/omdr) · L lengde (mm)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal sette opp en ny jobb og finne turtall, mating og tid.</p><p><b>Slik:</b> Følg trinnene i rekkefølge: materialgruppe, skjær, v<sub>c</sub> og f fra tabell eller katalog. Regn så ut n, v<sub>f</sub> og tiden T.</p><p><b>Eksempel:</b> Dreie S355 Ø40 med hardmetall, v<sub>c</sub> = 200 m/min og f = 0,2 mm/omdr. n = <span class="br"><span>200 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 40<i class="br-h">)</i></span></span> ≈ 1592 o/min. v<sub>f</sub> = 0,2 · 1592 ≈ 318 mm/min. 100 mm tar <span class="br"><span>100</span><i class="br-h">/</i><span>318</span></span> ≈ 0,31 min ≈ 19 s.</p></div>
 <h3>Trinn for trinn</h3>
 <ol class="m3a-steps">
   <li><b>Materialgruppe</b>Finn ISO-gruppen (P, M, K, N, S eller H) og hardheten. Gruppen bestemmer skjærekvalitet, sponbryter og område for v<sub>c</sub>. Hardere materiale gir lavere v<sub>c</sub>.</li>
@@ -1083,6 +1084,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">a<sub>p</sub> skjæredybde (mm) · f mating (mm/omdr) · k<sub>c</sub> spesifikk skjærkraft (N/mm²) · r<sub>ε</sub> nesradius (mm)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne ut sponvolum, effekt eller teoretisk ruhet ved dreiing.</p><p><b>Slik:</b> Finn formelen i tabellen og k<sub>c</sub> for materialet i tabellen under. Sett inn v<sub>c</sub> i m/min og a<sub>p</sub>, f og r<sub>ε</sub> i mm.</p><p><b>Eksempel:</b> S355, v<sub>c</sub> = 200, a<sub>p</sub> = 2, f = 0,2, k<sub>c</sub> ≈ 1900 N/mm². Q = 200 · 2 · 0,2 = 80 cm³/min. P<sub>c</sub> = <span class="br"><span>200 · 2 · 0,2 · 1900</span><i class="br-h">/</i><span>60 000</span></span> ≈ 2,5 kW.</p></div>
 <h3>Formler</h3>
 <div class="tbl" id="m3a-tform"></div>
 <p class="small muted">D i mm, v<sub>c</sub> i m/min, a<sub>p</sub>, f og r<sub>ε</sub> i mm, L i mm. R<sub>t</sub> og R<sub>a</sub> er teoretiske verdier. Virkelig ruhet blir høyere på grunn av vibrasjoner, slitasje og påsveising.</p>
@@ -1143,6 +1145,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">D stor diameter · d liten diameter · L konuslengde (mm) · κ<sub>r</sub> innstillingsvinkel</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal dreie en konus og trenger vinkelen å stille toppsleiden på, eller forskyvningen av pinoldokken.</p><p><b>Slik:</b> Mål eller les stor diameter D, liten diameter d og konuslengden L. Regn ut α/2, og still toppsleiden på den vinkelen.</p><p><b>Eksempel:</b> D = 30, d = 20, L = 50 mm. tan(α/2) = <span class="br"><span>30 − 20</span><i class="br-h">/</i><span><i class="br-h">(</i>2 · 50<i class="br-h">)</i></span></span> = 0,1, så α/2 ≈ 5,71°. Konisiteten er 1 : 5.</p></div>
 <h3>Metoder</h3>
 <div class="tbl" id="m3a-kmet"></div>
 <h3>Kalkulator: forskyvning av pinoldokken</h3>
@@ -1223,6 +1226,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">f<sub>z</sub> tannmating (mm) · z antall tenner · a<sub>e</sub> fresebredde · a<sub>p</sub> skjæredybde (mm)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne turtall, matehastighet og sponvolum ved fresing.</p><p><b>Slik:</b> Finn v<sub>c</sub> og f<sub>z</sub> i tabell eller katalog, og tell tennene z. Regn ut n, så v<sub>f</sub> = f<sub>z</sub> · z · n. Er a<sub>e</sub> mindre enn D/2, kan f<sub>z</sub> økes (sponfortynning).</p><p><b>Eksempel:</b> Ø16 fres, z = 4, v<sub>c</sub> = 150, f<sub>z</sub> = 0,08. n = <span class="br"><span>150 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 16<i class="br-h">)</i></span></span> ≈ 2984 o/min. v<sub>f</sub> = 0,08 · 4 · 2984 ≈ 955 mm/min.</p></div>
 <h3>Formler</h3>
 <div class="tbl" id="m3a-mform"></div>
 <p class="small muted">D, a<sub>e</sub>, a<sub>p</sub> og f<sub>z</sub> i mm, v<sub>f</sub> i mm/min, k<sub>c</sub> i N/mm². φ<sub>s</sub> er inngrepsvinkelen i radianer ved sidefresing (inngrepet starter ved 0°). Formlene følger Sandvik Coromants formelsamling.</p>
@@ -1283,6 +1287,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">v<sub>c</sub> (m/min) · D bordiameter (mm) · f mating (mm/omdr) · v<sub>s</sub> periferihastighet (m/s)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne turtall, mating og boretid, eller sjekke maks turtall for en slipeskive.</p><p><b>Slik:</b> Regn ut n og v<sub>f</sub>. Boretiden er (hulldybde + spisslengde) / v<sub>f</sub>. For slipeskiva må v<sub>s</sub> være lavere enn hastigheten som står på skiva.</p><p><b>Eksempel:</b> Ø10 bor, v<sub>c</sub> = 25, f = 0,15. n = <span class="br"><span>25 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 10<i class="br-h">)</i></span></span> ≈ 796 o/min. v<sub>f</sub> ≈ 119 mm/min. 30 mm dypt hull: T = <span class="br"><span>30 + 3</span><i class="br-h">/</i><span>119</span></span> ≈ 0,28 min ≈ 17 s.</p></div>
 <h3>Formler for boring</h3>
 <div class="tbl" id="m3a-bform"></div>
 <p class="small muted">Etter Sandvik Coromants formelsamling for boring. κ<sub>r</sub> = σ/2. Matekraft og moment er veiledende. Et spiralbor med tverregg kan få vesentlig høyere matekraft enn formelen gir. Forboring eller sentrumsboring reduserer den.</p>
@@ -1349,6 +1354,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Blanding</h4><span>Konsentrat i vann, ikke vann i konsentrat</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal velge skjærvæske, eller kontrollere og blande riktig konsentrasjon.</p><p><b>Slik:</b> Velg type etter materiale og operasjon i tabellen. Mål med refraktometer, og gang Brix-verdien med faktoren fra produktdatabladet.</p><p><b>Eksempel:</b> Refraktometeret viser 4,0 Brix, faktoren er 1,5. Konsentrasjonen er 4,0 · 1,5 = 6 %, som er innenfor 4–10 %.</p></div>
 <h3>Typer</h3>
 <div class="tbl" id="m3a-vtype"></div>
 <h3>Valg etter materiale og operasjon (veiledende)</h3>
@@ -1385,6 +1391,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="m3-vendeskjaer">
   <div class="topic-h"><span class="tno">3.7</span><h3>Vendeskjær – bestillingskode</h3><a class="up" href="#maskinering" aria-label="Til innholdet i emne 3">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal bestille eller kjenne igjen et vendeskjær ut fra koden på esken.</p><p><b>Slik:</b> Les koden posisjon for posisjon: form, klaring, toleranse, festeform, lengde, tykkelse og nesradius. Skriv koden i dekoderen for å se hva den betyr.</p><p><b>Eksempel:</b> CNMG 120408: C = rombe 80°, N = 0° klaring, M = toleranse, G = hull med sponbryter, 12 mm skjærlengde, 4,76 mm tykt, nesradius 0,8 mm.</p></div>
   <p class="lead">Bestillingskoden for vendeskjær følger ISO 1832. De første sju posisjonene er felles for alle produsenter. Bokstavene etter bindestreken er produsentens egen sponbryter.</p>
 
 <h3>Dekoder</h3>
@@ -1424,6 +1431,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="m3-hardmetall">
   <div class="topic-h"><span class="tno">3.8</span><h3>ISO-betegnelser over hardmetallkvaliteter og anvendelsesområder</h3><a class="up" href="#maskinering" aria-label="Til innholdet i emne 3">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal velge hardmetallkvalitet til et materiale og en jobb.</p><p><b>Slik:</b> Finn gruppen (P, M, K, N, S, H) etter emnematerialet. Velg lavt tall for stabilt og fint skjær, høyt tall for avbrutt skjær og ustabilt oppsett.</p><p><b>Eksempel:</b> Rustfritt 1.4301 er gruppe M (gul). Ved avbrutt skjær i et ustabilt oppsett velges en seig kvalitet, for eksempel M30–M40.</p></div>
   <p class="lead">ISO 513 deler skjærematerialer inn etter hvilket emnemateriale de er laget for (P, M, K, N, S, H) og hvor på skalaen mellom slitestyrke og seighet de ligger (01–50). En kvalitet merket P15–P30 dekker den delen av P-området.</p>
 <div class="tbl" id="m3a-h513"></div>
 
@@ -1481,6 +1489,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">D diameter (mm) · P stigning (mm)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal lage et hull og velge metode: boring, brotsjing eller utboring.</p><p><b>Slik:</b> Velg metode etter kravet til mål og overflate. Til brotsjing bor du først litt under målet. Husk spisslengden når du regner dybde.</p><p><b>Eksempel:</b> Ø10 H7 med håndbrotsj: bor Ø9,8 (tillegg 0,2 mm) og brotsj til Ø10. Spisslengden på boret er ca. 0,3 · 9,8 ≈ 3 mm.</p></div>
 <h3>Metodene</h3>
 <div class="tbl" id="m3b-hmet"></div>
 <h3>Oppnåelig toleranse og ruhet (veiledende)</h3>
@@ -1541,6 +1550,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">D nominell diameter (mm) · P stigning (mm) · TPI gjenger per tomme</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal bore kjernehull før gjengeboring.</p><p><b>Slik:</b> Finn gjengen i tabellen, eller regn d ≈ D − P for skjærende gjengebor og d ≈ D − 0,45 · P for formende.</p><p><b>Eksempel:</b> M10 (P = 1,5): skjærende gjengebor gir bor 10 − 1,5 = 8,5 mm. Formende gjengebor gir ca. 10 − 0,45 · 1,5 ≈ 9,3 mm.</p></div>
 <div class="tbl" id="m3b-gform"></div>
 <h3>Kalkulator: gjenge → bor</h3>
 <div class="calc">
@@ -1674,6 +1684,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">N antall delinger · α vinkel (°)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal frese et antall like delinger, for eksempel et tannhjul eller en sekskant, i delehodet.</p><p><b>Slik:</b> Del 40 på antall delinger N. Hele tall er hele sveivomdreininger. Resten gjør du om til hull på en hullsirkel der nevneren går opp.</p><p><b>Eksempel:</b> N = 7: <span class="br"><span>40</span><i class="br-h">/</i><span>7</span></span> = 5 <span class="br"><span>5</span><i class="br-h">/</i><span>7</span></span>. Det blir 5 omdreininger + 15 hull på 21-hullsirkelen, fordi <span class="br"><span>5</span><i class="br-h">/</i><span>7</span></span> = <span class="br"><span>15</span><i class="br-h">/</i><span>21</span></span>.</p></div>
 <h3>Enkel deling (40 : 1)</h3>
 <div class="tbl" id="m3b-dform"></div>
 <div class="calc">
@@ -1716,6 +1727,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="m3-nomogram">
   <div class="topic-h"><span class="tno">3.13</span><h3>Nomogrammer</h3><a class="up" href="#maskinering" aria-label="Til innholdet i emne 3">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal finne turtallet raskt uten å regne.</p><p><b>Slik:</b> Finn diameteren og skjærehastigheten på hver sin skala. Legg linjalen gjennom dem, og les turtallet på midtskalaen. Velg nærmeste lavere turtall på maskinen.</p><p><b>Eksempel:</b> d = 40 mm og V = 80 m/min gir n ≈ 637 r/min. Kontroll: <span class="br"><span>80 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 40<i class="br-h">)</i></span></span> = 636,6.</p></div>
   <p class="lead">Et nomogram er en grafisk regnetabell. Kjenner du to av størrelsene d, n og V, legger du en linjal gjennom dem og leser den tredje der linjalen krysser den siste skalaen. Da slipper du å regne.</p>
 
 <h3>Nomogram for omdreiningstall (r/min)</h3>
@@ -1758,6 +1770,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Sikkerhet</h4><span>Vernebriller, verneskjerm på plass, stå til siden ved oppstart</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal montere eller velge en slipeskive, eller lese betegnelsen på den.</p><p><b>Slik:</b> Les betegnelsen i rekkefølge: form, slipemiddel, korn, hardhet, struktur, binding og maks hastighet. Sjekk at v<sub>s</sub> ved maskinens turtall er lavere enn maks hastighet.</p><p><b>Eksempel:</b> Skive Ø200 merket 35 m/s på maskin med 2850 o/min: v<sub>s</sub> = <span class="br"><span>π · 200 · 2850</span><i class="br-h">/</i><span><i class="br-h">(</i>60 000<i class="br-h">)</i></span></span> ≈ 29,8 m/s. Det er under 35 m/s, så skiva kan brukes.</p></div>
 <h3>Betegnelse etter ISO 525</h3>
 <div class="field" style="max-width:380px"><label for="m3b-scode">Skriv eller velg en betegnelse</label><input id="m3b-scode" value="1 A 46 K 5 V 35 m/s" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></div>
 <div class="chips" id="m3b-sex"></div>
@@ -1815,6 +1828,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="m3-cnc">
   <div class="topic-h"><span class="tno">3.15</span><h3>CNC-koder</h3><a class="up" href="#maskinering" aria-label="Til innholdet i emne 3">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal lese eller skrive et CNC-program.</p><p><b>Slik:</b> Del blokken i ord. Finn hver G- og M-kode i tabellen, og sjekk om den betyr det samme i dreiing og fresing.</p><p><b>Eksempel:</b> Dreiebenk: «G01 X20. Z-30. F0.2» betyr rett linje med mating 0,2 mm/omdr til Ø20, 30 mm inn fra endeflaten.</p></div>
   <p class="lead">Et CNC-program består av blokker. Hver blokk har ord med en adressebokstav og et tall: G for veifunksjoner, M for maskinfunksjoner, og X, Z, F, S og T for mål og data. Kodene under følger ISO 6983 slik de brukes i Fanuc-styringer. Dreiebenker følger G-kodesystem A. Andre styringer (Siemens, Heidenhain, Mazak) har avvik, så sjekk maskinens manual.</p>
 
 <h3>Koordinatsystem og nullpunkter</h3>
@@ -1857,6 +1871,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">P stigning (mm) · a<sub>p</sub> total gjengedybde · n antall pass · D nominell diameter (mm)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal programmere gjenging i CNC-dreiebenk og trenger gjengedybde og X-verdi for hvert pass.</p><p><b>Slik:</b> Regn ut total dybde a<sub>p</sub> fra stigningen. Bruk avtakende innmating, eller skriv D, P og antall pass i kalkulatoren.</p><p><b>Eksempel:</b> M20 × 1,5 utvendig: a<sub>p</sub> = 0,6134 · 1,5 = 0,920 mm. Med 6 pass er første pass a<sub>1</sub> = <span class="br"><span>0,920</span><i class="br-h">/</i><span>√5</span></span> · √0,3 ≈ 0,225 mm, altså X = 20 − 2 · 0,225 ≈ 19,549.</p></div>
 <h3>Gjengedybde</h3>
 <div class="tbl" id="m3b-tdep"></div>
 <p class="small muted">Etter ISO 68-1 (grunnprofil). h<sub>3</sub> = 17/24 · H = 0,6134 · P for utvendig gjenge med rotradius. H<sub>1</sub> = 5/8 · H = 0,5413 · P. Skjærprodusentenes tabeller kan oppgi litt større total dybde enn dette. Bruk produsentens verdi når den finnes, og kontroller med gjengering eller tolk.</p>
