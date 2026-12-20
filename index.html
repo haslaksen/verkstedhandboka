@@ -4306,6 +4306,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">p trykk · A areal · Q volumstrøm · v hastighet · η virkningsgrad · D stempel- og d stangdiameter</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne ut kraft, hastighet eller effekt i et hydraulisk eller pneumatisk anlegg.</p><p><b>Slik:</b> Regn trykket om til N/mm² (1 bar = 0,1 N/mm²) og arealet i mm². Kraft = trykk × areal. På stangsiden bruker du ringarealet.</p><p><b>Eksempel:</b> Sylinder D = 50 mm, 6 bar: A = <span class="br"><span>π · 50²</span><i class="br-h">/</i><span>4</span></span> ≈ 1963 mm². F = 0,6 · 1963 ≈ 1180 N. Med η = 0,9 blir det ca. 1060 N.</p></div>
 <div class="two">
     <div><h3>Enheter for trykk og volumstrøm</h3><div class="tbl"><table><thead><tr><th style="text-align:left">Enhet</th><th>Lik</th></tr></thead><tbody>
       <tr><td class="txt">1 bar</td><td>100 000 Pa = 0,1 MPa = 10 N/cm²</td></tr>
@@ -4383,6 +4384,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="h8-symboler">
   <div class="topic-h"><span class="tno">8.2</span><h3>Hydraulikk-/pneumatikksymboler</h3><a class="up" href="#hydraulikk-pneumatikk" aria-label="Til innholdet i emne 8">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal lese et skjema, eller finne ut hva en ventil gjør.</p><p><b>Slik:</b> Tell porter og ruter: 5/2 betyr fem porter og to stillinger. Ruten ved fjæren viser hvilestillingen. Portnumrene viser tilførsel, arbeidsporter og avlufting.</p><p><b>Eksempel:</b> 5/2-ventil med magnetspole og fjær: i hvile går 1 → 2 og 4 → 5. Når spolen får strøm, går 1 → 4 og 2 → 3, og sylinderen skifter retning.</p></div>
   <h3>Symboler (ISO 1219-1)</h3>
   <p>Ventiler betegnes med antall porter / antall stillinger: en 5/2-ventil har fem porter og to stillinger. Hver rute i symbolet er én stilling, og pilene viser strømningsveien i den stillingen.</p>
   <p class="small muted">Trykk på et symbol for å se en animert forklaring av hvordan komponenten virker.</p>
@@ -4448,6 +4450,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
   </div>
   <div class="hurtig-u">U spenning (V) · I strøm (A) · R motstand (Ω) · P effekt (W)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne ut strøm, spenning, motstand eller effekt i en krets.</p><p><b>Slik:</b> Bruk Ohms lov. I serie legges motstandene sammen. I parallell bruker du produkt delt på sum (for to motstander).</p><p><b>Eksempel:</b> R₁ = 100 Ω og R₂ = 200 Ω. Serie: 300 Ω, og med 12 V blir I = <span class="br"><span>12</span><i class="br-h">/</i><span>300</span></span> = 0,04 A. Parallell: <span class="br"><span>100 · 200</span><i class="br-h">/</i><span>100 + 200</span></span> ≈ 66,7 Ω.</p></div>
   <div class="note"><p>Arbeid på elektriske anlegg krever riktig kompetanse og må følge FSE og NEK 400. Kapitlet er for forståelse og kontrollregning, ikke for installasjonsarbeid.</p></div>
   <h3>Ohms lov og effekt</h3>
   <p class="small muted">Fyll inn to verdier. De andre regnes ut.</p>
@@ -4573,6 +4576,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Kapasitet, energi, polspenning og driftstid</h4><b>W = U · C</b><span>energi i Wh, med C i Ah</span><b>t = <span class="br"><span>C</span><i class="br-h">/</i><span>I</span></span></b><span>driftstid i h (teoretisk)</span><b>U<sub>pol</sub> = E − I · R<sub>i</sub></b><span>polspenning under last. E er tomgangsspenningen</span><b>I<sub>k</sub> = <span class="br"><span>E</span><i class="br-h">/</i><span>R<sub>i</sub></span></span></b><span>kortslutningsstrøm</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal sette sammen celler til en batteripakke, eller finne ut hvor lenge et batteri varer.</p><p><b>Slik:</b> Celler i serie gir høyere spenning, celler i parallell gir mer kapasitet. Energi W = U · C, og driftstid t = C / I.</p><p><b>Eksempel:</b> 6 blyceller à 2 V i serie gir 12 V. Med 60 Ah: W = 12 · 60 = 720 Wh. Ved 5 A: t = <span class="br"><span>60</span><i class="br-h">/</i><span>5</span></span> = 12 h (teoretisk).</p></div>
 <h3>Celletyper</h3>
 <div class="tbl" id="el9a-bt-t"></div>
 <p class="small muted">Nominelle cellespenninger etter IEC 60086 (primærceller) og IEC 61960 / IEC 61951 / IEC 60896 (oppladbare). Ladespenning, sluttspenning og energitetthet er <b>veiledende</b> og varierer med produsent og utførelse: følg alltid databladet. Energitetthet etter Battery University.</p>
@@ -4638,6 +4642,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Motstand og temperatur</h4><b>R<sub>t</sub> = R<sub>20</sub> · (1 + α · Δt)</b><span>motstand ved temperaturen t</span><b>Δt = t − 20 °C</b><span>temperaturendring i K</span><b>Δt = <span class="br"><span><i class="br-h">(</i><span class="br"><span>R<sub>t</sub></span><i class="br-h">/</i><span>R<sub>20</sub></span></span> − 1<i class="br-h">)</i></span><i class="br-h">/</i><span>α</span></span></b><span>temperatur fra målt motstand</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne motstanden i en blandet kopling, eller hvordan temperatur endrer motstanden.</p><p><b>Slik:</b> Forenkle trinn for trinn: regn ut parallelle deler først, og legg så sammen det som står i serie. Temperatur: R<sub>t</sub> = R<sub>20</sub> · (1 + α · Δt).</p><p><b>Eksempel:</b> Kobberspole R<sub>20</sub> = 10 Ω, varm til 70 °C (α = 0,00393): R<sub>t</sub> = 10 · (1 + 0,00393 · 50) ≈ 12,0 Ω.</p></div>
 <h3>Blandet kopling: forenkle trinn for trinn</h3>
 <div class="calc">
   <div class="fields">
@@ -4742,6 +4747,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Opplading og utlading</h4><b>τ = R · C</b><span>tidskonstant i s, med R i Ω og C i F</span><b>u<sub>C</sub> = U · (1 − e<sup>−t/τ</sup>)</b><span>opplading</span><b>u<sub>C</sub> = U · e<sup>−t/τ</sup></b><span>utlading</span><b>i = <span class="br"><span>U</span><i class="br-h">/</i><span>R</span></span> · e<sup>−t/τ</sup></b><span>strømmen i begge tilfeller</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne med kondensatorer: kapasitans, lagret energi eller tid for opplading.</p><p><b>Slik:</b> Parallell: kapasitansene legges sammen. Serie: som motstander i parallell. Tidskonstanten τ = R · C. Etter ca. 5τ er kondensatoren nesten full eller tom.</p><p><b>Eksempel:</b> R = 10 kΩ og C = 100 µF: τ = 10 000 · 0,0001 = 1 s. Kondensatoren er nesten full etter ca. 5 s.</p></div>
 <h3>Kapasitans: C = Q / U</h3>
 <div class="tbl" id="el9a-er-t"></div>
 <p class="small muted">Relativ permittivitet ε<sub>r</sub>, <b>veiledende</b> verdier ved romtemperatur og lav frekvens.</p>
@@ -4874,6 +4880,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Serieresonans</h4><b>f<sub>0</sub> = <span class="br"><span>1</span><i class="br-h">/</i><span><i class="br-h">(</i>2π · √(L · C)<i class="br-h">)</i></span></span></b><span>resonansfrekvens i Hz, L i H og C i F</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne ut strøm og faseforskyvning i en vekselstrømkrets med motstand, spole eller kondensator.</p><p><b>Slik:</b> Regn ut X<sub>L</sub> og X<sub>C</sub>, så impedansen Z. Strømmen er I = U / Z, og cos φ = R / Z.</p><p><b>Eksempel:</b> R = 30 Ω og X<sub>L</sub> = 40 Ω i serie: Z = √(30² + 40²) = 50 Ω. Ved 230 V: I = <span class="br"><span>230</span><i class="br-h">/</i><span>50</span></span> = 4,6 A, og cos φ = 0,6.</p></div>
 <h3>R, L og C i vekselstrøm</h3>
 <div class="tbl el9b-tx" id="el9b-rlc-t"></div>
 <p class="small muted">L i henry (H) og C i farad (F): 1 mH = 0,001 H og 1 µF = 0,000 001 F. Ved likestrøm (f = 0) er spolen bare trådmotstanden, og kondensatoren er et brudd.</p>
@@ -4945,6 +4952,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Fasekompensering</h4><b>Q<sub>C</sub> = P · (tan φ<sub>1</sub> − tan φ<sub>2</sub>)</b><span>φ<sub>1</sub> før, φ<sub>2</sub> etter kompensering</span><b>C = <span class="br"><span>Q<sub>C</sub></span><i class="br-h">/</i><span><i class="br-h">(</i>ω · U²<i class="br-h">)</i></span></span></b><span>enfase. Trefase i stjerne: per kondensator, U = linjespenning</span><b>C = <span class="br"><span>Q<sub>C</sub></span><i class="br-h">/</i><span><i class="br-h">(</i>3 · ω · U²<i class="br-h">)</i></span></span></b><span>trefase i trekant: per kondensator</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne ut aktiv og reaktiv effekt, eller hvor stor kondensator som trengs for å bedre cos φ.</p><p><b>Slik:</b> Finn tan φ før og etter. Q<sub>C</sub> = P · (tan φ₁ − tan φ₂). Bruk kalkulatoren for å finne kondensatoren.</p><p><b>Eksempel:</b> P = 10 kW, cos φ fra 0,80 til 0,95: tan φ fra 0,75 til 0,33. Q<sub>C</sub> = 10 · (0,75 − 0,33) ≈ 4,2 kvar.</p></div>
 <h3>Aktiv, reaktiv og tilsynelatende effekt</h3>
 <div class="tbl el9b-tx" id="el9b-pq-t"></div>
 <h3>Hvorfor dårlig cos φ gir større strøm</h3>
@@ -5003,6 +5011,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Kraft på en strømførende leder</h4><b>F = B · I · l</b><span>kraft i N. B i T, I i A, l er lederlengden i feltet i m</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne på en elektromagnet, eller kraften på en leder i et magnetfelt (som i en motor).</p><p><b>Slik:</b> Feltstyrke H = N · I / l. Flukstetthet B = µ₀ · µ<sub>r</sub> · H. Kraften på en leder er F = B · I · l.</p><p><b>Eksempel:</b> Leder 0,2 m i feltet, 10 A, B = 0,5 T: F = 0,5 · 10 · 0,2 = 1 N.</p></div>
 <h3>Elektromagnet: B, Φ og H</h3>
 <div class="tbl" id="el9a-mu-t"></div>
 <p class="small muted">Relativ permeabilitet µ<sub>r</sub>, <b>veiledende</b>. For jern og stål avhenger µ<sub>r</sub> sterkt av flukstettheten, varmebehandlingen og legeringen, og verdiene er typiske maksimalverdier ved lave felt.</p>
@@ -5079,6 +5088,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Serie- og parallellkopling</h4><b>L = L₁ + L₂ + L₃</b><span>serie</span><b><span class="br"><span>1</span><i class="br-h">/</i><span>L</span></span> = <span class="br"><span>1</span><i class="br-h">/</i><span>L₁</span></span> + <span class="br"><span>1</span><i class="br-h">/</i><span>L₂</span></span> + <span class="br"><span>1</span><i class="br-h">/</i><span>L₃</span></span></b><span>parallell</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne med spoler: samlet induktans, energi eller hvor fort strømmen bygger seg opp.</p><p><b>Slik:</b> I serie legges induktansene sammen, i parallell regner du som motstander i parallell. Tidskonstanten er τ = L / R.</p><p><b>Eksempel:</b> L₁ = 10 mH og L₂ = 20 mH i serie: L = 30 mH. Med R = 10 Ω: τ = 0,030 / 10 = 3 ms.</p></div>
 <h3>Innkopling: τ = L / R</h3>
 <div class="calc">
   <div class="fields">
@@ -5139,6 +5149,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Selvinduksjon</h4><b>e = −<span class="br"><span><i class="br-h">(</i>L · Δi<i class="br-h">)</i></span><i class="br-h">/</i><span>Δt</span></span></b><span>selvindusert spenning i V</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal regne ut spenningen som induseres i en generator, eller i en leder som beveger seg i et magnetfelt.</p><p><b>Slik:</b> Leder i bevegelse: e = B · l · v. Spole: e = −N · ΔΦ / Δt. Sett inn B i T, l i m og v i m/s.</p><p><b>Eksempel:</b> B = 0,8 T, l = 0,5 m, v = 10 m/s: e = 0,8 · 0,5 · 10 = 4 V.</p></div>
 <h3>Leder i bevegelse: e = B · l · v</h3>
 <div class="calc">
   <div class="fields">
@@ -5212,6 +5223,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Transformatorprinsippet</h4><b><span class="br"><span>U<sub>1</sub></span><i class="br-h">/</i><span>U<sub>2</sub></span></span> = <span class="br"><span>N<sub>1</sub></span><i class="br-h">/</i><span>N<sub>2</sub></span></span></b><span>omsetningsforholdet ü</span><b><span class="br"><span>I<sub>1</sub></span><i class="br-h">/</i><span>I<sub>2</sub></span></span> = <span class="br"><span>N<sub>2</sub></span><i class="br-h">/</i><span>N<sub>1</sub></span></span></b><span>strømmen omvendt av spenningen</span><b>U<sub>1</sub> · I<sub>1</sub> = U<sub>2</sub> · I<sub>2</sub></b><span>ideell transformator: S<sub>1</sub> = S<sub>2</sub></span><b>η = <span class="br"><span>P<sub>2</sub></span><i class="br-h">/</i><span>P<sub>1</sub></span></span></b><span>virkningsgrad</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne spenning eller strøm på sekundærsiden av en transformator.</p><p><b>Slik:</b> Spenningen følger vindingstallet: U₂ = U₁ · N₂ / N₁. Strømmen går motsatt vei: I₁ = I₂ · N₂ / N₁.</p><p><b>Eksempel:</b> 230 V, N₁ = 1000, N₂ = 100: U₂ = 230 · <span class="br"><span>100</span><i class="br-h">/</i><span>1000</span></span> = 23 V. Last 5 A gir I₁ ≈ 0,5 A.</p></div>
 <h3>Transformatorprinsippet</h3>
 <div class="calc">
   <div class="fields">
@@ -5270,6 +5282,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 </div>
 <div class="topic" id="el9-stjerne">
 <div class="topic-h"><span class="tno">9.11</span><h3>Stjerne- og trekantkopling</h3><a class="up" href="#elektro" aria-label="Til innholdet i emne 9">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal koble en motor eller varmeelementer i stjerne eller trekant, og vite spenning, strøm og effekt.</p><p><b>Slik:</b> Stjerne: hver vikling får U / √3. Trekant: hver vikling får hele linjespenningen. Sjekk merkeskiltet før du kobler.</p><p><b>Eksempel:</b> Tre elementer à 53 Ω på 400 V. Stjerne: 231 V per element, ca. 3,0 kW totalt. Trekant: 400 V per element, ca. 9,1 kW, tre ganger så mye.</p></div>
 <h3>Fasespenning og linjespenning</h3>
 <p><b>Linjespenningen</b> U er spenningen mellom to faser. <b>Fasespenningen</b> U<sub>f</sub> er spenningen over én vikling. I et 400 V TN-nett er spenningen mellom fase og N 230 V, fordi <span class="br"><span>400</span><i class="br-h">/</i><span>√3</span></span> = 231 V.</p>
 <div class="tbl el9b-tx" id="el9b-yd-t"></div>
@@ -5320,6 +5333,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
     <div><h4>Sakking</h4><b>s = <span class="br"><span><i class="br-h">(</i>n<sub>s</sub> − n<i class="br-h">)</i></span><i class="br-h">/</i><span>n<sub>s</sub></span></span> · 100 %</b><span>typisk 2–6 % ved merkelast (veiledende), mer for små motorer</span><b>f<sub>r</sub> = s · f</b><span>frekvensen på strømmen i rotoren</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne synkront turtall eller sakking for en asynkronmotor.</p><p><b>Slik:</b> Les polparet p (poltall / 2) og frekvensen. n<sub>s</sub> = 60 · f / p. Sakking s = (n<sub>s</sub> − n) / n<sub>s</sub>.</p><p><b>Eksempel:</b> 4-polet motor (p = 2), 50 Hz: n<sub>s</sub> = <span class="br"><span>60 · 50</span><i class="br-h">/</i><span>2</span></span> = 1500 o/min. Merkeskiltet viser 1450: s = <span class="br"><span>1500 − 1450</span><i class="br-h">/</i><span>1500</span></span> ≈ 3,3 %.</p></div>
 <h3>Synkront turtall</h3>
 <div class="tbl" id="el9b-ns-t"></div>
 <p class="small muted">Merketurtall er veiledende for standard asynkronmotorer. Les alltid merkeskiltet.</p>
@@ -5446,6 +5460,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 </div>
 <div class="topic" id="el9-tabeller">
 <div class="topic-h"><span class="tno">9.13</span><h3>Elektriske tabeller</h3><a class="up" href="#elektro" aria-label="Til innholdet i emne 9">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal finne motstanden i en kabel, eller velge tverrsnitt.</p><p><b>Slik:</b> Finn resistiviteten ρ for ledermaterialet. R = ρ · L / A. Husk at strømmen går både fram og tilbake.</p><p><b>Eksempel:</b> Kobber 2,5 mm², 50 m kabel (100 m leder): R = <span class="br"><span>0,01724 · 100</span><i class="br-h">/</i><span>2,5</span></span> ≈ 0,69 Ω.</p></div>
 <h3>Resistivitet og temperaturkoeffisient</h3>
 <p>Motstanden i en leder er R = <span class="br"><span>ρ · L</span><i class="br-h">/</i><span>A</span></span>. Varme gir større motstand i metaller: R<sub>T</sub> = R<sub>20</sub> · (1 + α · (T − 20 °C)). For kobber gir 50 °C oppvarming rundt 20 % mer motstand.</p>
 <div class="tbl el9b-tx" id="el9b-rho-t"></div>
@@ -5514,6 +5529,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 </div>
 <div class="topic" id="el9-symboler">
 <div class="topic-h"><span class="tno">9.14</span><h3>Elektrosymboler</h3><a class="up" href="#elektro" aria-label="Til innholdet i emne 9">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal lese eller tegne et elektroskjema.</p><p><b>Slik:</b> Finn symbolet og bokstavkoden i tabellen. Referansebetegnelsen skrives med minus foran og et nummer.</p><p><b>Eksempel:</b> −E1 er en lampe, −T1 en transformator og −X1 en rekkeklemme. −R1 og −R2 er to motstander.</p></div>
 <div class="gd-detail" id="el9b-sd" aria-live="polite"></div>
 <div id="el9b-sg"></div>
 <h3>Flere bokstavkoder (IEC 81346-2)</h3>
@@ -5528,6 +5544,7 @@ dl.kv.el9a-nt dt{text-transform:none;letter-spacing:.02em;font-size:12px}
 </div>
 <div class="topic" id="el9-maling">
 <div class="topic-h"><span class="tno">9.15</span><h3>Måling med multimeter</h3><a class="up" href="#elektro" aria-label="Til innholdet i emne 9">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal måle spenning, strøm eller motstand med multimeter.</p><p><b>Slik:</b> Spenning måles parallelt over komponenten. Strøm måles i serie, med proben i A-kontakten. Motstand måles bare i en spenningsløs krets.</p><p><b>Eksempel:</b> Spenning over en lampe i en 12 V-krets: velg V DC, legg probene på hver side av lampen, les ca. 12 V.</p></div>
 <div class="note"><p><b>Sikkerhet:</b> Bruk et instrument med riktig målekategori (CAT) for stedet du måler. Sjekk ledninger og prober før bruk. Arbeid på anlegg over 50 V AC krever kompetanse etter FSE. Figurene viser prinsippet på en enkel 12 V-krets.</p></div>
 <h3>Vekselstrøm: 2-fas og 3-fas nett</h3>
 <div class="tbl"><table><thead><tr><th style="text-align:left">Leder</th><th style="text-align:left">Farge (NEK 400 / IEC 60445)</th><th style="text-align:left">Merknad</th></tr></thead><tbody>
