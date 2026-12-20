@@ -2627,6 +2627,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Mutter</h4><span>Mutterklassen er lik første tall i skrueklassen: 8.8 → mutter 8</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal velge skrue og fasthetsklasse, eller finne hvor mye en skrue tåler.</p><p><b>Slik:</b> Les klassen på skruehodet. Første tall × 100 gir strekkfastheten R<sub>m</sub> i MPa. Bruddkraften er spenningsarealet A<sub>s</sub> × R<sub>m,min</sub>.</p><p><b>Eksempel:</b> M12 i 8.8: A<sub>s</sub> = 84,3 mm², R<sub>m,min</sub> = 800 MPa. F<sub>m</sub> = 84,3 · 800 ≈ 67 400 N = 67,4 kN.</p></div>
 <h3>Fasthetsklasse: hva tallene betyr</h3>
 <div class="tbl" id="e5a-cls"></div>
 <p class="small muted">Minsteverdier etter ISO 898-1:2013. R<sub>eL</sub> = nedre flytegrense, R<sub>p0,2</sub> = 0,2 %-grense, R<sub>pf</sub> = 0,0048d-grense for hele skruer (klasse 4.8, 5.8, 6.8). 9.8 finnes bare til og med M16.</p>
@@ -2708,6 +2709,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">M<sub>A</sub> tiltrekkingsmoment (Nm) · F<sub>M</sub> forspenning · P stigning · µ friksjonstall</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal trekke til en skrue med momentnøkkel.</p><p><b>Slik:</b> Finn dimensjon, fasthetsklasse og friksjonstall µ i tabellen eller kalkulatoren. Bruk lavere µ og lavere moment hvis skruen er smurt.</p><p><b>Eksempel:</b> M12 i 8.8, tørr og ubehandlet (µ = 0,12): still momentnøkkelen på 84 Nm.</p></div>
 <h3>Formler etter VDI 2230</h3>
 <div class="note"><p><b>Forspenning ved 90 % utnyttelse:</b> F<sub>M</sub> = ν · R<sub>p0,2</sub> · A<sub>s</sub> / √(1 + 3 · [3/2 · d<sub>2</sub>/d<sub>s</sub> · (P/(π·d<sub>2</sub>) + 1,155 · µ<sub>G</sub>)]²), med ν = 0,9 og d<sub>s</sub> = (d<sub>2</sub> + d<sub>3</sub>)/2.<br>
 <b>Tiltrekkingsmoment:</b> M<sub>A</sub> = F<sub>M</sub> · (0,16 · P + 0,58 · d<sub>2</sub> · µ<sub>G</sub> + D<sub>Km</sub>/2 · µ<sub>K</sub>)<br>
@@ -2765,6 +2767,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="e5-riller">
   <div class="topic-h"><span class="tno">5.3</span><h3>Gjengeriller</h3><a class="up" href="#maskinelement" aria-label="Til innholdet i emne 5">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal dreie gjengefrispor, eller sette mål på frisporet på en tegning.</p><p><b>Slik:</b> Velg stigningen P. Les sporbunnen d<sub>g</sub> og bredden g<sub>1</sub>/g<sub>2</sub> for riktig form (A utvendig, C innvendig).</p><p><b>Eksempel:</b> M10 (P = 1,5) utvendig, form A: d<sub>g</sub> = 10 − 2,3 = 7,7 mm (h13), og sporbredden g<sub>1</sub> er minst 3,2 mm.</p></div>
   <p class="lead">En gjengerille (gjengefrispor) er et spor ved enden av gjengen. Den gir gjengeverktøyet plass til å gå ut, og lar mutteren eller den utvendige delen skrus helt inn mot ansatsen. Uten rille blir det et gjengeutløp med ufullstendige gjenger, og da kan du ikke bruke hele lengden.</p>
 
 <h3>Mål på frisporet</h3>
@@ -2799,6 +2802,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Sikring</h4><span>Løsnesikring holder forspenningen. Tapssikring hindrer bare at delene faller av</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal velge underlagsskive til en skrue, eller sikre en skrue mot å løsne.</p><p><b>Slik:</b> Finn skruedimensjonen i tabellen, og velg standard etter underlaget. Stor skive (ISO 7093) til myke materialer. Sikring: se tabellen «Sikring mot løsning».</p><p><b>Eksempel:</b> M10 i stål: ISO 7089, hull 10,5 mm, ytterdiameter 20 mm, tykkelse 2 mm.</p></div>
 <h3>Underlagsskiver ISO 7089, 7090, 7091 og 7093</h3>
 <div class="tbl" id="e5a-wt"></div>
 <p class="small muted">Etter ISO 7089, ISO 7091 og ISO 7093-1. d<sub>1</sub> = hulldiameter (minstemål), d<sub>2</sub> = ytterdiameter (største mål), h = tykkelse (nominell). ISO 7090 har samme mål som ISO 7089 fra M5. Til skruer i 10.9 brukes skiver i 300 HV; myke skiver under høyfaste skruer setter seg, og forspenningen faller.</p>
@@ -2838,6 +2842,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">T moment (Nmm) · d akseldiameter · h kilehøyde · t<sub>1</sub> spordybde i aksel · i antall kiler</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal velge kile til en aksel, eller kontrollere flatetrykket mot navet.</p><p><b>Slik:</b> Finn kilen etter akseldiameteren. Regn ut kraften F<sub>t</sub> = 2T/d, og flatetrykket p. Sammenlign med det navet tåler.</p><p><b>Eksempel:</b> Aksel Ø35 gir kile 10 × 8, h − t<sub>1</sub> = 3 mm. T = 200 Nm: F<sub>t</sub> = <span class="br"><span>2 · 200 000</span><i class="br-h">/</i><span>35</span></span> ≈ 11 430 N. Form A, l = 40, l<sub>t</sub> = 30: p = <span class="br"><span>11 430</span><i class="br-h">/</i><span>3 · 30</span></span> ≈ 127 N/mm².</p></div>
 <h3>Passfeder DIN 6885-1 (høy form)</h3>
 <div class="tbl" id="e5a-kt"></div>
 <p class="small muted">Etter DIN 6885-1. Mål i mm. t<sub>1</sub> = spordybde i aksel, t<sub>2</sub> = spordybde i nav (målt fra akselens overflate ved kilen). Standardlengder: 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 70, 80, 90, 100, 110, 125, 140, 160, 180, 200 … mm.</p>
@@ -2909,6 +2914,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">C akseavstand · D stor og d liten skive (mm) · n turtall (o/min)</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal velge kilereim, finne reimlengden eller regne ut turtallet på den drevne skiva.</p><p><b>Slik:</b> Mål datumdiameterne d og D og akseavstanden C. Regn utveksling, reimlengde og reimhastighet med formlene.</p><p><b>Eksempel:</b> d = 100, D = 200, C = 500 mm. i = 2, så motor 1450 o/min gir 725 o/min. L ≈ 2 · 500 + <span class="br"><span>π · 300</span><i class="br-h">/</i><span>2</span></span> + <span class="br"><span>100²</span><i class="br-h">/</i><span>4 · 500</span></span> ≈ 1476 mm.</p></div>
 <h3>Kileremprofiler</h3>
 <div class="tbl" id="e5b-vprof"></div>
 <p class="small muted">d<sub>d,min</sub> = minste datumdiameter på skiva. Profilmål etter DIN 2215 (klassiske) og DIN 7753-1 / ISO 4184 (smale). Minste skivediameter for smale reimer er fra DIN 7753; for klassiske reimer er den <b>veiledende</b>, og produsentene oppgir litt ulike verdier (f.eks. A 71–75, C 180–200). Noen DIN 2215-tabeller oppgir høyde 20 mm for D. Klassiske reimer bestilles ofte etter innvendig lengde L<sub>i</sub>, smale etter datumlengde L<sub>d</sub>: sjekk hvilken lengde som står på reima.</p>
@@ -2973,6 +2979,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="e5-sikring">
   <div class="topic-h"><span class="tno">5.7</span><h3>Sikringsringer</h3><a class="up" href="#maskinelement" aria-label="Til innholdet i emne 5">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal velge seegerring og dreie sporet til den.</p><p><b>Slik:</b> Finn akseldiameteren (DIN 471) eller boringen (DIN 472) i tabellen. Les spordiameteren d<sub>2</sub> og sporbredden m.</p><p><b>Eksempel:</b> Aksel Ø20, DIN 471: spordiameter 19,0 mm, sporbredde 1,3 mm, ringtykkelse 1,2 mm.</p></div>
   <p class="lead">Sikringsringer (seegerringer) holder deler aksialt på plass i et spor: lager, tannhjul og bolter. De er fjærende og spennes inn i sporet med egen tang. Ringen tar aksialkraft, ikke moment.</p>
 
 <figure class="fig">
@@ -3013,6 +3020,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Limfuge</h4><span>Last limet i skjær. Unngå flekk og spalting</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal velge lim, for eksempel gjengelim som sikrer en skrue.</p><p><b>Slik:</b> Velg limtype etter hva som skal limes. Gjengelim velges etter farge og styrke: skal den kunne løsnes, ikke bruk rød.</p><p><b>Eksempel:</b> M10-skrue som skal kunne skrus løs igjen: blå gjengelim (middels). Avfett gjengene først.</p></div>
 <h3>Limtyper</h3>
 <div class="tbl" id="e5b-limtbl"></div>
 <p class="small muted"><b>Veiledende</b> verdier ved romtemperatur. Herdetid og temperaturområde varierer mye mellom produkter; teknisk datablad gjelder. Håndfast = kan flyttes forsiktig, full = full styrke.</p>
@@ -3064,6 +3072,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   </div>
   <div class="hurtig-u">m modul (mm) · z antall tenner · n turtall · α = 20°</div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne mål på et tannhjul, akseavstanden mellom to hjul eller utvekslingen.</p><p><b>Slik:</b> Finn modulen m og antall tenner z. Regn ut diameterne. Akseavstanden er m · (z<sub>1</sub> + z<sub>2</sub>) / 2.</p><p><b>Eksempel:</b> m = 2, z<sub>1</sub> = 30, z<sub>2</sub> = 60. d<sub>1</sub> = 60 mm, d<sub>a</sub> = 2 · 32 = 64 mm. a = <span class="br"><span>2 · (30 + 60)</span><i class="br-h">/</i><span>2</span></span> = 90 mm. i = <span class="br"><span>60</span><i class="br-h">/</i><span>30</span></span> = 2.</p></div>
 <h3>Formler (standard profil, α = 20°)</h3>
 <div class="tbl" id="e5b-gf"></div>
 <h3>Tannhjulskalkulator</h3>
@@ -3108,6 +3117,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 </div>
 <div class="topic" id="e5-koner">
   <div class="topic-h"><span class="tno">5.10</span><h3>Verktøykoner</h3><a class="up" href="#maskinelement" aria-label="Til innholdet i emne 5">↑ Innhold</a></div>
+<div class="bruk"><p><b>Når:</b> Du skal kjenne igjen eller bestille en morsekonus, eller skjønne hvorfor konusen sitter fast.</p><p><b>Slik:</b> Mål diameteren ved hylseåpningen, og finn nærmeste d<sub>1</sub> i tabellen.</p><p><b>Eksempel:</b> Målt ca. 23,8 mm ved åpningen: det er MK3 (d<sub>1</sub> = 23,825 mm). tan(α/2) ≈ 0,025 er under μ ≈ 0,1, så konusen er selvholdende.</p></div>
   <p class="lead">En konus sentrerer verktøyet nøyaktig og kan overføre moment med friksjon. Liten kjeglevinkel gir selvholdende konus som sitter av seg selv; stor vinkel slipper lett og må trekkes inn med trekkstang.</p>
 
 <h3>Selvholdende og ikke-selvholdende konus</h3>
@@ -3168,6 +3178,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Montering</h4><span>Trykk på ringen med fast pasning, aldri gjennom kulene. Varm opp til høyst 120 °C, aldri åpen flamme</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal finne mål på et lager ut fra koden, eller bestille nytt lager.</p><p><b>Slik:</b> Les koden: første tall er typen, deretter serien. De to siste sifrene × 5 er boringen i mm (fra 04). Bokstavene bak er tetning og klaring.</p><p><b>Eksempel:</b> 6205-2RS: sporkulelager, lett serie, boring 05 × 5 = 25 mm, ytterdiameter 52 mm, bredde 15 mm, gummitetning på begge sider.</p></div>
 <h3>Lagerkoden</h3>
 <div class="e5c-code" aria-label="Lagerkoden 6205-2RS C3 delt opp">
   <div><b>6</b><span>type<br>sporkulelager</span></div>
@@ -3290,6 +3301,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Elastisk kobling</h4><span>Tar opp små feil og demper slag, men retter ikke dårlig oppretting</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal montere eller rette opp en motor mot en pumpe eller girkasse.</p><p><b>Slik:</b> Følg rekkefølgen: lås og merk, sjekk bløt fot, rett vertikalt med shims, så horisontalt, trekk til og mål igjen.</p><p><b>Eksempel:</b> Måleuret viser 0,12 mm når én fot løsnes. Det er mer enn 0,05 mm, så foten er bløt: legg shims under den før du retter opp.</p></div>
 <h3>Koblingstyper</h3>
 <div class="tbl"><table>
 <thead><tr><th>Kobling</th><th style="text-align:left">Slik virker den</th><th style="text-align:left">Tåler feil</th><th style="text-align:left">Brukes i</th></tr></thead>
@@ -3339,6 +3351,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Montering</h4><span>Smør tetningen · dekk over gjenger og kilespor · ikke over skarpe kanter · ny tetning hver gang</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal velge eller bytte O-ring eller simmerring.</p><p><b>Slik:</b> Mål tetningen og les betegnelsen (O-ring: indre diameter × snortykkelse, simmerring: d × D × b). Velg gummi etter væsken.</p><p><b>Eksempel:</b> O-ring 20 × 2,5 i hydraulikkolje: NBR. Simmerring til Ø25 aksel i Ø40 boring, 7 mm bred: 25 × 40 × 7.</p></div>
 <h3>Tetningstyper</h3>
 <div class="tbl"><table>
 <thead><tr><th>Tetning</th><th style="text-align:left">Type</th><th style="text-align:left">Brukes i</th></tr></thead>
@@ -3403,6 +3416,7 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
     <div><h4>Utveksling</h4><span>Som for tannhjul: i = <span class="br"><span>z<sub>2</sub></span><i class="br-h">/</i><span>z<sub>1</sub></span></span> (tenner på kjedehjulene)</span></div>
   </div>
 </div>
+<div class="bruk"><p><b>Når:</b> Du skal velge, stramme eller kontrollere slitasjen på en rullekjede.</p><p><b>Slik:</b> Les betegnelsen og finn delingen i tabellen. Nedhenget skal være ca. 2 % av akseavstanden. Mål over flere ledd for å se om kjeden er slitt.</p><p><b>Eksempel:</b> 08B-1 har deling 12,7 mm. 10 ledd skal måle 127 mm. Måler de mer enn 127 · 1,03 ≈ 130,8 mm, er kjeden slitt ut.</p></div>
 <h3>Vanlige størrelser (ISO 606, B-serien)</h3>
 <div class="tbl"><table>
 <thead><tr><th>Kjede</th><th>Deling p (mm)</th><th>Tomme</th><th>Indre bredde (mm)</th><th>Rulle-Ø (mm)</th></tr></thead>
