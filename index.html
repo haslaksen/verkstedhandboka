@@ -158,6 +158,9 @@ td.txt{font-family:var(--body);text-align:left;white-space:normal;min-width:220p
 tr:hover td{background:var(--accent-soft)}
 tr:hover td:first-child{background:var(--accent-soft)}
 .hl{background:var(--zone-soft)!important;color:var(--ink)}
+/* «Når og hvordan»-boks under oppslag */
+.bruk{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;margin:8px 0 14px;max-width:78ch;font-size:.95em}
+.bruk p{margin:0 0 3px}.bruk p:last-child{margin:0}
 /* 3.11 skjærehastighetstabeller som i læreboka */
 .vcb{--ink:#161616;--vcbf:var(--body);max-width:860px;margin:12px 0 6px;padding:14px 16px 16px;background:#fff;color:var(--ink);font-family:var(--vcbf);border:1px solid var(--line);color-scheme:light}
 .vcb-t{font-weight:700;font-size:21px;line-height:1.2;letter-spacing:.01em}
@@ -1604,12 +1607,15 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
   <div><div class="tbl" id="m3b-rvc"></div></div>
   <div><div class="tbl" id="m3b-rf"></div></div>
 </div>
+<div class="bruk"><p><b>Når:</b> Hullet skal ha nøyaktig mål og fin overflate, for eksempel til en pinne eller aksel (H7). Bor først 0,2–0,3 mm under brotsjmålet.</p><p><b>Slik:</b> Finn v<sub>c</sub> etter materiale og brotsj (HSS/HM), og regn ut n. Finn matingen f etter diameteren.</p><p class="bruk-eks"><b>Eksempel:</b> Ø10 H7 i S355 med HSS-brotsj: v<sub>c</sub> = 10 m/min. n = <span class="br"><span>10 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 10<i class="br-h">)</i></span></span> ≈ 318 o/min. f = 0,2 mm/omdr gir v<sub>f</sub> = 0,2 · 318 ≈ 64 mm/min.</p></div>
 <p class="small muted">Tommelfingerregel: v<sub>c</sub> ved brotsjing ≈ ½–⅔ av v<sub>c</sub> ved boring, og matingen ≈ 2–3 ganger boremating. Lav hastighet og høy mating gir best mål og overflate. For lav mating gjør at eggene gnir. HM-verdiene her er satt til 2–3 ganger HSS. Moderne HM-brotsjer kan ofte kjøres raskere etter produsentens data.</p>
 <h3>Dreiing: mating f og skjæredybde a<sub>p</sub> per ISO-gruppe</h3>
 <div class="tbl" id="m3b-tdat"></div>
+<div class="bruk"><p><b>Når:</b> Du skal velge hvor dypt (a<sub>p</sub>) og hvor fort (f) du kan dreie i ett kutt.</p><p><b>Slik:</b> Finn ISO-gruppen til materialet, og velg grov, middels eller fin. Grovdreiing tar bort mest materiale, findreiing gir målet og overflaten. a<sub>p</sub> regnes per side, altså halve diameterendringen.</p><p class="bruk-eks"><b>Eksempel:</b> Stål Ø60 skal ned til Ø52: a<sub>p</sub> = <span class="br"><span>60 − 52</span><i class="br-h">/</i><span>2</span></span> = 4 mm. Det er grovdreiing i P, så f = 0,35–0,6 mm/omdr.</p></div>
 <p class="small muted">Veiledende for vendeskjær med nesradius 0,8 mm (fin: 0,4 mm). Mindre nesradius krever lavere mating. Regel: a<sub>p</sub> bør være større enn r<sub>ε</sub>, og f under ca. ½ · r<sub>ε</sub>. M-materialer kaldherder, så a<sub>p</sub> og f må være store nok til at eggen skjærer under det herdede laget. H betyr herdet stål, med CBN eller keramikk.</p>
 <h3>Gjengeboring: v<sub>c</sub> (m/min, veiledende)</h3>
 <div class="tbl" id="m3b-tvc"></div>
+<div class="bruk"><p><b>Når:</b> Du skal lage innvendige gjenger med gjengebor eller gjengeformer i maskin.</p><p><b>Slik:</b> Finn v<sub>c</sub> etter materiale og gjengebor, og regn ut n. Matingen er alltid stigningen: v<sub>f</sub> = n · P.</p><p class="bruk-eks"><b>Eksempel:</b> M10 (P = 1,5) i S355 med belagt HSS-E: v<sub>c</sub> = 20 m/min. n = <span class="br"><span>20 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 10<i class="br-h">)</i></span></span> ≈ 637 o/min. v<sub>f</sub> = 637 · 1,5 ≈ 955 mm/min.</p></div>
 <p class="small muted">Matingen ved gjengeboring er alltid lik stigningen: f = P og v<sub>f</sub> = n · P. Ved stiv gjengeboring (synkron) styrer maskinen dette. Med flytende gjengeholder skal programmert mating være litt under n · P. Grått støpejern og blymessing egner seg ikke for gjengeforming, fordi materialet ikke flyter.</p>
 <h3>Kalkulator: brotsjing og gjengeboring</h3>
 <div class="calc">
@@ -1628,11 +1634,14 @@ nav.innhold em{order:3;font-style:normal;font-family:var(--mono);font-size:11px;
 <p class="small muted">Tabellene for v<sub>c</sub> ved boring, fresing og dreiing, boremating og tannmating ved fresing står nedenfor.</p>
 <h3>Skjærehastighet v<sub>c</sub> (m/min, veiledende)</h3>
 <div class="tbl" id="vc-table"></div>
+<div class="bruk"><p><b>Når:</b> Du skal stille inn turtallet på boremaskin, fres eller dreiebenk.</p><p><b>Slik:</b> Finn raden for materialet og kolonnen for verktøyet. Tallet er v<sub>c</sub>. Regn om til turtall med n = <span class="br"><span>v<sub>c</sub> · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · D<i class="br-h">)</i></span></span>. Se eksemplene under matetabellene.</p></div>
 <p class="small muted">Start midt i området og juster etter spon, lyd og slitasje. Belagte hardmetallskjær tåler de høyeste verdiene. Dreiing HSS gjelder dreiestål i hurtigstål (HSS), for eksempel slipt stål i manuell dreiebenk. Følg verktøyleverandørens data når de finnes.</p>
 <h3>Mating ved boring (HSS, mm/omdr)</h3>
 <div class="tbl" id="drill-feed"></div>
+<div class="bruk"><p><b>Når:</b> Du skal bore og trenger matingen, altså hvor langt boret går per omdreining.</p><p><b>Slik:</b> Finn v<sub>c</sub> i tabellen over og regn ut n. Finn f etter borediameteren. Matehastigheten er v<sub>f</sub> = f · n.</p><p class="bruk-eks"><b>Eksempel:</b> Ø8 HSS-bor i S355: v<sub>c</sub> = 25 m/min. n = <span class="br"><span>25 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 8<i class="br-h">)</i></span></span> ≈ 995 o/min. f = 0,14 mm/omdr gir v<sub>f</sub> = 0,14 · 995 ≈ 139 mm/min.</p></div>
 <h3>Mating per tann f<sub>z</sub> for endefres (mm/tann, veiledende)</h3>
 <div class="tbl" id="mill-feed"></div>
+<div class="bruk"><p><b>Når:</b> Du skal frese med endefres og trenger matehastigheten v<sub>f</sub> til maskinen.</p><p><b>Slik:</b> Finn v<sub>c</sub> (Fres HSS eller HM) og regn ut n. Finn f<sub>z</sub> etter fresediameteren, og tell tennene z. v<sub>f</sub> = f<sub>z</sub> · z · n.</p><p class="bruk-eks"><b>Eksempel:</b> Ø12 hardmetallfres med 4 tenner i S355: v<sub>c</sub> = 200 m/min. n = <span class="br"><span>200 · 1000</span><i class="br-h">/</i><span><i class="br-h">(</i>π · 12<i class="br-h">)</i></span></span> ≈ 5305 o/min. f<sub>z</sub> = 0,06 mm/tann gir v<sub>f</sub> = 0,06 · 4 · 5305 ≈ 1273 mm/min.</p></div>
 <p class="small muted">Gjelder sidefresing og grovfresing med vanlig endefres. Sporfresing (full bredde) og finfresing: bruk nedre del av området. Mellom diameterne: f<sub>z</sub> ≈ verdien for Ø12 · <span class="br"><span>D</span><i class="br-h">/</i><span>12</span></span>. Planfres med vendeskjær tåler mer, typisk 0,1–0,25 mm/tann i stål. Verdiene er veiledende. Verktøyprodusentens anbefaling i katalogen, på nettsiden eller på esken til fresen gjelder alltid foran tabellen.</p>
 <details class="lesmer">
 <summary>Les mer: forklaring og figurer</summary>
